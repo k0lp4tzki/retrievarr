@@ -63,9 +63,11 @@ const [TRIM_ATTEMPTS, TRIM_QUEUED] = ['attempts', 'queued'].map(
   (table) => `DELETE FROM ${table} WHERE connection = $connection
     AND item IN (SELECT item FROM ${table} WHERE connection = $connection ORDER BY at DESC LIMIT -1 OFFSET $keep)`,
 ) as [string, string];
-const NOTICE = ['searches', 'spent', 'attempts'].map(
-  (table) => `UPDATE ${table} SET met = $now WHERE at > $soon AND IFNULL(met, $soon + 1) > $soon`,
-);
+const NOTICE = ['searches', 'spent', 'attempts'].flatMap((table) => [
+  `UPDATE ${table} SET met = $now WHERE at > $soon AND IFNULL(met, $soon + 1) > $soon`,
+  // Its date is right again. If the clock is set back once more, that has to be noticed anew.
+  `UPDATE ${table} SET met = NULL WHERE met IS NOT NULL AND at <= $soon`,
+]);
 
 /** Searches nothing at all. */
 const NOTHING: Settings = { ...DEFAULT_SETTINGS, weights: { violates: 0, missing: 0, quality: 0, score: 0 } };

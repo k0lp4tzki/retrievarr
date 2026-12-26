@@ -8,7 +8,7 @@ The security holes in Huntarr were the reason for this project. That is why the 
 
 | Question | Answer |
 |---|---|
-| Are there serious open holes? | None are known. The review rounds found 2 errors of high and 58 of medium severity. All are fixed or, where that is not possible, described as a [limit](../SECURITY-CONCEPT.md#11-state-of-version-02). |
+| Are there serious open holes? | None are known. The review rounds found 5 errors of high and 64 of medium severity. All are fixed or, where that is not possible, described as a [limit](../SECURITY-CONCEPT.md#11-state-of-version-02). |
 | Can someone get in without signing in? | Neither the tests nor the agents found a way. |
 | Can an API key be read out? | Today, no way through page, interface, log or error message is known. A correction after round 3 made it guessable for a while: with a stolen login, and in practice only if you already knew some characters of the key. Round 4 found this, and it is [fixed](review-rounds.md#round-4). Whoever has the database **and** the secret can read it. Without HTTPS, it can also be read on the network: when it is typed in on the page, and with every request to an app on another device, see [Storing the keys](../SECURITY-CONCEPT.md#6-storing-the-keys). |
 | Is an API key stored in plain text? | No. It is stored only in encrypted form (AES-256-GCM), and a test looks for it in every file and output of the running program. |
@@ -18,9 +18,9 @@ The security holes in Huntarr were the reason for this project. That is why the 
 ## Five levels of review
 
 1. **Rules in the source code.** Tests search the program itself: no runtime dependencies, no foreign server, only three search commands, no code for decrypting in the web process.
-2. **Attacks as tests.** Many of the [455 tests](tests.md) play an attacker. On GitHub, they run with every change.
-3. **The test of the tests.** The [mutation tests](mutation-tests.md) build in 399 mistakes, among them many security holes, and expect every one to be noticed.
-4. **Review by other agents.** In [14 rounds](review-rounds.md), agents that had not written the program looked for errors and attacked it while it was running. From round 2 on, others tried to refute almost every finding.
+2. **Attacks as tests.** Many of the [457 tests](tests.md) play an attacker. On GitHub, they run with every change.
+3. **The test of the tests.** The [mutation tests](mutation-tests.md) build in 401 mistakes, among them many security holes, and expect every one to be noticed.
+4. **Review by other agents.** In [16 rounds](review-rounds.md), agents that had not written the program looked for errors and attacked it while it was running. From round 2 on, others tried to refute almost every finding.
 5. **CI/CD.** The [checks on GitHub](ci.md) search for credentials, analyze the program with CodeQL and check the workflows themselves.
 
 ## What CodeQL found
@@ -68,6 +68,9 @@ Both concerned the protection of the library, not the login or the keys. All oth
 |---|---|---|
 | 6 | With a full disk, the emergency stop failed. | It takes effect in memory at once and is stored as soon as that is possible again. |
 | 7 | Vanished files were searched for up to six hours before anyone noticed. | If a file is missing at the last look before a search, the whole library is checked first. |
+| 15 | The same error, found by a second reviewer independently. | See the rows above. |
+| 15 | If the clock is set forward and the program is restarted, one more daily limit is possible. The documents promised otherwise. | Not fixed, because it needs a wrong clock at exactly the wrong moment. It is a [known limit](../SECURITY-CONCEPT.md). |
+| 16 | The new way took another computer for a changed clock and forgot the limits. | The new way was withdrawn before any upload. |
 
 ## What the agents tried
 
@@ -90,6 +93,6 @@ The details are at the end of every [report](review-rounds.md#the-rounds).
 - **Everyday use on Linux and in containers.** All tests passed on Linux in the [first run on GitHub](ci.md#the-first-run), but nobody has used the program there for longer yet, and the separation of users is only simulated.
 - **A real attack from outside**, for example by a human with experience in penetration tests.
 - **A real search.** Real apps were only read.
-- **The login since round 3.** In round 4, a safety filter of the AI provider ended the agent that was to attack it. This is [openly documented](reports/round-04.md#ended-early). Rounds 5 to 14 left it out as well, apart from parts of the sessions. There, the corrections from round 3 are covered only by the project's own tests.
+- **The login since round 3.** In round 4, a safety filter of the AI provider ended the agent that was to attack it. This is [openly documented](reports/round-04.md#ended-early). Rounds 5 to 16 left it out as well, apart from parts of the sessions. There, the corrections from round 3 are covered only by the project's own tests.
 
 Which weaknesses are known and remain is in the [security concept](../SECURITY-CONCEPT.md#11-state-of-version-02) under "Known limits".

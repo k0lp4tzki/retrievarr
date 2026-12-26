@@ -2,11 +2,11 @@
 
 [← Start page](../README.md)
 
-State of the last complete run: **452 of 455 tests passed, 0 failed.** 3 cannot run on Windows, because Unix permissions, signals and named pipes do not exist there. On Linux, they passed [on GitHub](ci.md#the-second-upload). Together, the tests contain 16,198 single checks and take 59 seconds.
+State of the last complete run: **454 of 457 tests passed, 0 failed.** 3 cannot run on Windows, because Unix permissions, signals and named pipes do not exist there. On Linux, they passed [on GitHub](ci.md#the-second-upload). Together, the tests contain 16,202 single checks and take 71 seconds.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/tests-dark.svg">
-  <img alt="Login and access: 57, Attacks from outside: 40, API keys: 20, Library and plan: 73, Triggering searches: 114, Trouble: 47, Page: 62, Start and source code: 42" src="../docs/images/tests-light.svg" width="100%">
+  <img alt="Login and access: 57, Attacks from outside: 40, API keys: 20, Library and plan: 73, Triggering searches: 114, Trouble: 49, Page: 62, Start and source code: 42" src="../docs/images/tests-light.svg" width="100%">
 </picture>
 
 This is how you can check it yourself:
@@ -30,12 +30,12 @@ Who may do what, and is there a way around it?
 
 | File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `routes` | **What can be reached without a login.** Calls every address without a session. Everything but the few public ones has to answer with 401. Covers the Huntarr findings 1 to 4, 7, 13 and 15. | 12 | 496 | 590 ms | ✅ |
-| `login` | **First account and passwords.** Setup only once and only with the code from the log, passwords as Argon2id. | 8 | 49 | 9.5 s | ✅ |
-| `guessing` | **Guessing passwords.** Five attempts per address, even with forged headers and many requests at once. | 9 | 36 | 18.4 s | ✅ |
-| `lockout` | **Nobody locks the owner out.** The protection against guessing must not become a weapon itself. | 8 | 106 | 44.0 s | ✅ |
-| `sessions` | **Sessions.** How long a login lasts, how it ends, and what remains of it on the disk. | 12 | 84 | 27.1 s | ✅ |
-| `races` | **Requests at the same moment.** Whatever changes while a password is being checked or an app is still answering has to count. | 8 | 18 | 11.3 s | ✅ |
+| `routes` | **What can be reached without a login.** Calls every address without a session. Everything but the few public ones has to answer with 401. Covers the Huntarr findings 1 to 4, 7, 13 and 15. | 12 | 496 | 440 ms | ✅ |
+| `login` | **First account and passwords.** Setup only once and only with the code from the log, passwords as Argon2id. | 8 | 49 | 11.7 s | ✅ |
+| `guessing` | **Guessing passwords.** Five attempts per address, even with forged headers and many requests at once. | 9 | 36 | 20.8 s | ✅ |
+| `lockout` | **Nobody locks the owner out.** The protection against guessing must not become a weapon itself. | 8 | 106 | 49.4 s | ✅ |
+| `sessions` | **Sessions.** How long a login lasts, how it ends, and what remains of it on the disk. | 12 | 84 | 35.0 s | ✅ |
+| `races` | **Requests at the same moment.** Whatever changes while a password is being checked or an app is still answering has to count. | 8 | 18 | 13.2 s | ✅ |
 
 <details>
 <summary>All 57 tests of this area, word for word</summary>
@@ -137,9 +137,9 @@ Foreign websites, foreign servers, foreign data.
 
 | File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `websites` | **Attacks by foreign websites.** Forged requests, foreign domains that point to the own server, uploads of files. | 12 | 729 | 430 ms | ✅ |
-| `arr` | **Access to Radarr and Sonarr.** Hanging, endless and wrong answers, blocked addresses, certificates, only allowed calls. | 16 | 12,196 | 10.3 s | ✅ |
-| `robust` | **Malicious or huge data.** Nothing that was accepted once may make the program unusable later. | 12 | 116 | 18.3 s | ✅ |
+| `websites` | **Attacks by foreign websites.** Forged requests, foreign domains that point to the own server, uploads of files. | 12 | 729 | 725 ms | ✅ |
+| `arr` | **Access to Radarr and Sonarr.** Hanging, endless and wrong answers, blocked addresses, certificates, only allowed calls. | 16 | 12,196 | 10.2 s | ✅ |
+| `robust` | **Malicious or huge data.** Nothing that was accepted once may make the program unusable later. | 12 | 116 | 19.8 s | ✅ |
 
 <details>
 <summary>All 40 tests of this area, word for word</summary>
@@ -210,7 +210,7 @@ Keys go in, but never come out again.
 
 | File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `secrets` | **API keys go in, never out.** Looks for test keys in every answer, every log and every file, even disguised. Checks encryption and deletion. | 20 | 217 | 7.8 s | ✅ 1 skipped |
+| `secrets` | **API keys go in, never out.** Looks for test keys in every answer, every log and every file, even disguised. Checks encryption and deletion. | 20 | 217 | 9.7 s | ✅ 1 skipped |
 
 <details>
 <summary>All 20 tests of this area, word for word</summary>
@@ -250,9 +250,9 @@ What is searched, and in which order?
 
 | File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `library` | **Judging the library.** Does Retrievarr decide like Radarr and Sonarr what is missing or violates the profile? | 28 | 100 | 570 ms | ✅ |
-| `plan` | **Order, waiting times, limits.** Shares of the reasons, season searches, growing waiting times and upper limits. | 38 | 243 | 499 ms | ✅ |
-| `condition` | **State of the app before a search.** Queue, free space and messages of the app, even with absurd values. | 7 | 28 | 1.6 s | ✅ |
+| `library` | **Judging the library.** Does Retrievarr decide like Radarr and Sonarr what is missing or violates the profile? | 28 | 100 | 292 ms | ✅ |
+| `plan` | **Order, waiting times, limits.** Shares of the reasons, season searches, growing waiting times and upper limits. | 38 | 243 | 540 ms | ✅ |
+| `condition` | **State of the app before a search.** Queue, free space and messages of the app, even with absurd values. | 7 | 28 | 2.0 s | ✅ |
 
 <details>
 <summary>All 73 tests of this area, word for word</summary>
@@ -361,9 +361,9 @@ Only what was agreed, only as often as allowed, never after the emergency stop.
 
 | File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `searcher` | **Triggering searches.** Dry run, limits, emergency stop, vanished files and the last check before sending. | 104 | 363 | 37.5 s | ✅ |
-| `switches` | **Switching on and off.** The whole way from the click to the stand-in app. | 8 | 58 | 25.1 s | ✅ |
-| `half-year` | **Random simulation over months.** Weeks full of random crashes, wrong clocks and failures in fast motion. No limit may ever be broken. | 2 | 8 | 29.4 s | ✅ |
+| `searcher` | **Triggering searches.** Dry run, limits, emergency stop, vanished files and the last check before sending. | 104 | 363 | 48.1 s | ✅ |
+| `switches` | **Switching on and off.** The whole way from the click to the stand-in app. | 8 | 58 | 30.2 s | ✅ |
+| `half-year` | **Random simulation over months.** Weeks full of random crashes, wrong clocks and failures in fast motion. No limit may ever be broken. | 2 | 8 | 39.7 s | ✅ |
 
 <details>
 <summary>All 114 tests of this area, word for word</summary>
@@ -511,11 +511,11 @@ Crashes, a full disk, a clock that is wrong.
 
 | File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `trouble` | **Trouble while searching.** Lost answers, restarts at every point, wrong clocks and full disks. | 37 | 380 | 52.9 s | ✅ |
-| `unwritable` | **When nothing works any more.** The emergency stop has to get through even if nothing can be saved. | 10 | 67 | 15.9 s | ✅ |
+| `trouble` | **Trouble while searching.** Lost answers, restarts at every point, wrong clocks and full disks. | 39 | 384 | 69.5 s | ✅ |
+| `unwritable` | **When nothing works any more.** The emergency stop has to get through even if nothing can be saved. | 10 | 67 | 18.1 s | ✅ |
 
 <details>
-<summary>All 47 tests of this area, word for word</summary>
+<summary>All 49 tests of this area, word for word</summary>
 
 **trouble**
 
@@ -551,6 +551,8 @@ Crashes, a full disk, a clock that is wrong.
   - ✅ that is far behind after a start still counts what was searched before
   - ✅ that is years ahead for an hour does not make the program forget what it has done
   - ✅ that was wrong for years and is set right again does not keep anything back
+  - ✅ that was wrong once and is set back again later changes nothing about waiting times and limits
+  - ✅ that is set back twice does not keep anything back
   - ✅ that stands still for a night counts as a night
 - *data on disk*
   - ✅ from version 0.1 goes on working, and nothing is searched because of that
@@ -584,10 +586,10 @@ Used in a tiny stand-in browser.
 
 | File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `page` | **Everything the page shows.** Lists, dialogs, forms, focus, signing in and out. | 18 | 72 | 22.2 s | ✅ |
-| `controls` | **Switches and emergency stop.** Everything that decides whether an app searches. | 6 | 30 | 6.5 s | ✅ |
-| `states` | **Every state in words.** Every state of a search and every error message, in German and English. | 27 | 353 | 11.6 s | ✅ |
-| `flow` | **The way of a user.** Through the whole program, from the browser to the stand-in Radarr. | 11 | 195 | 3.9 s | ✅ |
+| `page` | **Everything the page shows.** Lists, dialogs, forms, focus, signing in and out. | 18 | 72 | 23.8 s | ✅ |
+| `controls` | **Switches and emergency stop.** Everything that decides whether an app searches. | 6 | 30 | 8.2 s | ✅ |
+| `states` | **Every state in words.** Every state of a search and every error message, in German and English. | 27 | 353 | 10.1 s | ✅ |
+| `flow` | **The way of a user.** Through the whole program, from the browser to the stand-in Radarr. | 11 | 195 | 4.1 s | ✅ |
 
 <details>
 <summary>All 62 tests of this area, word for word</summary>
@@ -678,8 +680,8 @@ Rules that apply before the first click.
 
 | File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `start` | **The start.** Rights of the files, refusal of root, unknown settings, a clean end. Also starts the real program. | 28 | 211 | 7.0 s | ✅ 2 skipped |
-| `source` | **Rules for the source code.** No dependencies, no secrets in the code, no foreign servers, only allowed commands. | 14 | 42 | 25 ms | ✅ |
+| `start` | **The start.** Rights of the files, refusal of root, unknown settings, a clean end. Also starts the real program. | 28 | 211 | 8.2 s | ✅ 2 skipped |
+| `source` | **Rules for the source code.** No dependencies, no secrets in the code, no foreign servers, only allowed commands. | 14 | 42 | 32 ms | ✅ |
 
 <details>
 <summary>All 42 tests of this area, word for word</summary>
@@ -757,11 +759,15 @@ A stand-in Radarr or Sonarr goes through 90 days in fast motion, with random cra
 | 500 to 506 | 7 of 7 passed | 6 of 6 passed | before round 10, for Sonarr up to 505 |
 | 600 to 605 | 6 of 6 passed | 6 of 6 passed | last run at home |
 | 208011167368 to 371 | 4 of 4 passed | 4 of 4 passed | first run on GitHub, seeds calculated from the ID of the run |
+| 208048517732 to 735 | 4 of 4 passed | 3 passed, 1 failed | run after the third upload, see below |
+| 208048517732 to 735 | 4 of 4 passed | 4 of 4 passed | after the correction, at home |
+| 7000 to 7007 | 8 of 8 passed | 8 of 8 passed | after the correction, with almost seven times as many changes of the clock |
 
-The two failures in the second row:
+The two failures in the second row, and the one after the third upload:
 
 - **Radarr, seed 300: a real error.** If the clock of the computer had been years ahead and was then set right, the program forgot earlier attempts to search. Fixed.
 - **Sonarr, seed 310: the simulation was too strict.** It objected to a season search because an episode of that season that is not monitored was being downloaded. Sonarr does not search for such episodes at all. The program was right, the simulation was corrected.
+- **Sonarr, seed 208048517732: too strict, and an error next to it.** The clock was set back by 500 days and later forward by two. An episode was then searched after five days instead of seven, which is a [known limit](../SECURITY-CONCEPT.md). The simulation knew this case only without the first change and was corrected. Because a check became less strict, two agents looked for what it might hide now, and found a [real error](reports/round-15.md): after a clock that had been wrong and was right again, another change could make the program forget its limits. Fixed, and the simulation notices it now.
 
 When it was repeated, seed 310 first stopped after 60 seconds. That was the time limit of the test, because four simulations were running at once. With a higher limit and started alone, it passed. The normal test suite includes a shorter simulation over 30 days for each app.
 
@@ -782,15 +788,15 @@ When it was repeated, seed 310 first stopped after 60 seconds. That was the time
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/test-growth-dark.svg">
-  <img alt="From 127 to 455 tests." src="../docs/images/test-growth-light.svg" width="100%">
+  <img alt="From 127 to 457 tests." src="../docs/images/test-growth-light.svg" width="100%">
 </picture>
 
-The tests ran all the time during the development. Recorded are 247 runs with 22,516 tests carried out in total, 72 of the runs with at least one failure. Six of the runs took place on GitHub, their results come from the logs there. The time is the moment in which a result was recorded. The runs of the agents come on top of that.
+The tests ran all the time during the development. Recorded are 252 runs with 23,685 tests carried out in total, 75 of the runs with at least one failure. Seven of the runs took place on GitHub, their results come from the logs there. The time is the moment in which a result was recorded. The runs of the agents come on top of that.
 
 The run at 15:05 is red as well. Five tests failed, four of which stood still for over a minute at the same moment. The AI had started two searches through tens of thousands of files on the side and slowed the computer down with them. The run was repeated without this load and passed completely. The red runs at 17:43 and 17:57 come from the trial on small, busy computers, see "Checks by hand".
 
 <details>
-<summary>All 55 complete runs</summary>
+<summary>All 57 complete runs</summary>
 
 | Time | Tests | Files | Failed | Checks | Duration |
 |---|--:|--:|--:|--:|--:|
@@ -849,5 +855,7 @@ The run at 15:05 is red as well. Five tests failed, four of which stood still fo
 | Dec 26, 22:17 | 455 | 24 | 1 | 16,194 | 128 s, on GitHub (Windows) |
 | Dec 26, 22:18 | 455 | 24 | 2 | 16,178 | 115 s, on GitHub (Windows) |
 | Dec 26, 22:23 | 455 | 24 | 0 | not recorded | 65 s |
+| Dec 26, 22:35 | 455 | 24 | 0 | not recorded | 59 s |
+| Dec 27, 00:29 | 457 | 24 | 0 | 16,202 | 71 s |
 
 </details>

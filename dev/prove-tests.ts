@@ -287,6 +287,8 @@ const MISTAKES: Mistake[] = [
   m('switched off in another program comes too late', 'searcher: are asked about once more', MEMORY, ' || !this.isActive(connection) ||', ' ||'),
   m('all apps share one budget', 'searcher: count separately', MEMORY, 'SELECT at, met FROM searches WHERE connection = $connection AND at > $before', "SELECT at, met FROM searches WHERE $connection <> '' AND at > $before"),
   m('a clock that jumps gives more searches', 'trouble: that jumps to and fro', SEARCHER, 'return Math.max(nextSlot(store.searchTimes(id, now), settings, now), now + wait);', 'return wait < 0 ? nextSlot(store.searchTimes(id, now), settings, now) : now;'),
+  m('a wrong clock from before is taken for the present one', 'trouble: that was wrong once', MEMORY, "  `UPDATE ${table} SET met = NULL WHERE met IS NOT NULL AND at <= $soon`,\n", ''),
+  m('a clock that is set back twice stops all searches', 'trouble: that is set back twice', MEMORY, 'AND IFNULL(met, $soon + 1) > $soon', 'AND met IS NULL'),
   m('searches in the future do not count', 'trouble: that is far behind', MEMORY, 'CASE WHEN at > $soon THEN IFNULL(met, $now) ELSE at END', 'CASE WHEN $now > $soon THEN met ELSE at END'),
   m('searches in the future count for ever', 'trouble: that is set back does not end', MEMORY, 'THEN IFNULL(met, $now) ELSE', 'THEN $now ELSE'),
   // Waiting times

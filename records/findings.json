@@ -2959,5 +2959,167 @@
   "severity": "low",
   "severityAfterSecondOpinion": "low",
   "justified": true
+ },
+ {
+  "round": "15",
+  "area": "loosened",
+  "no": 1,
+  "title": "A stale \"met\" lifts the daily limit: clock wrong once, set right, then back by 3 hours and a restart gives a second budget",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "loosened",
+  "no": 2,
+  "title": "The loosened isRecent hides a real error: an item is searched again after hours, although neither real time nor the clock justifies it",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "loosened",
+  "no": 3,
+  "title": "After the clock is set back by 500 days, the simulation searches almost nothing, so the path in question is hardly tested",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "loosened",
+  "no": 4,
+  "title": "No test notices if noticeFuture sets \"met\" only once, although that stops all searches of a connection after two jumps back",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "loosened",
+  "no": 5,
+  "title": "Deleting a connection while the clock is ahead forgets its searches, and the budget is new once the clock is right again",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "loosened",
+  "no": 6,
+  "title": "After the clock is set back, the rest of 7 days for something that was in the queue is lost at once",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "clock",
+  "no": 1,
+  "title": "An old \"met\" is never cleared: after a clock error that was put right, a later step back lifts waiting times and limits",
+  "severity": "high",
+  "severityAfterSecondOpinion": "high",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "clock",
+  "no": 2,
+  "title": "The limits do not hold if the clock is set forward and the program is restarted, or if a connection is deleted while the clock is ahead",
+  "severity": "high",
+  "severityAfterSecondOpinion": "high",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "clock",
+  "no": 3,
+  "title": "With a clock that is set back, items that were just in the queue or searched by the app itself are searched at once",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "clock",
+  "no": 4,
+  "title": "The sentence about the clock under \"Known limits\" is not exactly true",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "clock",
+  "no": 5,
+  "title": "The protection against a missing disk forgets vanished files when the clock jumps by more than a day",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "15",
+  "area": "clock",
+  "no": 6,
+  "title": "If the clock is set back during a search, the history says that no indexer was asked",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "16",
+  "area": "core",
+  "no": 1,
+  "title": "Data opened with another uptime (other computer, or two programs) moves all dates back and breaks the limits",
+  "severity": "high",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "16",
+  "area": "core",
+  "no": 2,
+  "title": "A restart of the computer is taken for a changed clock if the program starts later after it than it was last seen before",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "16",
+  "area": "core",
+  "no": 3,
+  "title": "Without a battery-backed clock, every hour switched off is added to all waiting times",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "16",
+  "area": "core",
+  "no": 4,
+  "title": "After a restart with the clock right or behind, setting it forward later still allows early searches, against the documentation",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "16",
+  "area": "core",
+  "no": 5,
+  "title": "Two programs that call keepTime at almost the same time can be taken for a restart of the computer",
+  "severity": "low",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "16",
+  "area": "core",
+  "no": 6,
+  "title": "A clock set while the app is answering moves a date twice, and the item waits longer",
+  "severity": "low",
+  "severityAfterSecondOpinion": null,
+  "justified": null
  }
 ]

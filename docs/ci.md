@@ -51,6 +51,10 @@ It took place on December 26, 2026, with the first version uploaded: [run 3 of t
 
 With the English version, everything passed except one job: [run of December 26, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52009429418). On Windows, a test gave the demo ten seconds to start, and that was not enough on the computer there. An update of the type definitions was merged while this run was still going, and [its own run](https://github.com/k0lp4tzki/retrievarr/actions/runs/52009642613) failed in the same place. There, another test also asked the page before the second process was ready. The program worked correctly both times. The tests [wait longer now](tests.md#checks-by-hand).
 
+## The third upload
+
+On Windows, everything passed now. But the long-term simulation, which tries other random values with every run, found a new case for Sonarr: [run of December 26, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52012129183). An episode was searched again after five days instead of seven, because the simulated clock had been set back and later forward. That is a [known limit](../SECURITY-CONCEPT.md) of the program. The simulation allowed it only if the clock had not been set back before. A review of that correction then found a real error next to it. [What was corrected](tests.md#long-term-simulation).
+
 The "Actions" tab shows what has run since then.
 
 ## What is checked

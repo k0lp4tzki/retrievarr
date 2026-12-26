@@ -36,7 +36,8 @@ function collection(kind: Kind, { chance, between, one }: ReturnType<typeof dice
     file: one([null, {}, { score: 9000 }, { score: -30_000 }, { belowCutoff: true }]),
     lastSearch: one([null, between(1, 300)]),
     monitored: chance(0.9),
-    released: between(-20, 500),
+    // Old enough that most of it is still out when the clock is set back by years.
+    released: between(-20, 2000),
   });
   if (kind === 'radarr') for (let i = 0; i < 40; i++) addMovie(data, `Film ${i}`, options());
   else {
@@ -59,6 +60,8 @@ interface Sent {
   readonly items: readonly number[];
   readonly real: number;
   readonly shown: number;
+  /** What the clock showed when it was set back to before this search. The program counts from there until the date is right again. */
+  met: number | null;
   /** Changes with everything after which nobody can know any more how much time has really passed. */
   readonly era: string;
 }
@@ -96,6 +99,12 @@ async function live(kind: Kind, seed: number, length: number) {
   const shows = (value: unknown) => (typeof value === 'string' ? Date.parse(value) : null);
   const era = () => `${counts.starts} ${clock.jumped}`;
 
+  /** After every change of the clock, also when time passes. */
+  const notice = () => {
+    const soon = clock.now + HOUR;
+    for (const search of sent) search.met = search.shown <= soon ? null : search.met !== null && search.met <= soon ? search.met : clock.now;
+  };
+
   /** Everything that was agreed, checked in the moment in which the app gets an order. */
   const check = ({ body }: Seen) => {
     const { episodeIds = [], movieIds = episodeIds, seriesId, seasonNumber } = JSON.parse(body) as Order;
@@ -121,7 +130,8 @@ async function live(kind: Kind, seed: number, length: number) {
     const isRecent = (item: Json) => {
       const last = shows(item.lastSearchTime);
       const own = sent.slice(since).findLast(({ items }) => items.includes(item.id as number));
-      const passed = own ? Math.max(real() - own.real, clock.now - own.shown) : Number.POSITIVE_INFINITY;
+      // By the clock, too: if someone sets it forward, the program cannot know that less time has passed.
+      const passed = own ? Math.max(real() - own.real, clock.now - (own.met ?? own.shown)) : Number.POSITIVE_INFINITY;
       return passed < 7 * DAY - HOUR || (last !== null && last <= clock.now && clock.now - last < 7 * DAY - MINUTE);
     };
     // Of a season, some may have become open only after it was searched. Those that were meant are noted.
@@ -135,7 +145,7 @@ async function live(kind: Kind, seed: number, length: number) {
     note(`order ${body}`);
     // What the app turns down counts for the limits, but its items do not have to wait.
     const isTaken = arr.refuses === null || arr.refuses === 500;
-    sent.push({ items: isTaken ? meant.map((item) => item.id as number) : [], real: real(), shown: clock.now, era: era() });
+    sent.push({ items: isTaken ? meant.map((item) => item.id as number) : [], real: real(), shown: clock.now, met: null, era: era() });
   };
   arr.onRequest = (request) => void (request.method === 'POST' && check(request));
 
@@ -221,6 +231,7 @@ async function live(kind: Kind, seed: number, length: number) {
       () => {
         counts.jumps++;
         made.jump(one([1, -1]) * one([5 * MINUTE, 3 * HOUR, 2 * DAY, 500 * DAY]));
+        notice();
       },
     ],
     [
@@ -266,6 +277,7 @@ async function live(kind: Kind, seed: number, length: number) {
       await made.settled();
     }
     clock.now += between(1, 60) * MINUTE;
+    notice();
     await made.scanner.scanDue();
     await made.searcher.step(id);
     if (step % 5 === 0) look();
@@ -287,9 +299,11 @@ async function live(kind: Kind, seed: number, length: number) {
   const calm = real();
   while (real() < calm + 100 * DAY && problems.length === 0) {
     clock.now += 9 * HOUR;
+    notice();
     await made.scanner.scanDue();
     for (let i = 0; i < 10; i++) {
       clock.now += 15 * MINUTE;
+      notice();
       await made.searcher.step(id);
     }
   }

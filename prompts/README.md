@@ -2,7 +2,7 @@
 
 [← Start page](../README.md)
 
-This folder holds the complete prompt of each of the 105 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
+This folder holds the complete prompt of each of the 112 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
 
 - **The original words.** Only lines are wrapped. Replaced are paths, keys, the versions of the owner's apps, details about the real library and a few details about the computer, always visibly, for example as `<workspace>` or `<number>`.
 - **Language:** as the agents got them, mostly English. The documents were in German until December 26, 2026, so many prompts quote German text and [old file names](../docs/development.md#old-file-names).
@@ -213,6 +213,27 @@ Three reviewers, three second opinions: texts, program and checks, figures and p
 | [Second opinion: Figures](round-14/04-second-opinion-figures.md) | `high` | 4 min | 1 min | 19 |
 | [Second opinion: English texts](round-14/05-second-opinion-english-texts.md) | `high` | 1 min | 1 min | 10 |
 | [Second opinion: Program and checks](round-14/06-second-opinion-program-and-che.md) | `high` | 12 min | 1 min | 24 |
+
+## Round 15: a simulation that was made less strict
+
+Two reviewers, two second opinions: does the simulation now hide errors, and does the program handle a changed clock correctly?
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: The loosened check](round-15/01-review-the-loosened-check.md) | `high` | 42 min | 2 min | 71 |
+| [Review: A changed clock](round-15/02-review-a-changed-clock.md) | `high` | 19 min | 2 min | 23 |
+| [verify:clock](round-15/03-verify-clock.md) | `high` | 6 min | 1 min | 14 |
+| [verify:loosened](round-15/04-verify-loosened.md) | `high` | 10 min | 1 min | 20 |
+
+## Round 16: a larger correction that was withdrawn
+
+Two reviewers looked at a new way to follow a changed clock. The owner ended the round early, because the case is unlikely and no matter of security. One reviewer had already finished. Its report showed that the new way broke the limits after moving the data to another computer, so it was withdrawn and never uploaded.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Core](round-16/01-review-core.md) | `medium` | 5 min | 2 min | 15 |
+| [Review: Tests](round-16/02-review-tests.md) | `medium` | 6 min | 1 min | 11 |
+| [verify:core](round-16/03-verify-core.md) | `medium` | 1 min | 1 min | 5 |
 
 ## Logo: four drafts and a verdict
 

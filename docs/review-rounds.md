@@ -2,11 +2,11 @@
 
 [← Start page](../README.md)
 
-14 rounds, 83 agents, **329 findings**. 315 of them were justified: 2 high, 58 medium, 255 low. The second opinion rejected 14. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
+16 rounds, 90 agents, **347 findings**. 333 of them were justified: 5 high, 64 medium, 264 low. The second opinion rejected 14. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/findings-dark.svg">
-  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings" src="../docs/images/findings-light.svg" width="100%">
+  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings, Round 15: 12 findings, Round 16: 6 findings" src="../docs/images/findings-light.svg" width="100%">
 </picture>
 
 ## How a round went
@@ -15,7 +15,7 @@
 2. **Proving instead of claiming.** It has to back up every suspicion, if possible with the running program, otherwise with the source code, and note what else it tried without a result.
 3. **Doubting.** From round 2 on, a second agent tries to refute almost every finding.
 4. **Fixing.** The main session fixes what is justified. For errors in the program, a test and an entry in the [mutation tests](mutation-tests.md) are usually added.
-5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 14, which only the tests and the main session have checked.
+5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 16, which only the tests and the main session have checked.
 
 Every justified finding was fixed or, where that is not possible, documented as a [known limit](../SECURITY-CONCEPT.md#11-state-of-version-02).
 
@@ -39,6 +39,8 @@ Every justified finding was fixed or, where that is not possible, documented as 
 | **12** Before the upload | 0.2 | 6 | 17 | 14 | 43 min | [read](reports/round-12.md) |
 | **13** Corrections from round 12 | 0.2 | 4 | 15 | 15 | 1:16 h | [read](reports/round-13.md) |
 | **14** English version | 0.2 | 6 | 19 | 19 | 21 min | [read](reports/round-14.md) |
+| **15** Loosened simulation | 0.2 | 4 | 12 | 12 | 52 min | [read](reports/round-15.md) |
+| **16** Withdrawn correction | 0.2 | 3 | 6 | 6 | 6 min | [read](reports/round-16.md) |
 | *Logo* | 0.2 | 5 | – | – | 6 min | [prompts](../prompts/README.md) |
 | *Translation into English* | 0.2 | 6 | – | – | 5 min | [prompts](../prompts/README.md) |
 
@@ -46,7 +48,7 @@ Research, design, logo and translation are not review rounds in the strict sense
 
 ## What was found
 
-All 60 findings of high and medium severity in short. The 255 low ones are in the reports.
+All 69 findings of high and medium severity in short. The 264 low ones are in the reports.
 
 ### Round 1
 
@@ -167,6 +169,25 @@ All 60 findings of high and medium severity in short. The 255 low ones are in th
 | medium | The correction for CodeQL was incomplete. Whether others can read the file with the secret was still checked by its name, although the page claimed otherwise. | The rights are now checked on the opened file, too. A test exchanges the file in the middle of the check. |
 | medium | The same error, found by a second reviewer independently. | See the row above. |
 | medium | New sentences allowed a conclusion about a private detail of the owner. | They are removed before the upload. |
+
+### Round 15
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | With a clock that had been wrong, was set right and then set back again, a restart gave a second daily limit. | The noted time is deleted as soon as the date is right again. |
+| medium | The simulation repeated this error of the program and so could not see it. | It follows the corrected rule. |
+| **high** | The same error, found by a second reviewer independently. | See the rows above. |
+| **high** | If the clock is set forward and the program is restarted, one more daily limit is possible. The documents promised otherwise. | Not fixed, because it needs a wrong clock at exactly the wrong moment. It is a [known limit](../SECURITY-CONCEPT.md). |
+| medium | What was just in the queue, or searched by the app itself, could be searched at once. | Not fixed, because it needs a wrong clock at exactly the wrong moment. It is a [known limit](../SECURITY-CONCEPT.md). |
+
+### Round 16
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| **high** | The new way took another computer for a changed clock and forgot the limits. | The new way was withdrawn before any upload. |
+| medium | The new way could take a restart of the computer for a changed clock. | Withdrawn. |
+| medium | With the new way, time switched off could have been added to all waiting times. | Withdrawn. |
+| medium | The new way did not cover every change of the clock, although the documents said so. | Withdrawn, and the known limits are described. |
 
 ## What was rejected
 

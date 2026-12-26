@@ -280,6 +280,33 @@ describe('a clock', () => {
     expect(orders()).toHaveLength(6);
   });
 
+  test('that was wrong once and is set back again later changes nothing about waiting times and limits', async () => {
+    const { arr, jump, pass, restart, times } = await timed(100, { perHour: 20, perDay: 10 });
+    await pass(HOUR);
+    expect(times).toHaveLength(10);
+    // Wrong for a while, right again, and then a little behind.
+    for (const by of [-30 * DAY, 30 * DAY, -3 * HOUR]) {
+      jump(by);
+      await pass(10 * MINUTE);
+    }
+    const later = await restart();
+    await later.pass(3 * HOUR);
+    expect(times).toHaveLength(10);
+    await later.pass(5 * DAY, 10 * MINUTE);
+    const items = arr.commands.flatMap((command) => command.items);
+    expect(new Set(items).size).toBe(items.length);
+  });
+
+  test('that is set back twice does not keep anything back', async () => {
+    const { jump, orders, pass } = await stage('radarr', movies(1).data);
+    await pass(HOUR);
+    jump(-100 * DAY);
+    await pass(5 * MINUTE);
+    jump(-100 * DAY);
+    await pass(9 * DAY, 20 * MINUTE);
+    expect(orders()).toHaveLength(2);
+  });
+
   test('that stands still for a night counts as a night', async () => {
     const { clock, pass, scanner, id } = await stage('radarr', movies(1).data);
     const read = scanner.view(id).checkedAt ?? 0;
