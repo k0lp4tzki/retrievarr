@@ -2,10 +2,10 @@
 
 [← Start page](../README.md)
 
-For every pull request, GitHub Actions checks whether the program works and whether it stays secure. Once the merge protection is set up, it can only be merged after **everything** has passed.
+For every pull request, GitHub Actions checks whether the program works and whether it stays secure. It can only be merged after **everything** has passed. This merge protection has been active since December 27, 2026.
 
 > [!NOTE]
-> State of December 26, 2026: the checks run on GitHub. The merge protection only takes effect after the [setup](#setting-it-up-once).
+> In a copy of this repository, the merge protection only takes effect after the [setup](#setting-it-up-once).
 
 ## The way of a pull request
 
@@ -53,7 +53,7 @@ With the English version, everything passed except one job: [run of December 26,
 
 ## The third upload
 
-On Windows, everything passed now. But the long-term simulation, which tries other random values with every run, found a new case for Sonarr: [run of December 26, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52012129183). An episode was searched again after five days instead of seven, because the simulated clock had been set back and later forward. That is a [known limit](../SECURITY-CONCEPT.md) of the program. The simulation allowed it only if the clock had not been set back before. A review of that correction then found a real error next to it. [What was corrected](tests.md#long-term-simulation).
+On Windows, everything passed now. But the long-term simulation, which tries other random values with every run, found a new case for Sonarr: [run of December 26, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52012129183). An episode was searched again after five days instead of seven, because the simulated clock had been set back and later forward. That is a [known limit](../SECURITY-CONCEPT.md) of the program. The simulation allowed it only if the clock had not been set back before. A review of that correction then found a real error next to it. [What was corrected](tests.md#long-term-simulation). With the correction, all 15 jobs passed for the first time: [run of December 27, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52025255985).
 
 The "Actions" tab shows what has run since then.
 
