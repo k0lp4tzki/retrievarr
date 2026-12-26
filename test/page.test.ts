@@ -107,13 +107,13 @@ describe('the program', async () => {
     await Bun.sleep(5);
     answer();
     await page.until('Treffer');
-    page.input('search').enter('Stille');
+    page.input('search').enter('Silent');
     await Bun.sleep(1700);
-    expect(page.input('search').value).toBe('Stille');
+    expect(page.input('search').value).toBe('Silent');
     finish();
 
     // A search starts with a short delay. By then, another page is open.
-    page.input('search').enter('Hafen');
+    page.input('search').enter('Harbor');
     await go('Konto');
     await Bun.sleep(400);
     expect(page.location.hash).toBe('#/account');

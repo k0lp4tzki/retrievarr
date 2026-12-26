@@ -131,16 +131,19 @@ describe('the start', () => {
     const real = { ...system };
     afterEach(() => void Object.assign(system, real));
     const places = ['secret', 'web', 'worker', join('secret', 'master.key'), join('web', 'web.db'), join('worker', 'worker.db')];
+    /** Only the secret is judged while it is open. */
+    const pathIn = (dir: string) => (place: string | number) => (typeof place === 'string' ? place : join(dir, 'secret', 'master.key'));
 
     test('and closes every folder, both databases and the secret to others', () => {
       const dir = tempDir();
       const modes = new Map<string, number>();
+      const nameOf = pathIn(dir);
       // A system with rights, in which everything is open at first.
       Object.assign(system, {
         me: () => 1000,
-        rights: (path: string) => ({ mode: modes.get(path) ?? (statSync(path).isDirectory() ? 0o755 : 0o644), uid: 1000 }),
+        rights: (place) => ({ mode: modes.get(nameOf(place)) ?? (statSync(nameOf(place)).isDirectory() ? 0o755 : 0o644), uid: 1000 }),
         owner: () => 1000,
-        close: (path: string, mode: number) => void modes.set(path, mode),
+        close: (place, mode) => void modes.set(nameOf(place), mode),
       } satisfies typeof system);
       new App({ dir }).stop();
       const closed = Object.fromEntries([...modes].map(([path, mode]) => [relative(dir, path), mode.toString(8)]));
@@ -152,7 +155,7 @@ describe('the start', () => {
         const dir = tempDir();
         Object.assign(system, {
           me: () => 1000,
-          rights: (path: string) => ({ mode: relative(dir, path) === place ? 0o777 : 0o700, uid: 1000 }),
+          rights: (asked) => ({ mode: relative(dir, pathIn(dir)(asked)) === place ? 0o777 : 0o700, uid: 1000 }),
           owner: () => 1000,
           close: () => {},
         } satisfies typeof system);

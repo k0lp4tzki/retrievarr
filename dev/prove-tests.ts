@@ -39,6 +39,7 @@ const SHARED = 'src/web/public/shared.js';
 const NOT_ON_WINDOWS: Mistake[] = [
   m('a program that was killed leaves its two processes behind', 'start: start with one command', 'src/start.ts', ", BUN_FEATURE_FLAG_NO_ORPHANS: '1'", ''),
   m('a closed terminal leaves temporary files behind', 'start: end together and tidy up', 'src/start.ts', "['SIGINT', 'SIGHUP']", "['SIGINT']"),
+  m('a pipe in place of the secret holds up the start', 'secrets: does not wait at a pipe', 'src/worker/vault.ts', 'constants.O_RDONLY | (constants.O_NONBLOCK ?? 0)', 'constants.O_RDONLY'),
 ];
 
 const MISTAKES: Mistake[] = [
@@ -82,7 +83,7 @@ const MISTAKES: Mistake[] = [
   m('strangers can hold up the login after a reset', 'lockout: a login or the setup only', STORE, "event IN ('login_ok', 'setup_done')", "event = 'login_ok'"),
   m('attempts count too late', 'guessing: a flood at the same moment', 'src/shared/throttle.ts', 'this.#attempts.set(key, [...recent, now]);', 'setTimeout(() => this.#attempts.set(key, [...recent, now]), 200);'),
   m('refused attempts still cost a password check', 'guessing: a flood at the same moment', AUTH, "    if (blocked) return blocked;\n    // Asked at once", "    if (blocked) return Bun.password.verify('x', await this.#decoy).then(() => blocked);\n    // Asked at once"),
-  m('a guess does not count if the sender breaks off', 'guessing: breaking off before the answer', SERVER, "    // Asked again, because", "    await Bun.sleep(50);\n    if (request.signal.aborted) throw new HttpError(400, 'invalid_request');\n    // Asked again, because"),
+  m('a guess does not count if the sender breaks off', 'guessing: breaking off before the answer', SERVER, "    // Asked again, because", "    await Bun.sleep(500);\n    if (request.signal.aborted) throw new HttpError(400, 'invalid_request');\n    // Asked again, because"),
   m('X-Forwarded-For is always believed', 'guessing: is ignored unless', 'src/web/net.ts', 'while (proxies.includes(address)) {', 'while (hops.length > 0) {'),
   m('X-Forwarded-For is read from the left', 'guessing: counts from the right', 'src/web/net.ts', 'hops.pop()', 'hops.shift()'),
   // Sessions
@@ -132,7 +133,7 @@ const MISTAKES: Mistake[] = [
   m('a deleted connection stays in the database', 'secrets: gone from the files at once', 'src/worker/store.ts', 'PRAGMA secure_delete = ON', 'PRAGMA secure_delete = OFF', "      this.#db.run('VACUUM');\n", ''),
   m('a key stays because another program is reading the file', 'secrets: while another program is reading', 'src/worker/store.ts', "    this.#db.run('PRAGMA busy_timeout = 3000');\n", ''),
   m('a secret of zero bytes is accepted', 'secrets: refuses a weak secret', 'src/worker/vault.ts', " || secret.includes('\\0')", ''),
-  m('a folder is taken for the secret', 'secrets: refuses a weak secret', 'src/worker/vault.ts', 'if (!statSync(file).isFile())', 'if (!statSync(file))'),
+  m('a folder is taken for the secret', 'secrets: refuses a weak secret', 'src/worker/vault.ts', 'if (!fstatSync(opened).isFile())', 'if (!fstatSync(opened))'),
   m('keys are stored readably', 'secrets', 'src/worker/vault.ts', "    const iv = randomBytes(12);", "    if (text) return `v0.${text}`;\n    const iv = randomBytes(12);"),
   m('keys are not bound to the address', 'secrets: changing the address in the database', 'src/worker/vault.ts', '    cipher.setAAD(Buffer.from(belongsTo));\n', '', '      decipher.setAAD(Buffer.from(belongsTo));\n', ''),
   m('a new address keeps the old key', 'secrets: cannot redirect a stored key', LINKS, "    if (moved && !input.key) throw new Refused('key_required');\n", ''),
@@ -175,8 +176,10 @@ const MISTAKES: Mistake[] = [
   m('a folder like ..secret counts as outside', 'start: is not fooled by links', 'src/shared/config.ts', '!way.startsWith(`..${sep}`)', "!way.startsWith('..')"),
   m('others can open the login data', 'start: closes every folder', STORE, '    privateFile(file);\n', ''),
   m('others can open the connections', 'start: closes every folder', 'src/worker/store.ts', '    privateFile(file);\n', ''),
-  m('others can read the secret', 'start: closes every folder', 'src/worker/vault.ts', '    privateFile(file);\n', ''),
-  m('others can open the folder of the secret', 'start: closes every folder', 'src/worker/vault.ts', '      privateDir(dirname(file));\n', '      mkdirSync(dirname(file));\n', "import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';", "import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';"),
+  m('others can read the secret', 'start: closes every folder', 'src/worker/vault.ts', '      privateFile(file, opened);\n', ''),
+  m('the secret is judged by its name', 'secrets: judges and reads', 'src/worker/vault.ts', 'privateFile(file, opened);', 'privateFile(file);'),
+  m('the secret is read by its name', 'secrets: judges and reads', 'src/worker/vault.ts', "readFileSync(opened, 'utf8')", "readFileSync(file, 'utf8')"),
+  m('others can open the folder of the secret', 'start: closes every folder', 'src/worker/vault.ts', '      privateDir(dirname(file));\n', '      mkdirSync(dirname(file));\n', "import { closeSync, constants, fstatSync, openSync, readFileSync, writeFileSync } from 'node:fs';", "import { closeSync, constants, fstatSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';"),
   m('open files are only reported', 'start: does not start if that is impossible', 'src/shared/guard.ts', "    throw new StartError(`Other users can read ${path}, and this cannot be changed.`);", '    console.log(path);'),
   m('the secret lies in the project folder by default', 'start', 'src/shared/config.ts', "join(home, '.retrievarr', 'master.key')", "join(PROJECT, 'secret', 'master.key')"),
   m('a proxy of the system sees every key', 'start: forgets settings of the system', 'src/shared/guard.ts', '/^(https?|all)_proxy$/i.test(name)', "name === ''"),

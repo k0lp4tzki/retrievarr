@@ -150,21 +150,21 @@ export function addEpisode(data: Data, series: number, season: number, episode: 
   return added;
 }
 
-const HOSTILE = '<img src=x onerror="document.title=\'gehackt\'"><script>document.title="gehackt"</script>';
+const HOSTILE = '<img src=x onerror="document.title=\'hacked\'"><script>document.title="hacked"</script>';
 
 const MOVIES = [
-  'Der stille Hafen', 'Papierdrachen über Husum', 'Sieben Brücken nach Nord', 'Die Uhrmacherin', 'Unter dem Eis der Müritz',
-  'Das Haus am alten Kanal', 'Nachtzug nach Görlitz', 'Zwei Koffer Sommer', 'Der gläserne Garten', 'Rauch über Reit',
-  'Die letzte Fähre', 'Morgen ist Montag', 'Salz und Sterne', 'Der Kartenzeichner', 'Achtzehn Meter Stille', 'Die Bienen von Block 9',
-  'Ein Winter in Kalmar', 'Kaltes Wasser', 'Die Frau im Leuchtturm', 'Hundert Tage Regen', 'Der falsche Doktor Marten', 'Flaschenpost',
-  'Wolkenkuckucksheim', 'Der Turm der Tauben', 'Lautlos durch Lübeck', 'Das Echo der Alpen', 'Drei Schlüssel', 'Die Rückkehr der Kraniche',
+  'The Silent Harbor', 'Paper Kites over Fenwick', 'Seven Bridges North', 'The Clockmaker', 'Beneath the Ice of Lake Orrin',
+  'The House on the Old Canal', 'Night Train to Aldermoor', 'Two Suitcases of Summer', 'The Glass Garden', 'Smoke over Redmere',
+  'The Last Ferry', 'Tomorrow Is Monday', 'Salt and Stars', 'The Mapmaker', 'Eighteen Meters of Silence', 'The Bees of Block 9',
+  'A Winter in Kalmar', 'Cold Water', 'The Woman in the Lighthouse', 'A Hundred Days of Rain', 'The Wrong Doctor Marten', 'Message in a Bottle',
+  'Café Meridian', 'The Tower of Doves', 'Quietly through Lübeck', 'The Echo of the Alps', 'Three Keys', 'The Return of the Cranes',
 ];
-const SERIES = ['Hafenkante Süd', 'Die Archivarin', 'Kleinstadt, großer Ärger', 'Station Nordmeer', 'Vier Pfoten, ein Fall', 'Küche 7'];
+const SERIES = ['Harborside South', 'The Archivist', 'Small Town, Big Trouble', 'Station North Sea', 'Four Paws, One Case', 'Kitchen 7'];
 
 /** Enough of everything to fill each page of the demo. One title tries to smuggle in a script. */
 export function demoData(): Data {
   const data = emptyData({
-    profiles: [profile(), profile({ id: 10, name: 'Archiv (keine Upgrades)', upgradeAllowed: false })],
+    profiles: [profile(), profile({ id: 10, name: 'Archive (no upgrades)', upgradeAllowed: false })],
     mediaManagement: { id: 1, recycleBin: '', enableMediaInfo: true, downloadPropersAndRepacks: 'preferAndUpgrade' },
   });
   const pick = <T>(items: readonly T[], index: number): T => items[index % items.length] as T;
@@ -183,11 +183,11 @@ export function demoData(): Data {
     else addMovie(data, title, { file: null, available: false, released: -120, lastSearch: null });
   }
   addMovie(data, HOSTILE, { file: null, lastSearch: null });
-  addMovie(data, 'Der neue Nachbar', { file: null, released: 3, lastSearch: 1 });
-  addMovie(data, 'Vermessung der Heide', { file: { languages: ['German'], audio: 'eng/fre' } });
-  addMovie(data, 'Altes Band', { profile: 10, file: { score: 100 } });
-  addMovie(data, 'Das große Watt', { file: { quality: 'Bluray-2160p', score: 9000 } });
-  addMovie(data, 'Zweite Fassung', { file: { revision: 2, score: 9000 } });
+  addMovie(data, 'The New Neighbor', { file: null, released: 3, lastSearch: 1 });
+  addMovie(data, 'Surveying the Heath', { file: { languages: ['German'], audio: 'eng/fre' } });
+  addMovie(data, 'Old Tape', { profile: 10, file: { score: 100 } });
+  addMovie(data, 'The Great Mudflats', { file: { quality: 'Bluray-2160p', score: 9000 } });
+  addMovie(data, 'Second Version', { file: { revision: 2, score: 9000 } });
 
   SERIES.forEach((title, index) => {
     const series = addSeries(data, title);
@@ -207,8 +207,8 @@ export function demoData(): Data {
       }
     }
   });
-  const anime = addSeries(data, 'Mondkatzen', { type: 'anime' });
+  const anime = addSeries(data, 'Moon Cats', { type: 'anime' });
   for (let episode = 1; episode <= 5; episode++) addEpisode(data, anime, 1, episode, { file: null, lastSearch: 30 + episode });
-  addSeries(data, 'Nicht überwacht', { monitored: false });
+  addSeries(data, 'Not Monitored', { monitored: false });
   return data;
 }

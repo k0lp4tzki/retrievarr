@@ -3,11 +3,21 @@
  * database, so a copied database alone is worthless. Whoever gets both can read the keys.
  */
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, constants, fstatSync, openSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { privateDir, privateFile, StartError } from '../shared/guard.ts';
 
 const TAG = 16;
+
+/** Null if there is no such file. A pipe must not make the start wait, so it is opened without waiting. */
+function openToRead(file: string): number | null {
+  try {
+    return openSync(file, constants.O_RDONLY | (constants.O_NONBLOCK ?? 0));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw error;
+  }
+}
 
 export class Vault {
   readonly #key: Buffer;
@@ -22,14 +32,23 @@ export class Vault {
 
   /** Reads the key file. If it does not exist yet, it is created with a random secret. */
   static open(file: string): Vault {
-    if (!existsSync(file)) {
+    let opened = openToRead(file);
+    if (opened === null) {
       privateDir(dirname(file));
       writeFileSync(file, `${randomBytes(32).toString('hex')}\n`, { flag: 'wx', mode: 0o600, flush: true });
+      opened = openSync(file, 'r');
     }
-    // Asked first: with the rights of a file, nobody could open a folder any more.
-    if (!statSync(file).isFile()) throw new StartError(`RETRIEVARR_SECRET_FILE must name a file. This is none: ${file}`);
-    privateFile(file);
-    return new Vault(readFileSync(file, 'utf8').trim());
+    // From here on, only the open file counts. Whoever exchanges the one with this name changes nothing.
+    try {
+      // Asked first: with the rights of a file, nobody could open a folder any more.
+      if (!fstatSync(opened).isFile()) {
+        throw new StartError(`RETRIEVARR_SECRET_FILE must name a file. This is none: ${file}`);
+      }
+      privateFile(file, opened);
+      return new Vault(readFileSync(opened, 'utf8').trim());
+    } finally {
+      closeSync(opened);
+    }
   }
 
   /**

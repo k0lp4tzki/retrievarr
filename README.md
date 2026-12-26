@@ -1,93 +1,93 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/bilder/banner-dunkel.svg">
-  <img alt="Retrievarr: Lässt Radarr und Sonarr noch einmal suchen, wo sie längst aufgehört haben." src="docs/bilder/banner-hell.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+  <img alt="Retrievarr: has Radarr and Sonarr search again where they stopped long ago." src="docs/images/banner-light.svg" width="100%">
 </picture>
 
-**Version 0.2** · Vorabversion · Lizenz [AGPL-3.0](LICENSE) · läuft mit [Bun](https://bun.sh), ohne weitere Pakete
+**Version 0.2** · pre-release version · license [AGPL-3.0](LICENSE) · runs with [Bun](https://bun.sh), without further packages
 
-Radarr und Sonarr suchen einen Titel einmal gründlich und achten danach nur noch auf Neues. Ältere Lücken bleiben liegen. Retrievarr findet sie und lässt die Apps noch einmal suchen: nach allem, was fehlt, und nach Ersatz für Dateien, die nicht deinem Profil entsprechen.
+Radarr and Sonarr search thoroughly for a title once and after that only watch for new releases. Older gaps stay open. Retrievarr finds them and has the apps search again: for everything that is missing, and for replacements of files that do not match your profile.
 
 > [!IMPORTANT]
-> Dieses Programm hat eine KI geschrieben (Claude Opus 5.6), im Auftrag und nach den Vorgaben eines Menschen. Geprüft haben es Tests und weitere KI-Agents, **aber noch kein unabhängiger Mensch**. Bis dahin gehört es nicht ins Internet. Damit du dir selbst ein Bild machen kannst, liegt hier alles offen: jeder Test, jeder gefundene Fehler, jede Arbeitsstunde und jeder Auftrag an die 88 Agents. Nicht veröffentlicht sind das Gespräch mit der Hauptsitzung, weil es private Angaben enthält, und einige Arbeitsunterlagen der Agents, etwa der Entwurf von Version 0.2.
+> This program was written by an AI (Claude Opus 5.6), on behalf of a human and according to their requirements. It was checked by tests and by other AI agents, **but not yet by an independent human**. Until then, it does not belong on the internet. So that you can judge for yourself, everything is open here: every test, every error found, every hour of work and every prompt for the 105 agents. Not published are the conversation with the main session, because it contains private details, and some working papers of the agents, such as the design of version 0.2. One helper that only looked something up in public help pages is not counted.
 
-## Was es tut
+## What it does
 
-- **Es sucht nur, was dein Profil verlangt.** Was fehlt oder gegen das Profil verstößt, zum Beispiel die falsche Sprache hat, kommt der Reihe nach dran.
-- **Es hält sich zurück.** Limits pro Stunde und Tag, wachsende Wartezeiten, Pausen bei voller Warteschlange oder wenig Platz.
-- **Es lässt sich anhalten.** Sobald eine Suche eingeschaltet ist, steht der Notstopp auf jeder Seite. Er übersteht einen Neustart und wirkt auch bei voller Festplatte, lässt sich dann aber erst speichern, wenn wieder Platz ist.
-- **Es lädt, löscht und ändert nichts selbst.** Die einzige schreibende Aktion ist „Suche auslösen“, und die schaltest du für jede App bewusst ein.
+- **It only searches for what your profile asks for.** Whatever is missing or violates the profile, for example because it has the wrong language, gets its turn.
+- **It holds back.** Limits per hour and day, growing waiting times, pauses when the queue is full or space is short.
+- **It can be stopped.** As soon as searching is switched on, the emergency stop is on every page. It survives a restart and works even with a full disk, but can then only be stored once there is space again.
+- **It downloads, deletes and changes nothing itself.** The only action that writes is "trigger a search", and you switch that on deliberately for each app.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/bilder/aufbau-dunkel.svg">
-  <img alt="Der Browser spricht nur mit dem Prozess web, dieser nur mit dem Prozess worker, und nur der spricht mit Radarr und Sonarr." src="docs/bilder/aufbau-hell.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
+  <img alt="The browser only talks to the process web, that one only to the process worker, and only the worker talks to Radarr and Sonarr." src="docs/images/architecture-light.svg" width="100%">
 </picture>
 
-## Wie es aussieht
+## What it looks like
 
-<img src="docs/bilder/oberflaeche.jpg" alt="Die Übersicht der Demo: Was gerade gesucht wird, wie viele Filme noch nicht am Ziel sind und warum. Links der Notstopp." width="900">
+<img src="docs/images/overview.jpg" alt="The overview of the demo: what is being searched, how many movies are not on target yet, and why. On the left, the emergency stop." width="900">
 
-*Die Übersicht der Demo, mit erfundenen Filmen.*
+*The overview of the demo, with invented movies.* The page speaks English and German, depending on your browser.
 
-## Auf einen Blick
+## At a glance
 
-| Thema | Stand |
+| Topic | State |
 |---|---|
-| **Automatische Tests** | 453, davon 451 bestanden, 0 fehlgeschlagen, 2 unter Windows nicht ausführbar · [Übersicht](docs/tests.md) |
-| **Fehlerprobe** | 397 von 397 absichtlich eingebauten Fehlern bemerkt · [Liste](docs/fehlerprobe.md) |
-| **Prüfung durch KI-Agents** | 13 Runden mit 77 Agents, 310 Befunde, davon 296 berechtigt · [Prüfrunden](docs/pruefrunden.md) |
-| **Sicherheit** | 16 der 20 einzelnen Huntarr-Befunde erledigt, 2 teilweise, 2 folgen mit dem Docker-Image · [Sicherheitsprüfung](docs/sicherheitspruefung.md) |
-| **Arbeitszeit der KI** | 11:20 h Hauptsitzung und 21:49 h Agents · [Entwicklung](docs/entwicklung.md) |
-| **Umfang** | 8.278 Zeilen Programm, 8.455 Zeilen Tests, keine Laufzeit-Abhängigkeiten |
+| **Automatic tests** | 455, of which 452 passed, 0 failed and 3 cannot run on Windows. On Linux, all 453 tests of that time passed in the [first run on GitHub](docs/ci.md#the-first-run) · [Overview](docs/tests.md) |
+| **Mutation tests** | 399 of 399 mistakes built in on purpose were noticed · [List](docs/mutation-tests.md) |
+| **Review by AI agents** | 14 rounds with 83 agents, 329 findings, of which 315 were justified · [Review rounds](docs/review-rounds.md) |
+| **Security** | 16 of the 20 single Huntarr findings dealt with, 2 partly, 2 follow with the Docker image · [Security review](docs/security-review.md) |
+| **Working time of the AI** | 12:17 h main session and 22:56 h agents · [Development](docs/development.md) |
+| **Size** | 8,300 lines of program, 8,498 lines of tests, no runtime dependencies |
 
-## Ausprobieren
+## Trying it out
 
-Installiere [Bun](https://bun.sh) ab Version 1.4, öffne ein Terminal im heruntergeladenen Ordner und starte die Demo. Sie läuft mit erfundenen Filmen und Serien, ohne echtes Radarr oder Sonarr:
+Install [Bun](https://bun.sh) 1.4 or later, open a terminal in the downloaded folder and start the demo. It runs with invented movies and series, without a real Radarr or Sonarr:
 
 ```
 bun run demo
 ```
 
-Mit deinen eigenen Apps geht es mit `bun run start`. Unterstützt werden Radarr ab 5.10.4 und Sonarr ab 4.0.10. Wie du sie verbindest, die Suche einschaltest und den Zugriff absicherst, steht in der [Anleitung](ANLEITUNG.md).
+With your own apps, use `bun run start`. Radarr 5.10.4 or later and Sonarr 4.0.10 or later are supported. The [guide](GUIDE.md) explains how to connect them, switch on searching and secure the access.
 
-## Wie es getestet wurde
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/bilder/testwachstum-dunkel.svg">
-  <img alt="Die Zahl der Tests wuchs von 127 auf 453." src="docs/bilder/testwachstum-hell.svg" width="100%">
-</picture>
-
-Neue Tests kamen mit jeder neuen Funktion und mit gefundenen Fehlern dazu. Zusätzlich prüft die [Fehlerprobe](docs/fehlerprobe.md) die Tests selbst: Sie baut typische Fehler ein und meldet jeden, den kein Test bemerkt. Für Pull Requests ist eine [automatische Prüfung](docs/ci.md) vorbereitet. Bis zum 26.12.2026 ist sie noch nie gelaufen. Was seitdem lief, zeigt der Reiter „Actions“. Erst nach der Einrichtung auf GitHub sperrt sie das Übernehmen, bis alles bestanden ist.
-
-## Wie es entstanden ist
+## How it was tested
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/bilder/zeitstrahl-dunkel.svg">
-  <img alt="Zeitstrahl vom 25.12. 21:34 bis 26.12. 19:47 Uhr: Hauptsitzung und Agents." src="docs/bilder/zeitstrahl-hell.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-growth-dark.svg">
+  <img alt="The number of tests grew from 127 to 455." src="docs/images/test-growth-light.svg" width="100%">
 </picture>
 
-Kein einzelner Prompt und kein Nachmittag: Zwischen dem ersten Konzept und diesem Stand liegen 22:13 h, in 14:32 h davon hat die KI gearbeitet. Modell, Reasoning-Level, Denkzeit und Tokens jedes Agents stehen unter [Entwicklung](docs/entwicklung.md), ihre Aufträge im Wortlaut unter [Prompts](prompts/README.md).
+New tests came with every new feature and with errors that were found. In addition, the [mutation tests](docs/mutation-tests.md) check the tests themselves: they build in typical mistakes and report each one that no test notices. On GitHub, [automatic checks](docs/ci.md) run for every pull request. They only block merging after the merge protection has been set up.
 
-## Was noch fehlt
+## How it was made
 
-- Eine Prüfung durch einen unabhängigen Menschen.
-- Erfahrung mit echten Apps: Suchen ausgelöst wurden bisher nur in nachgebauten, gelesen wurde auch aus echten.
-- Ein Docker-Image, der Betrieb unter Linux, eine Anmeldung mit zweitem Faktor.
-- Ruhezeiten, die Kontrolle, ob ein Download importiert wurde, und ein Schutz vor endlosem Ersetzen.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline-dark.svg">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 26, 22:08: main session and agents." src="docs/images/timeline-light.svg" width="100%">
+</picture>
 
-„Retrievarr“ ist ein Arbeitsname. Das Projekt ist eigenständig und gehört nicht zu Radarr, Sonarr, Huntarr oder Newtarr.
+Not a single prompt, and not one afternoon: 24:34 h lie between the first concept and this state, and the AI worked during 15:30 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
 
-## Alle Dokumente
+## What is still missing
 
-| Dokument | Inhalt |
+- A review by an independent human.
+- Experience with real apps: so far, searches were triggered only in stand-in apps. Reading was also tried with real ones.
+- A Docker image, everyday use on Linux, a login with a second factor.
+- Quiet hours, a check whether a download was imported, and protection against endless replacing.
+
+"Retrievarr" is a working title. The project is independent and not affiliated with Radarr, Sonarr, Huntarr or Newtarr.
+
+## All documents
+
+| Document | Content |
 |---|---|
-| [Anleitung](ANLEITUNG.md) | Starten, verbinden, suchen lassen, absichern |
-| [Konzept](KONZEPT.md) | Was Retrievarr tun soll, und was nicht |
-| [Sicherheitskonzept](SICHERHEITSKONZEPT.md) | Regeln, Huntarr-Befunde, bekannte Grenzen |
-| [Sicherheitsprüfung](docs/sicherheitspruefung.md) | Was angegriffen wurde und was dabei herauskam |
-| [Tests](docs/tests.md) | Alle Tests mit Zweck und Ergebnis |
-| [Fehlerprobe](docs/fehlerprobe.md) | Der Test der Tests |
-| [Prüfrunden](docs/pruefrunden.md) | Alle Befunde der Agents, mit vollständigen Berichten |
-| [Entwicklung](docs/entwicklung.md) | Ablauf, Laufzeiten, Modell und Reasoning |
-| [Prompts](prompts/README.md) | Die Aufträge aller 88 Agents |
-| [CI/CD](docs/ci.md) | Was bei jedem Pull Request geprüft wird |
-| [Sicherheitslücke melden](SECURITY.md) | Bitte privat, nicht als Issue |
+| [Guide](GUIDE.md) | Starting, connecting, searching, securing |
+| [Concept](CONCEPT.md) | What Retrievarr is meant to do, and what not |
+| [Security concept](SECURITY-CONCEPT.md) | Rules, Huntarr findings, known limits |
+| [Security review](docs/security-review.md) | What was attacked, and what came of it |
+| [Tests](docs/tests.md) | All tests with purpose and result |
+| [Mutation tests](docs/mutation-tests.md) | The test of the tests |
+| [Review rounds](docs/review-rounds.md) | All findings of the agents, with complete reports |
+| [Development](docs/development.md) | Course, runtimes, model and reasoning |
+| [Prompts](prompts/README.md) | The prompts of all 105 agents |
+| [CI/CD](docs/ci.md) | What is checked for every pull request |
+| [Reporting a vulnerability](SECURITY.md) | Privately please, not as an issue |

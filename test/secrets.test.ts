@@ -2,10 +2,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { Database } from 'bun:sqlite';
 import { randomBytes } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { existsSync, fstatSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { newKey, startFakeArr, type FakeArr } from '../dev/fake-arr.ts';
 import { demoData } from '../dev/sample.ts';
+import { system } from '../src/shared/guard.ts';
 import { DEFAULT_SETTINGS } from '../src/shared/protocol.ts';
 import { Connections } from '../src/worker/connections.ts';
 import { WorkerStore } from '../src/worker/store.ts';
@@ -70,7 +71,7 @@ describe('API keys', () => {
 
     const everything = { sent: app.sent.join('\n'), log: app.lines.join('\n'), files: contentOf(app.dir) };
     expect(app.sent.length).toBeGreaterThan(120);
-    expect(everything.sent).toContain('Der stille Hafen');
+    expect(everything.sent).toContain('The Silent Harbor');
     for (const { key } of [radarr, sonarr]) {
       for (const disguise of disguises(key)) {
         for (const [place, content] of Object.entries(everything)) {
@@ -327,6 +328,41 @@ describe('the encryption', () => {
     // The usual ways to make one by hand stay possible.
     writeFileSync(file, `${randomBytes(48).toString('base64')}\n${randomBytes(16).toString('base64')}\n`);
     expect(() => Vault.open(file)).not.toThrow();
+  });
+
+  test('judges and reads the file it has opened, even if someone exchanges it meanwhile', () => {
+    const dir = tempDir();
+    const [file, away] = [join(dir, 'master.key'), join(dir, 'away')];
+    writeFileSync(file, secret);
+    const real = { ...system };
+    const sizes: number[] = [];
+    Object.assign(system, {
+      me: () => 1000,
+      rights: (place) => {
+        if (!existsSync(away)) {
+          renameSync(file, away);
+          writeFileSync(file, 'x'.repeat(40));
+        }
+        sizes.push((typeof place === 'number' ? fstatSync(place) : statSync(place)).size);
+        return { mode: 0o600, uid: 1000 };
+      },
+    } satisfies Partial<typeof system>);
+    try {
+      const sealed = new Vault(secret).seal('geheim', 'x');
+      expect(Vault.open(file).unseal(sealed, 'x')).toBe('geheim');
+      expect(sizes).toEqual([secret.length]);
+    } finally {
+      Object.assign(system, real);
+    }
+  });
+
+  test.skipIf(process.platform === 'win32')('does not wait at a pipe in place of the file', () => {
+    const file = join(tempDir(), 'pipe');
+    expect(Bun.spawnSync(['mkfifo', file]).exitCode).toBe(0);
+    // In a process of its own, because nothing could end the waiting in this one.
+    const program = `import { Vault } from './src/worker/vault.ts'; Vault.open(${JSON.stringify(file)});`;
+    const { stderr } = Bun.spawnSync([process.execPath, '-e', program], { cwd: join(import.meta.dir, '..'), timeout: 10_000 });
+    expect(stderr.toString()).toContain('must name a file');
   });
 
   test('without the key file, a copied database is worthless, and the program says so', async () => {

@@ -65,9 +65,9 @@ test('findings can be filtered, searched and paged through without gaps', async 
   expect(new Set(pages.map((row) => `${row.title} ${row.season} ${row.episode}`)).size).toBe(pages.length);
   expect(pages.every((row) => row.reason === 'missing' && row.score === null)).toBe(true);
 
-  const found = await command('findings', { connection, search: 'ARCHIVARIN', page: 1 });
+  const found = await command('findings', { connection, search: 'ARCHIVIST', page: 1 });
   expect(found.total).toBeGreaterThan(0);
-  expect(found.rows.every((row: any) => row.title === 'Die Archivarin')).toBe(true);
+  expect(found.rows.every((row: any) => row.title === 'The Archivist')).toBe(true);
   expect((await command('findings', { connection, search: '%', page: 1 })).total).toBe(0);
 });
 

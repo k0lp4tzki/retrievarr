@@ -1,0 +1,2963 @@
+[
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 1,
+  "title": "accepted input makes the program permanently unusable",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 2,
+  "title": "one crafted media file takes down the start page for all apps",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 3,
+  "title": "a hostile app disables the worker for everyone and cannot be removed in the browser",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 4,
+  "title": "deleting or moving a connection does not stop its scan, and the old key keeps being sent",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 5,
+  "title": "a stranger can keep the owner locked out, including the documented recovery",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 6,
+  "title": "the event list can be emptied",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 7,
+  "title": "a hijacked session can explore the network",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 8,
+  "title": "the address check and the request resolve the name separately",
+  "severity": "low",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 9,
+  "title": "a running change revives a deleted connection, even after \"sign out everywhere\"",
+  "severity": "low",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 10,
+  "title": "a stranger can flood the log",
+  "severity": "low",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 11,
+  "title": "planted cookies lock a browser out",
+  "severity": "low",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "1",
+  "area": "Everything",
+  "no": 12,
+  "title": "the default key file lies next to the databases",
+  "severity": "low",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 1,
+  "title": "Language hint claims a missing audio track when the track only has no language tag (all Sonarr v4, Radarr 5.x to 7.0.0)",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 2,
+  "title": "Older Sonarr v4 and Radarr v5 releases: almost all files vanish silently and the page says \"Alles am Ziel\"",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 3,
+  "title": "A file whose quality ranks above the cutoff but is not allowed in the profile is planned forever, although the app refuses every release",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 4,
+  "title": "PROPER and REPACK files: with the default setting the app refuses every normal release, but the program plans them without a word",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 5,
+  "title": "The plan counts one search for a season of anime or specials, but Sonarr sends one query per episode",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 6,
+  "title": "Radarr: unreleased movies count as missing, and a movie long in cinemas is called \"frisch erschienen\"",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 7,
+  "title": "The hint \"Upgrades sind abgeschaltet\" says the app never replaces the file, but PROPER and REPACK releases still replace it",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 8,
+  "title": "\"Auflösung zu niedrig\" is wrong when the file and the cutoff have the same resolution",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 9,
+  "title": "The language table lacks three codes that Radarr itself maps, so the hint can be false",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 10,
+  "title": "Radarr can leave out hasFile for a single movie, and the whole library is then refused",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "core",
+  "no": 11,
+  "title": "KONZEPT.md says Sonarr results count files, but the program counts episodes",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 1,
+  "title": "Older Sonarr and Radarr versions: items with a file vanish from the result without any message",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 2,
+  "title": "Movies whose release is still ahead are shown as missing and as 'frisch erschienen'",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 3,
+  "title": "Files far below the profile count as 'Am Ziel' when the profile has upgrades switched off",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 4,
+  "title": "Specials are planned as one search, but Sonarr runs one search per episode for them",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 5,
+  "title": "'Alles am Ziel' also counts items that are not released yet",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 6,
+  "title": "The hints page says 'Keine Auffälligkeiten.' for apps that were never read",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 7,
+  "title": "When a check ends between two pages, 'Weitere anzeigen' repeats rows and skips others",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 8,
+  "title": "After one reason runs out, the shares of the remaining ones are off for up to 11 searches",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 9,
+  "title": "A season row says 'nie gesucht' when only one of its episodes was never searched",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 10,
+  "title": "Double episodes count once for the season limit, but the texts promise episodes",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 11,
+  "title": "An app that is in the form and in the configuration is listed and planned twice",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "plan",
+  "no": 12,
+  "title": "A season with more than 2000 open episodes shows two different numbers in one row",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 1,
+  "title": "The connection form recommends a key file as \"safer\" without saying that the key then lies there in plain text",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 2,
+  "title": "Connecting the first app seems to do nothing when the address already ends in #/overview",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 3,
+  "title": "The hints page says \"Keine Auffälligkeiten\" for an app that was never checked",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 4,
+  "title": "\"Als Nächstes\" and \"Offen\" stay on \"Noch kein Ergebnis\" after the check is done, and clicking the menu entry again does nothing",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 5,
+  "title": "\"Gespeichert.\" stays visible after later changes, so \"Voreinstellung einsetzen\" looks saved but is not",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 6,
+  "title": "\"Alles am Ziel\" is shown when it is not true: unreleased titles, nothing monitored, or upgrades switched off",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 7,
+  "title": "\"Auflösung zu niedrig\" is wrong for files that already have the right resolution",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 8,
+  "title": "While a check runs, keyboard focus is thrown back to the heading every 1.5 seconds",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 9,
+  "title": "\"Abbrechen\" does not cancel: the connection is saved anyway and the page jumps",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 10,
+  "title": "Every typed search makes a screen reader read out the whole table",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 11,
+  "title": "A late answer from the page just left resets the form on the new page",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 12,
+  "title": "A late answer of \"Offen\" rewrites the address of another page, which then switches by itself",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 13,
+  "title": "After a check in the meantime, \"Weitere anzeigen\" silently skips entries",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 14,
+  "title": "Movies that are not out yet are labelled \"frisch erschienen\" with a date in the future",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 15,
+  "title": "A whole season is called \"nie gesucht\" as soon as one of its episodes was never searched",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 16,
+  "title": "\"Geprüft gerade eben\" stays on the screen for hours",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 17,
+  "title": "\"gestern\", \"letzten Monat\" and \"letztes Jahr\" are often wrong by one",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 18,
+  "title": "Singular forms are missing: \"noch 1 Minuten\", \"1 minutes\", \"1 file … them\"",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 19,
+  "title": "German grammar: \"der Stand von 25.12.2026\"",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 20,
+  "title": "Behind a reverse proxy, a stopped Retrievarr is reported as an internal error with a reference to the log",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 21,
+  "title": "Tapping the menu entry of the open page does nothing, and on a phone the menu stays open",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 22,
+  "title": "On low screens the last menu entries, including \"Abmelden\", are cut off and cannot be scrolled to",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 23,
+  "title": "Opening the page by the server's name shows a line of code instead of a page",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "page",
+  "no": 24,
+  "title": "A password that is too long is refused as too short",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 1,
+  "title": "The named test would not notice an API key in the web process's log",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 2,
+  "title": "The key crosses the network in clear text at every check if the app address is http://",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 3,
+  "title": "After five wrong passwords, the new code from reset-login is refused for up to 15 minutes",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 4,
+  "title": "reset-login as printed resets the wrong folder and reports success if RETRIEVARR_DATA was set at the start",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 5,
+  "title": "The recommended HTTPS way fails with nginx defaults, and the error points to the wrong cause",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 6,
+  "title": "'Dateirechte werden geprüft' is not proven by the test start",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 7,
+  "title": "Rows 10 and 18: daily scan and stopped build or merge do not exist, but the table shows both as covered",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 8,
+  "title": "'Keine freien Adressen oder Aufrufe' is wrong for creating and changing connections",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 9,
+  "title": "'Von deren Antwort erfährt niemand etwas' is wrong for stored connections",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 10,
+  "title": "'Eingaben mit ../ werden abgelehnt' is wrong: they are accepted and tidied up",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 11,
+  "title": "No test proves the login limit per account",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 12,
+  "title": "'Öffentlich sind nur …' leaves out the setup",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 13,
+  "title": "'Keine Telemetrie und keine Verbindungen außer …': Bun's crash reports are not switched off",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 14,
+  "title": "The check 'Geheimnis nicht im Datenordner' only compares the text of the paths",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 15,
+  "title": "The list 'Bekannte Grenzen' omits that version 0.1 has no containers and no separate users",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 16,
+  "title": "A deleted connection stays in the database side file although the page says it is forgotten",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 17,
+  "title": "'Kennt keine Keys' only holds for stored keys",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 18,
+  "title": "The demo contacts the user's own Radarr if RADARR_2_URL is set",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 19,
+  "title": "A key directly in a variable is not always refused",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 20,
+  "title": "With an IPv6 address, the start shows an address that cannot be opened",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 21,
+  "title": "prove-tests does not work 'nacheinander' in one copy",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 22,
+  "title": "Version 0.1 counts episodes for Sonarr, not files",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 23,
+  "title": "A season search starts at four files or missing episodes, not at four open episodes",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 24,
+  "title": "Class A has an exception that the concept does not mention",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 25,
+  "title": "Some later functions are described as present and assigned to no version",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "2",
+  "area": "docs",
+  "no": 26,
+  "title": "The log can show part of a known secret",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 1,
+  "title": "Requests from other addresses wipe out the lock on a known address, so guessing there is no longer limited to 5",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 2,
+  "title": "A stranger can fill the log without any limit by breaking off login requests",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 3,
+  "title": "After reset-login, the sign-in that belongs to the new setup is refused for up to 15 minutes",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 4,
+  "title": "'busy' answers count as attempts: strangers can lock out a known address although the owner types the right password",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 5,
+  "title": "A stolen copy of the session survives the password change, while the page says all other devices were signed out",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 6,
+  "title": "An intruder's addresses stay 'known' after a reset, and 500 sign-ins push the owner's own address out",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 7,
+  "title": "Attempts refused because of the strangers' total use up the owner's own five",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 8,
+  "title": "A planted cookie from an older, still valid session locks the user out of this browser",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 9,
+  "title": "Guessing the old password with a stolen session is shown as a failed and blocked sign-in",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 10,
+  "title": "login_blocked is recorded several times for one lock, and the strangers' total is blamed on one address",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 11,
+  "title": "Locks follow the system clock: after a correction, 15 minutes can become a day",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 12,
+  "title": "reset-login never appears in the log",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "login",
+  "no": 13,
+  "title": "The accepted limit in section 11 describes the lock as weaker than it is",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 1,
+  "title": "A blank before or after a key in the address field gets past key_misplaced, and the key goes to the name lookup",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 2,
+  "title": "Neither document says that the key travels unencrypted to Radarr/Sonarr at every check when the address starts with http",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 3,
+  "title": "'So kann niemand einen gespeicherten Key an einen fremden Server umleiten' is false, and the known limit on the name service leaves out that the key is handed over",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 4,
+  "title": "Closing the demo window leaves the database and its secret side by side in the temporary folder, including a key entered by hand",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 5,
+  "title": "Deleted and replaced keys stay in worker.db-wal, on Windows even after Ctrl+C and a restart",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 6,
+  "title": "A long own key in the name field is not recognised, because the field cuts it off at 40 characters",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 7,
+  "title": "The check 'secret outside of the data folder' compares only text and lets a secret inside it pass",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 8,
+  "title": "The secret does not always lie outside of the project folder, and a backup of the user profile contains both",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 9,
+  "title": "'Keine Telemetrie und keine Verbindungen außer zu den eingetragenen Apps' is not true for Bun itself",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 10,
+  "title": "If the worker is started directly, BUN_CONFIG_VERBOSE_FETCH writes the key readably into its output",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 11,
+  "title": "A new name given in the meantime is overwritten by a late answer",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 12,
+  "title": "Whoever is signed in can blank words in the worker's log by entering them as an API key",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 13,
+  "title": "The text for an unreadable key leads the owner to send the key to a changed address",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 14,
+  "title": "Known limit on wrong passwords: 'von denen sich noch niemand angemeldet hat' leaves out the 30 days",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "keys",
+  "no": 15,
+  "title": "If RETRIEVARR_SECRET_FILE names a folder, the program takes away the rights to that folder on Linux",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "reader",
+  "no": 1,
+  "title": "Titles that are slow to compare block the worker for minutes: every page fails and the connection can no longer be removed on the page",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "reader",
+  "no": 2,
+  "title": "Cut-off texts keep the whole original in memory, so a hostile app can fill the memory far below the item limit",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "reader",
+  "no": 3,
+  "title": "The language comparison for the hints blocks the worker for up to minutes, so start page and hints fail for all apps",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "reader",
+  "no": 4,
+  "title": "The limit of 100 MB per list shuts out real large Radarr libraries completely, from roughly 16,000 movies on",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "3",
+  "area": "reader",
+  "no": 5,
+  "title": "A valid score above one billion in any profile makes the whole app unreadable",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 1,
+  "title": "The answer \"key_misplaced\" lets a stolen login complete a stored API key piece by piece",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 2,
+  "title": "A second start on the same port is not refused: the page of the demo is then the real program",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 3,
+  "title": "Since the change to journal_mode DELETE, any short reader makes changes to connections fail at once",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 4,
+  "title": "On Linux, nohup does not keep the program running, and closing the terminal skips the orderly end",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 5,
+  "title": "On Linux, worker and web keep running when start.ts is killed hard",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 6,
+  "title": "The demo takes a demo that has been running for more than a day for a leftover",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 7,
+  "title": "The secret can silently end up somewhere else than written: \"~/...\" becomes a folder in the project",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 8,
+  "title": "HTTPS with an own certificate is impossible, although the README recommends HTTPS at the app",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "keys",
+  "no": 9,
+  "title": "A secret file that consists only of zero bytes is accepted",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "reader",
+  "no": 1,
+  "title": "A hostile Sonarr can fill several gigabytes of worker memory: raw episodes with all their languages stay in memory until each list ends, and the 200,000 cap is not counted across parallel lists",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "reader",
+  "no": 2,
+  "title": "Sorting 'open items' still blocks the worker for 5 to 9 seconds and takes about 780 MB more per request, because NFKD makes a title up to 18 times longer",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "reader",
+  "no": 3,
+  "title": "'Als Nächstes' mixes two different plans without a notice if the settings change between two parts of the list",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "reader",
+  "no": 4,
+  "title": "The count of audio tracks counts words instead of tracks, so a track tagged with two languages hides one without a language and German is reported as missing",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "reader",
+  "no": 5,
+  "title": "An audio code that the list does not know counts as proof that the stored language is missing",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "reader",
+  "no": 6,
+  "title": "The hint states as a fact that a stored language has no track and advises changing it, although the track may only be labelled wrongly",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 1,
+  "title": "README recommends HTTPS at the app as the remedy, but not that self-signed and own-CA certificates are refused",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 2,
+  "title": "Without HTTPS the whole login can be stolen with any click, not only the password while typing",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 3,
+  "title": "\"Wovor wir nicht schützen können\" names only root on the Docker host, but in 0.1 any program of the same user can read the keys",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 4,
+  "title": "Memory limit is stated far too low: \"etwa ein halbes Gigabyte\" was 1.8 GB at the peak, and 3.7 GB during the second check",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 5,
+  "title": "Event list says older entries are in the log, but there is no log file and after a restart they are nowhere to be seen",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 6,
+  "title": "README does not say that Retrievarr contacts the apps on its own at every start and every six hours",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 7,
+  "title": "Limits in the README leave out that Linux was never tried, and read as if only Windows were the weak case",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 8,
+  "title": "\"Alles, was überwacht ist und noch nicht dem Profil entspricht\" is no longer true since \"Kein Upgrade möglich\" exists",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 9,
+  "title": "Page still promises that nobody can redirect a stored key, while the README was limited to \"über die Seite\"",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 10,
+  "title": "After reset-login the setup page points to the wrong place for the code",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 11,
+  "title": "reset-login reports success in a folder without a login, although the README says it aborts",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 12,
+  "title": "Table row 1 proves the locked addresses only after an account exists; commands left open before setup go unnoticed",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 13,
+  "title": "\"werden für andere geschlossen, sonst startet nichts\" is not true for a secret file that belongs to another user",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 14,
+  "title": "Bold sentence \"Was Retrievarr speichert, ist verschlüsselt\" is true only for the keys",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 15,
+  "title": "\"Gelöscht heißt gelöscht\": the name of a removed connection stays in the event list",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 16,
+  "title": "Hint about files that cannot be judged gives the wrong reason for files the app never analysed",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "4",
+  "area": "docs",
+  "no": 17,
+  "title": "Singular and plural do not match: \"3 offene Dateien sind ein PROPER oder REPACK\"",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "keys",
+  "no": 1,
+  "title": "Closing the window can still cut the worker off: the 1.5 seconds only work for Ctrl+C",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "5",
+  "area": "reader",
+  "no": 1,
+  "title": "The plan's mark misses an episode that joins a planned season search: one entry is shown twice, another is lost, and nothing says so",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "reader",
+  "no": 2,
+  "title": "The new notice claims the list has changed, although often only a new check has run and the list is identical",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "reader",
+  "no": 3,
+  "title": "The table below the language hint still claims that there is no track for the stored language",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "reader",
+  "no": 4,
+  "title": "English text for exactly one file that cannot be judged is grammatically wrong since the change",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "docs",
+  "no": 1,
+  "title": "Signing out is named as the remedy against a listener, but whoever read the password simply signs in again",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "docs",
+  "no": 2,
+  "title": "A wrong path in NODE_EXTRA_CA_CERTS does not stop the start, although the README says so",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "docs",
+  "no": 3,
+  "title": "With a certificate authority of one's own, naming the file of the certificate does not help",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "docs",
+  "no": 4,
+  "title": "A key inside a longer address is not recognised, although the text says every sequence of 32 is",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "docs",
+  "no": 5,
+  "title": "\"Das Geheimnis dafür\" now refers to the wrong sentence",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "docs",
+  "no": 6,
+  "title": "Demo and program at the same time: in one browser, each sign-in ends the other one",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "docs",
+  "no": 7,
+  "title": "\"öffentliche Stelle\" means a government office in German",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "5",
+  "area": "docs",
+  "no": 8,
+  "title": "English: \"1 more file ... their audio tracks\"",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "suche",
+  "no": 1,
+  "title": "If a check of the library ends while a step is waiting for an answer, a file that has just vanished with many others is still searched, although more than 20 vanished files should end all searches.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "suche",
+  "no": 2,
+  "title": "A single failed read of the database in one of the two timers ends the whole program, page included, instead of causing a pause.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "suche",
+  "no": 3,
+  "title": "If the clock is set forward by a week or more while the program runs, everything it has just searched is due again at once and is searched a second time.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "suche",
+  "no": 4,
+  "title": "Whoever confirms that 25 files are really gone also confirms all others that a newer check has found missing in the meantime, without having seen their number.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "regeln",
+  "no": 1,
+  "title": "A season search also lets Sonarr download PROPERs for the finished episodes of that season, although the program treats finished files as untouchable in a search.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "regeln",
+  "no": 2,
+  "title": "A completely missing season with only 2 or 3 episodes is always searched episode by episode, and Sonarr refuses every season pack in such a search, so a title that exists only as a pack is never found.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "regeln",
+  "no": 3,
+  "title": "After a change of the language in a Radarr profile (or of the minimum score step in either app) the waiting times do not start again, although KONZEPT.md promises it.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "regeln",
+  "no": 4,
+  "title": "If an indexer in Sonarr only allows season packs for older seasons, a season with 4 or more open episodes plus one finished or unmonitored one is searched again and again without any chance.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "regeln",
+  "no": 5,
+  "title": "A film for which Radarr has no date but only this year as its year counts as released and is searched at once, even if it is only announced.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "schutz",
+  "no": 1,
+  "title": "With a full disk the emergency stop fails: the web process answers 500, usually before it has told the worker anything.",
+  "severity": "high",
+  "severityAfterSecondOpinion": "high",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "schutz",
+  "no": 2,
+  "title": "A search still goes out although more than 20 files have vanished, if the check that notices this ends while a search step is under way.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "schutz",
+  "no": 3,
+  "title": "An app that claims absurd download numbers makes the overview fail for all apps, and with it the page on which the connection could be deleted.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "schutz",
+  "no": 4,
+  "title": "Titles of a deleted connection can stay readable in worker.db, although the document says they disappear at once.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "schutz",
+  "no": 5,
+  "title": "A single root folder whose free space is negative or above 2^53 ends all searches of that app for good.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "schutz",
+  "no": 6,
+  "title": "The memory figures for a compromised app in section 11 are too low for what is new in 0.2.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "schutz",
+  "no": 7,
+  "title": "Section 11 does not say that a stolen session can also switch off the space check, the queue pause and disabled reasons.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "seite",
+  "no": 1,
+  "title": "The message that the emergency stop did NOT get through disappears by itself within 10 seconds, or never appears at all.",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "seite",
+  "no": 2,
+  "title": "After a disk was missing, the page tells the owner to click \"Jetzt prüfen\", but that cannot help until Radarr or Sonarr has read its folders again.",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "seite",
+  "no": 3,
+  "title": "A settings page left open in one window silently undoes limits that were lowered in another window, and says \"Gespeichert.\"",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "seite",
+  "no": 4,
+  "title": "The dialog for switching on says \"In Radarr ist kein Papierkorb eingerichtet\", although the owner has just set one up as the README asks.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "seite",
+  "no": 5,
+  "title": "An overview that stays visible stops looking for changes in the dry run, after an emergency stop and after a single failed request, and then shows an old state.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "seite",
+  "no": 6,
+  "title": "After a restart the card says the app could not be checked \"seit über einem Tag\", although it was checked minutes before.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "seite",
+  "no": 7,
+  "title": "Downloads that are stuck are shown as \"laden schon\", and when they fill the limit the page only says to wait, although nothing goes on without the owner.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "seite",
+  "no": 8,
+  "title": "Three README sentences promise something other than what happens: evenly spread searches, a pause for indexer problems, and an emergency stop on every page.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "6",
+  "area": "rest",
+  "no": 1,
+  "title": "If the folder for temporary files is tidied up while the program runs, the page loses the worker until the next restart: the searches go on, but neither the overview nor the emergency stop gets through any more, and the log says nothing about it.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "6",
+  "area": "rest",
+  "no": 2,
+  "title": "On Windows, marking text in the program's console window freezes the program at its next log line: the page then loads for ever, and the emergency stop gets no answer.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": null,
+  "justified": null
+ },
+ {
+  "round": "7",
+  "area": "searches",
+  "no": 1,
+  "title": "Vanished files are searched for up to six hours, because the re-read before each search ignores them",
+  "severity": "high",
+  "severityAfterSecondOpinion": "high",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "searches",
+  "no": 2,
+  "title": "Movies whose files vanish while a check is reading are forgotten and never counted as lost",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "searches",
+  "no": 3,
+  "title": "A second click on 'really gone' during a step makes an unexamined loss count as examined, and one search goes out",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "searches",
+  "no": 4,
+  "title": "'Everything is open' ignores unmonitored episodes, so a season search starts from two episodes where no pack can be accepted",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "operation",
+  "no": 1,
+  "title": "Text marked in the Windows console still stops the worker once 64 KB of log have piled up, and then the emergency stop does not get through",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "operation",
+  "no": 2,
+  "title": "On Linux, the socket is reopened in a folder that another user has created in the meantime, and the web process connects to whatever is there",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "operation",
+  "no": 3,
+  "title": "With a full disk, signing out fails without a word, and the web process does not name the reason for its own changes",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "operation",
+  "no": 4,
+  "title": "A new password can be stored while all old sessions stay valid",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "operation",
+  "no": 5,
+  "title": "If web.db is locked, every request holds up the whole web process for about 7 seconds, and the emergency stop can run into its time limit",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 1,
+  "title": "Any answer with status 200 counts as success, so the page can claim that the emergency stop got through when it did not",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 2,
+  "title": "The automatic look at the overview wipes away the message that switching off has failed",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 3,
+  "title": "The overview without any connection never looks again by itself",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 4,
+  "title": "The message about a failed stop can stand beside 'Notstopp aktiv' or 'Probelauf'",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 5,
+  "title": "With an expired login, the stop fails without a word",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 6,
+  "title": "'Weitere anzeigen' during a running refresh throws the reader back to the first 50 entries, and the page then stops refreshing",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 7,
+  "title": "Deleting a connection also uses up the budget of another app of the same kind, and the page does not say so",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 8,
+  "title": "The two-episode rule does not hold while one episode is still too new",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "7",
+  "area": "page and texts",
+  "no": 9,
+  "title": "KONZEPT.md section 5 describes other pages than the program has",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "searches",
+  "no": 1,
+  "title": "The whole check started by a search can fall into the middle of a loss and split it into two halves of up to 20 files, so nobody is warned",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "searches",
+  "no": 2,
+  "title": "'They are really gone' still forgets the files that vanished while the check was reading",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "operation",
+  "no": 1,
+  "title": "If the program ends while log lines are being left out, the note about it is missing",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "page and texts",
+  "no": 1,
+  "title": "With a full disk, the login page says that the emergency stop works, although nobody can reach it there",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "page and texts",
+  "no": 2,
+  "title": "A single failed look removes the message beside the button for good, in the very case in which switching off fails most easily",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "page and texts",
+  "no": 3,
+  "title": "With two apps of the same name, the message moves to the wrong card",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "page and texts",
+  "no": 4,
+  "title": "Error answers of a proxy are still not recognised in every case: the login page does not mention the failed stop, or the page says 'undefined'",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "page and texts",
+  "no": 5,
+  "title": "After 'Wartezeiten neu beginnen' in a longer list, the old dates stay, and after a failed 'Weitere anzeigen' the page no longer looks again",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "page and texts",
+  "no": 6,
+  "title": "KONZEPT.md says that the page 'Offen' is sorted by class, but it is sorted by title",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "8",
+  "area": "page and texts",
+  "no": 7,
+  "title": "The hint on the settings page leaves out the new exception for episodes that are not monitored",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "9",
+  "area": "vanished files",
+  "no": 1,
+  "title": "While a loss is open, files that have arrived or come back since are not among the known ones. If they vanish too, nobody is told, and the warning can even end by itself",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "9",
+  "area": "vanished files",
+  "no": 2,
+  "title": "'They are really gone' still forgets files that a re-read after the last search found missing, up to a whole season",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "9",
+  "area": "log, page and texts",
+  "no": 1,
+  "title": "A failed 'Weitere anzeigen' of a page that was already left freezes the page that is open now, for example the overview",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "9",
+  "area": "log, page and texts",
+  "no": 2,
+  "title": "The message that 'Suche ausschalten' has failed still gets lost if the look fails first, or if someone clicks 'Noch einmal versuchen'",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "9",
+  "area": "log, page and texts",
+  "no": 3,
+  "title": "Two more cases in which a list that is not longer no longer looks again by itself",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "9",
+  "area": "log, page and texts",
+  "no": 4,
+  "title": "On the page 'Verbindungen', the focus still moves to the wrong app if two have the same name",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "core",
+  "no": 1,
+  "title": "While a loss is open, the list of known files grows with every check and has no limit any more",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "core",
+  "no": 2,
+  "title": "If a part of the list arrives late, after 'Wartezeiten neu beginnen', the list keeps its old dates and never refreshes itself again",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "core",
+  "no": 3,
+  "title": "If starting the list again takes longer than ten seconds, the note about it is never shown",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "core",
+  "no": 4,
+  "title": "Under 'Als Nächstes' and 'Verlauf', the focus still moves to the wrong app if two have the same name",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "ci",
+  "no": 1,
+  "title": "The job \"Prüfung der Workflows\" always fails at actionlint, because ShellCheck objects to the sudo line in the workflow itself, so \"Freigabe\" can never turn green",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "ci",
+  "no": 2,
+  "title": "The same job also always fails at zizmor, because the pinned version reports every `uses: ./...` in the project",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "ci",
+  "no": 3,
+  "title": "docs/ci.md says that downloaded programs are pinned to a checksum, but Bun itself is downloaded without one",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "ci",
+  "no": 4,
+  "title": "The daily check stops by itself after 60 days without activity, and no document says so",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "ci",
+  "no": 5,
+  "title": "The long simulation does not use other random numbers in every run: the daily check repeats the start values of the pull request checks",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "ci",
+  "no": 6,
+  "title": "The comment \"on main every commit gets its result\" is wrong: GitHub cancels a waiting check when another push follows",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "ci",
+  "no": 7,
+  "title": "The list of files that can weaken the check leaves out several, among them bunfig.toml",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "ci",
+  "no": 8,
+  "title": "\"Jeder Verweis in den Dokumenten muss ein Ziel haben\" is not true for links to other websites",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 1,
+  "title": "\"214 berechtigt\" and \"jeden Befund zu widerlegen\" hide that two medium findings of round 6 and all 12 of round 1 never had a second check",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 2,
+  "title": "\"1470 von 1470 Fällen stimmen überein\" does not match the only documented comparison, which found 187 deviations, 85 of them still deliberately in place",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 3,
+  "title": "The list \"Was die Agents ohne Erfolg versucht haben\" contains attempts that did succeed at first",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 4,
+  "title": "The pages do not say that no agent checked the corrections to the sign-in after round 3",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 5,
+  "title": "\"Er bekommt nur eine Kopie des Programms und einen Auftrag\" is not true for at least 23 of the 53 agents",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 6,
+  "title": "\"446 Tests laufen bei jeder Änderung\" is not what happened so far",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 7,
+  "title": "The Fehlerprobe contains 388 mistakes, two of them were never tried, and the pages do not say so",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 8,
+  "title": "\"Aus diesen Dateien sind alle Zahlen und Grafiken berechnet\" is not true, and two test runs in the data are recorded wrongly",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 9,
+  "title": "The README promises an emergency stop that works with a full disk and survives a restart, but not both hold at once",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 10,
+  "title": "The statement about the guessable API key leaves out that a correction of our own opened the hole, and under which condition it worked",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 11,
+  "title": "\"146 Aussagen, jede doppelt geprüft\" does not say that the check found 8 of them wrong and 53 incomplete",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "figures",
+  "no": 12,
+  "title": "Small figures contradict each other or the raw data",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 1,
+  "title": "The report on the design still contains numbers from the owner's real library and download queue, although the page says that such details were removed.",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 2,
+  "title": "Three averages from the real Radarr list allow the share of movies with a file to be worked out.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 3,
+  "title": "The start page promises that every prompt is open, but the conversation in which the program was written is not published.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 4,
+  "title": "The research prompts name the exact versions of the owner's Radarr and Sonarr.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 5,
+  "title": "The start page says in the present tense that nothing can be merged without the automatic check, but this lock does not exist until the owner sets it up on GitHub.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 6,
+  "title": "The chart of the growing test collection claims to show every complete run, but it leaves out 8 of the 34.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 7,
+  "title": "The overview calls the review by agents of the same AI model an independent review.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 8,
+  "title": "The section for trying it out does not say that Bun has to be installed first, in which version, or where the command has to be run.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 9,
+  "title": "The timeline and the raw data show when the owner slept and, to the millisecond, when they wrote.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 10,
+  "title": "A few remarks about the owner and their computer have remained in prompts and reports.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 11,
+  "title": "Some removals carry the wrong label, so it looks as if data of the real library had been left behind on the computer.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 12,
+  "title": "Five subheadings in the report on round 6 show literal asterisks instead of bold text.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 13,
+  "title": "The table of reasoning levels adds up to 880 answers, while the total is given as 881.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "10",
+  "area": "privacy",
+  "no": 14,
+  "title": "The stated level change and the levels of the first four agents of round 6 contradict each other.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "core",
+  "no": 1,
+  "title": "The new Bun action cannot unpack Bun on windows-2025, because the Git for Windows on that image no longer contains unzip, so \"Alle Tests (Windows)\" and with it \"Freigabe\" always fail",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "core",
+  "no": 2,
+  "title": "docs/ci.md says that Dependabot proposes new versions every week, but it never does so for Bun, Gitleaks and Actionlint, and no document says that they have to be renewed by hand",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "core",
+  "no": 3,
+  "title": "On the page of open items, a late part of the list with the old filter still starts the new list again",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "figures",
+  "no": 1,
+  "title": "The corrected sentence on what the agents were given still leaves out round 10, although all eight agents there had the findings of every earlier round",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "figures",
+  "no": 2,
+  "title": "The answer to \"Lässt sich ein API-Key auslesen?\" names only one remaining way, although the security concept names two more",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "figures",
+  "no": 3,
+  "title": "\"Heute gelingt nichts davon\" is too strong for filling the memory: a hostile app can still make the worker use more than one gigabyte",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "figures",
+  "no": 4,
+  "title": "The head of docs/tests.md does not match the tables on the same page: 67 against 62 seconds, and 16.183 against 16.182 checks",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "figures",
+  "no": 5,
+  "title": "Two parts of the finding about the raw data are still open: the split of the thinking time has no source, and one run still has a wrong 0",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "figures",
+  "no": 6,
+  "title": "\"Er soll jeden Verdacht am laufenden Programm nachstellen\" is not what the assignments asked for",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "figures",
+  "no": 7,
+  "title": "The only recorded simulation with seven start values ran after round 10 and fits no row of the simulation table",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "privacy",
+  "no": 1,
+  "title": "The removed versions of the owner's Radarr and Sonarr can still be read exactly, because the report of round 10 explains what they were.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "privacy",
+  "no": 2,
+  "title": "The start page says that only the conversation with the main session is unpublished, but the reviewed design and other papers given to the agents are missing too.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "privacy",
+  "no": 3,
+  "title": "One half-sentence calculated from the real numbers remained in the report on the design, and it gives away roughly what share of the open titles was waiting in the queue.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "privacy",
+  "no": 4,
+  "title": "The removed detail about the owner as a person stands uncut in the prompts of two other rounds, in almost the same sentence.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "privacy",
+  "no": 5,
+  "title": "The report of round 10 points to a line of a test as holding one of the removed numbers, and nothing says whether that number was changed.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "privacy",
+  "no": 6,
+  "title": "In the report on round 1 the first item of a list is swallowed by the label in twelve places, and one heading in round 10 shows literal backticks.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "11",
+  "area": "privacy",
+  "no": 7,
+  "title": "A new sentence in the readme of the raw data says something else than it means.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 1,
+  "title": "While the repository is private, both CodeQL jobs and therefore \"Freigabe\" can never turn green, and no page says so.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 2,
+  "title": "\"Einmal einrichten\" has the wrong order for the plan and does not say that three of its five steps need a public repository.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 3,
+  "title": "No page tells the owner what becomes visible to everybody, for good, when the private repository is made public.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 4,
+  "title": "One sentence about the merge lock is wrong as soon as the repository is on GitHub, and about a dozen more become wrong with the first run or the licence file.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 5,
+  "title": "Whoever switches on CodeQL's \"Default setup\" on the page that step 3 opens blocks every merge, and docs/ci.md does not warn of it.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 6,
+  "title": "The check does not start by itself for the first pull request of a stranger, although docs/ci.md says it runs for every one.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 7,
+  "title": "SECURITY.md sends people to a button that does not exist until a later step of the setup, and names a tab that GitHub has renamed.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 8,
+  "title": "The project's own condition for a public beta cannot be met before the repository is public.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "12",
+  "area": "github",
+  "no": 9,
+  "title": "package.json allows version 3 of the AGPL only, while three pages just say \"AGPL-3.0\".",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "12",
+  "area": "linux",
+  "no": 1,
+  "title": "The time limits for the largest library (4000 ms and 1000 ms) are too tight for a runner with 2 processors, so \"Alle Tests\" can turn red at random",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "linux",
+  "no": 2,
+  "title": "Two tests that are not about time use the 400 ms limit and report \"timeout\" instead of \"unexpected_answer\" on a very busy computer",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "privacy",
+  "no": 1,
+  "title": "The report of round 11 and the published prompt of its second opinion still point to the place that lets a reader narrow down the removed versions of the owner's own apps.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "privacy",
+  "no": 2,
+  "title": "One sentence in the report on the design still gives, in rounded form, a result that was removed four lines further down after round 11.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "privacy",
+  "no": 3,
+  "title": "Four pages say that the API key is readable in the network 'at every check' with http://, but with the search switched on it is sent far more often.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "privacy",
+  "no": 4,
+  "title": "The security review page gives the memory limit without saying that it applies per app.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "privacy",
+  "no": 5,
+  "title": "The research report says that quotes from the Radarr and Sonarr source are left out, but it contains literal lines of code, and their licence is not named.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "12",
+  "area": "privacy",
+  "no": 6,
+  "title": "No page says that Retrievarr does not belong to Radarr, Sonarr or Huntarr.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 1,
+  "title": "Step 1 sets the name and e-mail address of the sender for one local folder only. It does not say so, cannot work in the given order, and is undone by the way out that step 4 recommends.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 2,
+  "title": "Step 2 says \"hochladen\" without saying how, although the guide is meant for somebody who has never done it.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 3,
+  "title": "Steps 7 and 9 leave out the last click that saves, so somebody who follows them literally has neither the merge lock nor the release approval.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 4,
+  "title": "The advice on what to check before publishing stands after the click that publishes.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 5,
+  "title": "The trial in step 8 does not say to wait, although at first the merge button is locked for every pull request.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 6,
+  "title": "The list of what the merge lock demands leaves out that a pull request has to be up to date with main.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 7,
+  "title": "A remainder of the removed reference to the versions of the owner's own apps is still there in two files.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 8,
+  "title": "Three details about the owner's computer and account stand unmarked in the new files of round 12, although the pages say that details about the computer were removed.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 9,
+  "title": "docs/pruefrunden.md says that statements about the first run now carry a date, but on three pages they do not.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 10,
+  "title": "In docs/tests.md the text around the list of full runs no longer fits the list.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "guide",
+  "no": 11,
+  "title": "The approval for strangers is not limited to their first pull request.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "tests",
+  "no": 1,
+  "title": "The test \"does not hold up the page or the other app\" does not notice if the apps are read one after the other, so that a hanging app holds up the check of the other one.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "tests",
+  "no": 2,
+  "title": "The test \"of an app that answers just quickly enough every time does not go on forever\" has only one slow answer, so it does not notice a time limit that starts anew with every request.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "tests",
+  "no": 3,
+  "title": "In \"is looked at again as soon as its library was read again\" the step is already over when the check begins, although the comment says that the check ends while a step is still busy.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "13",
+  "area": "tests",
+  "no": 4,
+  "title": "The test \"lets nothing through any more, not even what was already on its way to the app\" presses the emergency stop at the very first requests of a step, not while the item is being read again, as its comment says.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "english",
+  "no": 1,
+  "title": "The security review says the reported file race is fixed and \"what is checked is also what is read\", but the permission check still goes by file name.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "english",
+  "no": 2,
+  "title": "Two rows in the table of complete test runs are the jobs of the first GitHub run, but the page shows them as runs during the development.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "english",
+  "no": 3,
+  "title": "The development page says the reasoning-level records overlap \"at one point\", but they now overlap at a second one, and the logo and translation are assigned to the wrong period.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "english",
+  "no": 4,
+  "title": "The start page promises every hour of work and every prompt, but one more helper agent is left out of all figures, and only the prompts page admits it.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "english",
+  "no": 5,
+  "title": "In the findings of round 7, \"The same thing happened again after 64 KB of log\" seems to refer to vanished files, but means the halted console window from round 6.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "english",
+  "no": 6,
+  "title": "The single prompt pages do not say that they quote German texts and old file names; only the overview of the prompts and the reports do.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "program",
+  "no": 1,
+  "title": "\"What is checked is also what is read\" is not true for the permissions of the secret file: they are still checked and changed by name, and the description of the hole is not exact.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "program",
+  "no": 2,
+  "title": "The sharpened test about slow titles can still pass with the mistake built in, if the computer becomes less busy between the two measurements.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "program",
+  "no": 3,
+  "title": "No test and no built-in mistake protects the correction for CodeQL: reading by name again, and waiting at a pipe, both go unnoticed.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "program",
+  "no": 4,
+  "title": "The comment \"Linux opens a folder like a file, Windows does not\" is wrong for the Bun version in use.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 1,
+  "title": "New sentences in docs/ci.md and prompts/README.md point to a private detail about the owner's GitHub account.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 2,
+  "title": "Several pages say in the present tense that all tests pass on Linux, but the only run shown there tested an older state, and code with a Linux-specific path was changed afterwards.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 3,
+  "title": "The security review says of the CodeQL fix that 'what is checked is also what is read', but the permissions are still checked by file name.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 4,
+  "title": "The table of old file names does not say that README.md in the earlier rounds means today's GUIDE.md.",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 5,
+  "title": "The table of old file names leaves out renamed prompts, reports and data files that the reports mention often.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 6,
+  "title": "The page says the records of the reasoning level overlap at one point, but it happens a second time with seven agents.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 7,
+  "title": "README.md and docs/development.md speak of 99 agents and complete openness without saying that one more helper was left out.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 8,
+  "title": "The seeds of the simulation on GitHub are called 'chosen at random', but they are calculated from the number of the run.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "14",
+  "area": "figures",
+  "no": 9,
+  "title": "In the raw data, the 12 findings of round 1 have a severity after a second opinion that never took place.",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ }
+]

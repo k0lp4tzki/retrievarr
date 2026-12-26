@@ -6,7 +6,7 @@ runs:
   steps:
     # Not with the usual action, because that one compares no checksum. Bun runs every single check.
     # For another version, change all three values. The checksums are in SHASUMS256.txt of its release.
-    - name: Bun holen
+    - name: Get Bun
       shell: bash
       run: | # zizmor: ignore[github-env] the path is made of fixed names, nothing from a pull request gets in
         case "$RUNNER_OS" in
@@ -26,6 +26,6 @@ runs:
         LINUX: 94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb
         WINDOWS: 815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30
     # Fails if package.json and bun.lock do not fit together.
-    - name: Entwicklungspakete holen
+    - name: Get the development packages
       shell: bash
       run: bun install --frozen-lockfile

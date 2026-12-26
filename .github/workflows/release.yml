@@ -1,0 +1,64 @@
+# Runs for a tag such as v0.2.0. Prepares a release, but publishes nothing: someone has to press the button.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    name: Check everything
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+
+  draft:
+    name: Create the draft
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Can be limited to certain people in the settings of the repository.
+    environment: release
+    permissions:
+      # For the draft of the release.
+      contents: write
+      # For the proof of where the archive comes from.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Does the tag fit?
+        run: |
+          test "v$(jq --raw-output .version package.json)" = "$TAG"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+        env:
+          TAG: ${{ github.ref_name }}
+      - name: Archive and checksum
+        run: |
+          mkdir finished
+          name="retrievarr-${TAG#v}"
+          git archive --format=tar.gz --prefix="$name/" --output="finished/$name.tar.gz" "$GITHUB_SHA"
+          cd finished
+          sha256sum "$name.tar.gz" | tee SHA256SUMS
+        env:
+          TAG: ${{ github.ref_name }}
+      - name: Certify the origin
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: finished/*.tar.gz
+      - name: Create the draft
+        run: gh release create "$TAG" finished/* --draft --verify-tag --title "Retrievarr ${TAG#v}" --generate-notes
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}

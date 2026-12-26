@@ -1,0 +1,190 @@
+# Review rounds
+
+[← Start page](../README.md)
+
+14 rounds, 83 agents, **329 findings**. 315 of them were justified: 2 high, 58 medium, 255 low. The second opinion rejected 14. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/images/findings-dark.svg">
+  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings" src="../docs/images/findings-light.svg" width="100%">
+</picture>
+
+## How a round went
+
+1. **Fresh eyes.** Every agent starts without a memory of the development. It gets a copy of the program and a [prompt](../prompts/README.md), from round 4 on often also the list of changes or corrections. From round 8 on, findings of earlier rounds were added, and the last agent of round 6 knew the results of the others.
+2. **Proving instead of claiming.** It has to back up every suspicion, if possible with the running program, otherwise with the source code, and note what else it tried without a result.
+3. **Doubting.** From round 2 on, a second agent tries to refute almost every finding.
+4. **Fixing.** The main session fixes what is justified. For errors in the program, a test and an entry in the [mutation tests](mutation-tests.md) are usually added.
+5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 14, which only the tests and the main session have checked.
+
+Every justified finding was fixed or, where that is not possible, documented as a [known limit](../SECURITY-CONCEPT.md#11-state-of-version-02).
+
+## The rounds
+
+| Round | Version | Agents | Findings | Justified | Duration | Report |
+|---|---|--:|--:|--:|--:|---|
+| **1** Security review | 0.1 | 1 | 12 | 12 | 23 min | [read](reports/round-01.md) |
+| **2** Core, plan, page, documents | 0.1 | 8 | 73 | 68 | 49 min | [read](reports/round-02.md) |
+| **3** Attacks on login, keys, access | 0.1 | 6 | 33 | 30 | 49 min | [read](reports/round-03.md) |
+| **4** Attacks on the improved version | 0.1 | 7 | 32 | 32 | 48 min | [read](reports/round-04.md) |
+| **5** Corrections checked again | 0.1 | 6 | 13 | 12 | 45 min | [read](reports/round-05.md) |
+| *Research on the search commands* | 0.2 | 8 | 146 statements | – | 1:06 h | [read](reports/research.md) |
+| *Criticism of the design of 0.2* | 0.2 | 3 | 36 objections | – | 23 min | [read](reports/design.md) |
+| **6** Version 0.2 | 0.2 | 9 | 26 | 26 | 51 min | [read](reports/round-06.md) |
+| **7** Corrections from round 6 | 0.2 | 6 | 18 | 18 | 19 min | [read](reports/round-07.md) |
+| **8** Corrections from round 7 | 0.2 | 6 | 10 | 10 | 21 min | [read](reports/round-08.md) |
+| **9** Corrections from round 8 | 0.2 | 4 | 6 | 6 | 12 min | [read](reports/round-09.md) |
+| **10** Last corrections, repository | 0.2 | 8 | 38 | 36 | 18 min | [read](reports/round-10.md) |
+| **11** Corrections from round 10 | 0.2 | 6 | 17 | 17 | 23 min | [read](reports/round-11.md) |
+| **12** Before the upload | 0.2 | 6 | 17 | 14 | 43 min | [read](reports/round-12.md) |
+| **13** Corrections from round 12 | 0.2 | 4 | 15 | 15 | 1:16 h | [read](reports/round-13.md) |
+| **14** English version | 0.2 | 6 | 19 | 19 | 21 min | [read](reports/round-14.md) |
+| *Logo* | 0.2 | 5 | – | – | 6 min | [prompts](../prompts/README.md) |
+| *Translation into English* | 0.2 | 6 | – | – | 5 min | [prompts](../prompts/README.md) |
+
+Research, design, logo and translation are not review rounds in the strict sense: the research clarified how Radarr and Sonarr carry out search commands, the design was criticized before anything was programmed, and the other two concern this repository.
+
+## What was found
+
+All 60 findings of high and medium severity in short. The 255 low ones are in the reports.
+
+### Round 1
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | An input that passed when it was saved did not fit into the answer. After that, the page stayed unusable. | Input and output use the same check. |
+| medium | A single crafted media file took down the start page for all apps. | Lists are cut to the allowed length, and an error affects only the app it comes from. |
+| medium | A hostile app took down the worker and could no longer be removed on the page. | Fixed upper limits for items, bytes and time. |
+| medium | After a connection was deleted, its check kept running and sent the old key. | Deleting ends a running check at once. |
+| medium | A stranger could lock the owner out with wrong passwords. | Known addresses keep their own attempts, and the setup code is never held up. |
+| medium | A flood of entries could empty the event list. | Every kind of entry has its own space, and everything is in the log as well. |
+| medium | A stolen session could be used to explore the home network. | At most ten failed attempts in ten minutes, each of them in the event list. |
+
+### Round 2
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | A hint claimed that an audio track was missing, although only its language tag was. | Without a language tag, nothing is claimed. |
+| medium | Older versions of the apps leave files out of their answers. The page then said that everything was on target. | There are minimum versions, older ones are refused. |
+| medium | Files for which no app ever accepts a replacement stayed in the plan for ever. | They count as "No upgrade possible" and are explained under "Hints". |
+| medium | The same cause, found independently in the plan. | Minimum versions. |
+| medium | Specials were planned as one search, but Sonarr turns that into one per episode. | They are planned and counted one by one. |
+| medium | The form recommended a key file as "safer" without saying that the key lies there in plain text. | This way no longer exists. |
+| medium | After connecting the first app, nothing seemed to happen. | It appears at once. |
+| medium | An app that had never been checked got the message that nothing was unusual. | Without a result, none is claimed. |
+| medium | Pages stayed on "No result yet" after the check had finished. | They refresh themselves. |
+| medium | The label "Resolution too low" was often wrong. | It is now called "Quality too low". |
+| medium | The reset command could hit the wrong folder and still report success. | It names the folder and stops if there never was an account in it. |
+| medium | The instructions for HTTPS failed because of a default setting of nginx. | The guide names the lines that are needed, and the error message names the right cause. |
+
+### Round 3
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | Requests from other addresses lifted the block on an address. | Attempts that are turned away do not count and push out no block. |
+| medium | Aborted logins filled the log without a limit. | An aborted request no longer writes a line to the log. |
+| medium | A stolen copy of the session survived a new password. | A new password ends all sessions, including copies of your own. |
+| medium | Nowhere did it say that with `http://` the key travels through the network unencrypted. | Guide and security concept say it clearly. |
+| medium | Titles that are slow to compare held up the worker for minutes. | Titles are shortened and simplified before they are sorted. |
+| medium | Shortened texts kept the whole original in memory. | Only the shortened part remains. |
+
+### Round 4
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | A correction from round 3 revealed in an error message whether a part of the stored key was right. With a stolen login and a few known characters, the rest could be guessed step by step. | The stored key is only recognized as a whole. |
+| medium | A second start on the same port was not refused. The demo could show the real program that way. | The second start stops. |
+| medium | A hostile Sonarr could occupy several gigabytes of memory. | Every episode is evaluated while it is read, and one upper limit applies to all lists together. |
+| medium | The guide recommended HTTPS but did not mention that self-made certificates are refused. | It explains how to add your own certificates. |
+
+### Round 6
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | A single failed read from the database ended the whole program. | It becomes a pause. |
+| medium | Short seasons that are missing completely were searched episode by episode. Sonarr rejects season packs in that case. | If everything is missing, the whole season is searched from two episodes on. |
+| medium | After a change of the language in the profile, the waiting times did not start again. | Every change of the profile that allows other releases counts. |
+| **high** | With a full disk, the emergency stop failed. | It takes effect in memory at once and is stored as soon as that is possible again. |
+| medium | The message that the emergency stop did not get through disappeared by itself after seconds. | It stays, even across a new login. |
+| medium | After a disk had been missing, the page recommended something that could not help yet. | It names the step in Radarr or Sonarr first. |
+| medium | The page claimed that there was no recycling bin, although one had just been set up. | Page and guide name the click on "Check now" that is needed. |
+| medium | An overview left open stopped looking for news and showed outdated information. | It looks regularly for as long as it is visible. |
+| medium | If the folder for temporary files was tidied up, the emergency stop no longer reached the worker. | The connection restores itself within a minute. |
+| medium | On Windows, selected text in the console window halted the whole program. | Only the start process writes to the window. Page and searches keep running. |
+
+### Round 7
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| **high** | Vanished files were searched for up to six hours before anyone noticed. | If a file is missing at the last look before a search, the whole library is checked first. |
+| medium | On Windows, selected text in the console window still halted the worker once 64 KB of log had piled up, and the emergency stop did not get through. | Excess lines are left out and reported. Measured: 1500 of 1500 requests answered, 992 before. |
+| medium | Any answer with status 200 counted as a success of the emergency stop, even that of a proxy. | Only Retrievarr itself can confirm it. |
+
+### Round 8
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | With a full disk, the login page recommended an emergency stop that nobody can reach from there. | It says that you have to end the program. |
+
+### Round 10
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | The prepared check of the workflows would always have failed on GitHub because of a line that `actionlint` objects to. | The line was rewritten. The job passed in the first run on GitHub. |
+| medium | The same job would also always have failed because of `zizmor`, which reported every building block of the project itself. | This one rule is switched off, with a reason. |
+| medium | The documentation promised a checksum for every program that is downloaded. Bun of all things came without one. | Bun, too, is downloaded in a fixed version and with a checksum. |
+| medium | A list of unsuccessful attacks contained three that had partly succeeded at first. | They are marked. |
+| medium | The documentation claimed that every agent got only a copy of the program and a prompt. Many got more. | It says what else they got. |
+| medium | A report still contained figures from the real library of the owner. | They are removed and the places are marked. The number that a test used is invented today, too. |
+| medium | The start page promised that every prompt is open. The conversation with the main session is not. | It says what is not published, and why. |
+
+### Round 11
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | On Windows, the checks on GitHub would always have failed: the program `unzip`, which was to unpack Bun, is currently missing there. | On Windows, its own `tar` does this. |
+| medium | The start page named only the conversation with the main session as unpublished. The design of 0.2 and other working papers are missing as well. | It names both. |
+
+### Round 12
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | In a private repository, the checks never turn completely green with a free account, because GitHub does not allow CodeQL there. This was not mentioned anywhere. | The instructions name the jobs that stay red in that case. |
+| medium | Nobody warned that making the repository public also reveals old commits, logs and the e-mail address in the commits. | The instructions say so before the first commit and before the change. |
+| medium | Several tests had such tight time limits that they could fail by chance on a small computer with two processors, although the program works correctly. | The limits are wider, and two tests wait for the state instead of the clock. |
+| medium | The security concept promised the merge protection as soon as the repository is on GitHub. It needs the setup first. | The sentence is corrected, and the statements about the first run now give its real result. |
+
+### Round 13
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | The instructions for the upload gave the commands for the sender before there was a local repository. After a fresh start, the real e-mail address could have ended up in the commit unnoticed. | All commands are in the right order, and the sender is shown before the upload. |
+
+### Round 14
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | The correction for CodeQL was incomplete. Whether others can read the file with the secret was still checked by its name, although the page claimed otherwise. | The rights are now checked on the opened file, too. A test exchanges the file in the middle of the check. |
+| medium | The same error, found by a second reviewer independently. | See the row above. |
+| medium | New sentences allowed a conclusion about a private detail of the owner. | They are removed before the upload. |
+
+## What was rejected
+
+Reviewers make mistakes, too. These findings did not stand up to the second opinion:
+
+| Round | Finding, word for word |
+|---|---|
+| 2 | [After one reason runs out, the shares of the remaining ones are off for up to 11 searches](reports/round-02.md) |
+| 2 | [A season with more than 2000 open episodes shows two different numbers in one row](reports/round-02.md) |
+| 2 | ['Öffentlich sind nur …' leaves out the setup](reports/round-02.md) |
+| 2 | [The list 'Bekannte Grenzen' omits that version 0.1 has no containers and no separate users](reports/round-02.md) |
+| 2 | [Some later functions are described as present and assigned to no version](reports/round-02.md) |
+| 3 | [If the worker is started directly, BUN\_CONFIG\_VERBOSE\_FETCH writes the key readably into its output](reports/round-03.md) |
+| 3 | [A new name given in the meantime is overwritten by a late answer](reports/round-03.md) |
+| 3 | [Whoever is signed in can blank words in the worker's log by entering them as an API key](reports/round-03.md) |
+| 5 | [Closing the window can still cut the worker off: the 1.5 seconds only work for Ctrl+C](reports/round-05.md) |
+| 10 | [The timeline and the raw data show when the owner slept and, to the millisecond, when they wrote.](reports/round-10.md) |
+| 10 | [A few remarks about the owner and their computer have remained in prompts and reports.](reports/round-10.md) |
+| 12 | [The project's own condition for a public beta cannot be met before the repository is public.](reports/round-12.md) |
+| 12 | [package.json allows version 3 of the AGPL only, while three pages just say "AGPL-3.0".](reports/round-12.md) |
+| 12 | [No page says that Retrievarr does not belong to Radarr, Sonarr or Huntarr.](reports/round-12.md) |

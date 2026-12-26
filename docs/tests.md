@@ -1,44 +1,44 @@
 # Tests
 
-[← Startseite](../README.md)
+[← Start page](../README.md)
 
-Stand des letzten vollständigen Laufs: **451 von 453 Tests bestanden, 0 fehlgeschlagen.** 2 lassen sich unter Windows nicht ausführen, weil es dort keine Unix-Rechte und Signale gibt. Zusammen enthalten sie 16.195 einzelne Prüfungen und brauchen 153 Sekunden.
+State of the last complete run: **452 of 455 tests passed, 0 failed.** 3 cannot run on Windows, because Unix permissions, signals and named pipes do not exist there. Two of them passed on Linux in the [first run on GitHub](ci.md#the-first-run), the third one is newer. Together, the tests contain 16,197 single checks and take 69 seconds.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/bilder/tests-dunkel.svg">
-  <img alt="Anmeldung und Zugang: 57, Angriffe von außen: 40, API-Keys: 18, Bibliothek und Plan: 73, Suchen auslösen: 114, Störungen: 47, Seite: 62, Start und Quellcode: 42" src="../docs/bilder/tests-hell.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/images/tests-dark.svg">
+  <img alt="Login and access: 57, Attacks from outside: 40, API keys: 20, Library and plan: 73, Triggering searches: 114, Trouble: 47, Page: 62, Start and source code: 42" src="../docs/images/tests-light.svg" width="100%">
 </picture>
 
-Selbst nachprüfen kannst du das so:
+This is how you can check it yourself:
 
 ```
 bun install
 bun run check
 ```
 
-## Womit getestet wird
+## What the tests work with
 
-- **Echte Prozesse.** Viele Tests starten das ganze Programm mit Webserver, Worker und Datenbank.
-- **Nachgebaute Apps.** Ein kleines Radarr und Sonarr antwortet wie das Original, auf Wunsch auch falsch, endlos oder gar nicht. Die Regeln dafür stammen aus dem [öffentlichen Quellcode](pruefberichte/recherche.md) der beiden.
-- **Nachgebauter Browser.** Er bedient die Seite wie ein Mensch, zeigt aber nicht, ob sie gut aussieht. Das hat die KI zusätzlich in einem echten Browser angesehen.
+- **Real processes.** Many tests start the whole program with web server, worker and database.
+- **Stand-in apps.** A small Radarr and Sonarr answers like the original and, on request, also wrongly, endlessly or not at all. The rules for it come from the [public source code](reports/research.md) of the two.
+- **Stand-in browser.** It uses the page like a human, but does not show whether it looks good. For that, the AI also looked at the page in a real browser.
 
-## Alle Bereiche
+## All areas
 
-### Anmeldung und Zugang
+### Login and access
 
-Wer darf was, und lässt sich das umgehen?
+Who may do what, and is there a way around it?
 
-| Datei | Zweck | Tests | Prüfungen | Dauer | Ergebnis |
+| File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `routes` | **Was ohne Anmeldung erreichbar ist.** Ruft jede Adresse ohne Sitzung auf. Alles außer den wenigen öffentlichen muss mit 401 antworten. Deckt die Huntarr-Befunde 1 bis 4, 7, 13 und 15 ab. | 12 | 496 | 847 ms | ✅ |
-| `login` | **Erstes Konto und Passwörter.** Einrichtung nur einmal und nur mit Code aus dem Log, Passwörter als Argon2id. | 8 | 49 | 14,8 s | ✅ |
-| `guessing` | **Passwörter ausprobieren.** Fünf Versuche je Adresse, auch bei gefälschten Headern und vielen Anfragen zugleich. | 9 | 36 | 30,8 s | ✅ |
-| `lockout` | **Niemand sperrt den Besitzer aus.** Die Sperre gegen Rateversuche darf nicht selbst zur Waffe werden. | 8 | 106 | 67,3 s | ✅ |
-| `sessions` | **Sitzungen.** Wie lange eine Anmeldung gilt, wie sie endet und was davon auf der Festplatte bleibt. | 12 | 84 | 38,0 s | ✅ |
-| `races` | **Gleichzeitige Anfragen.** Was sich ändert, während ein Passwort geprüft wird oder eine App noch antwortet, muss zählen. | 8 | 18 | 17,1 s | ✅ |
+| `routes` | **What can be reached without a login.** Calls every address without a session. Everything but the few public ones has to answer with 401. Covers the Huntarr findings 1 to 4, 7, 13 and 15. | 12 | 496 | 777 ms | ✅ |
+| `login` | **First account and passwords.** Setup only once and only with the code from the log, passwords as Argon2id. | 8 | 49 | 12.0 s | ✅ |
+| `guessing` | **Guessing passwords.** Five attempts per address, even with forged headers and many requests at once. | 9 | 36 | 17.8 s | ✅ |
+| `lockout` | **Nobody locks the owner out.** The protection against guessing must not become a weapon itself. | 8 | 106 | 48.9 s | ✅ |
+| `sessions` | **Sessions.** How long a login lasts, how it ends, and what remains of it on the disk. | 12 | 84 | 37.6 s | ✅ |
+| `races` | **Requests at the same moment.** Whatever changes while a password is being checked or an app is still answering has to count. | 8 | 18 | 14.0 s | ✅ |
 
 <details>
-<summary>Alle 57 Tests dieses Bereichs, im Wortlaut</summary>
+<summary>All 57 tests of this area, word for word</summary>
 
 **routes**
 
@@ -131,18 +131,18 @@ Wer darf was, und lässt sich das umgehen?
 
 </details>
 
-### Angriffe von außen
+### Attacks from outside
 
-Fremde Webseiten, fremde Server, fremde Daten.
+Foreign websites, foreign servers, foreign data.
 
-| Datei | Zweck | Tests | Prüfungen | Dauer | Ergebnis |
+| File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `websites` | **Angriffe durch fremde Webseiten.** Fälschen von Anfragen, fremde Domains auf den eigenen Server zeigen lassen, Hochladen von Dateien. | 12 | 729 | 478 ms | ✅ |
-| `arr` | **Zugriff auf Radarr und Sonarr.** Hängende, endlose und falsche Antworten, gesperrte Adressen, Zertifikate, nur erlaubte Aufrufe. | 16 | 12.196 | 12,7 s | ✅ |
-| `robust` | **Böswillige oder riesige Daten.** Nichts, was einmal angenommen wurde, darf das Programm später unbrauchbar machen. | 12 | 116 | 21,1 s | ✅ |
+| `websites` | **Attacks by foreign websites.** Forged requests, foreign domains that point to the own server, uploads of files. | 12 | 729 | 518 ms | ✅ |
+| `arr` | **Access to Radarr and Sonarr.** Hanging, endless and wrong answers, blocked addresses, certificates, only allowed calls. | 16 | 12,196 | 10.4 s | ✅ |
+| `robust` | **Malicious or huge data.** Nothing that was accepted once may make the program unusable later. | 12 | 116 | 26.1 s | ✅ |
 
 <details>
-<summary>Alle 40 Tests dieses Bereichs, im Wortlaut</summary>
+<summary>All 40 tests of this area, word for word</summary>
 
 **websites**
 
@@ -204,16 +204,16 @@ Fremde Webseiten, fremde Server, fremde Daten.
 
 </details>
 
-### API-Keys
+### API keys
 
-Keys gehen hinein, aber nie wieder heraus.
+Keys go in, but never come out again.
 
-| Datei | Zweck | Tests | Prüfungen | Dauer | Ergebnis |
+| File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `secrets` | **API-Keys gehen hinein, nie heraus.** Sucht Test-Keys in jeder Antwort, jedem Log und jeder Datei, auch verschleiert. Prüft die Verschlüsselung und das Löschen. | 18 | 215 | 12,4 s | ✅ |
+| `secrets` | **API keys go in, never out.** Looks for test keys in every answer, every log and every file, even disguised. Checks encryption and deletion. | 20 | 217 | 9.2 s | ✅ 1 skipped |
 
 <details>
-<summary>Alle 18 Tests dieses Bereichs, im Wortlaut</summary>
+<summary>All 20 tests of this area, word for word</summary>
 
 **secrets**
 
@@ -235,6 +235,8 @@ Keys gehen hinein, aber nie wieder heraus.
   - ✅ opens only with the same secret, the same owner and unchanged content
   - ✅ gives a different result every time
   - ✅ refuses a weak secret, and a folder in place of the file
+  - ✅ judges and reads the file it has opened, even if someone exchanges it meanwhile
+  - ⏭️ does not wait at a pipe in place of the file
   - ✅ without the key file, a copied database is worthless, and the program says so
 - *a failed connection*
   - ✅ always gives the same answer, so it cannot be used to look around in the network
@@ -242,18 +244,18 @@ Keys gehen hinein, aber nie wieder heraus.
 
 </details>
 
-### Bibliothek und Plan
+### Library and plan
 
-Was wird gesucht, und in welcher Reihenfolge?
+What is searched, and in which order?
 
-| Datei | Zweck | Tests | Prüfungen | Dauer | Ergebnis |
+| File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `library` | **Einordnung der Bibliothek.** Entscheidet Retrievarr wie Radarr und Sonarr, was fehlt oder gegen das Profil verstößt? | 28 | 100 | 545 ms | ✅ |
-| `plan` | **Reihenfolge, Wartezeiten, Limits.** Anteile der Gründe, Staffelsuchen, wachsende Wartezeiten und Obergrenzen. | 38 | 243 | 1,0 s | ✅ |
-| `condition` | **Zustand der App vor einer Suche.** Warteschlange, freier Platz und Meldungen der App, auch mit unsinnigen Werten. | 7 | 28 | 2,8 s | ✅ |
+| `library` | **Judging the library.** Does Retrievarr decide like Radarr and Sonarr what is missing or violates the profile? | 28 | 100 | 1.0 s | ✅ |
+| `plan` | **Order, waiting times, limits.** Shares of the reasons, season searches, growing waiting times and upper limits. | 38 | 243 | 2.2 s | ✅ |
+| `condition` | **State of the app before a search.** Queue, free space and messages of the app, even with absurd values. | 7 | 28 | 1.8 s | ✅ |
 
 <details>
-<summary>Alle 73 Tests dieses Bereichs, im Wortlaut</summary>
+<summary>All 73 tests of this area, word for word</summary>
 
 **library**
 
@@ -353,18 +355,18 @@ Was wird gesucht, und in welcher Reihenfolge?
 
 </details>
 
-### Suchen auslösen
+### Triggering searches
 
-Nur was vereinbart ist, nur so oft wie erlaubt, nie nach dem Notstopp.
+Only what was agreed, only as often as allowed, never after the emergency stop.
 
-| Datei | Zweck | Tests | Prüfungen | Dauer | Ergebnis |
+| File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `searcher` | **Suchen auslösen.** Probelauf, Limits, Notstopp, verschwundene Dateien und die letzte Prüfung vor dem Senden. | 104 | 363 | 73,5 s | ✅ |
-| `switches` | **Ein- und Ausschalten.** Der ganze Weg vom Klick bis zur nachgebauten App. | 8 | 58 | 39,0 s | ✅ |
-| `half-year` | **Zufallssimulation über Monate.** Wochen voller zufälliger Abstürze, falscher Uhren und Ausfälle im Zeitraffer. Kein Limit darf je verletzt werden. | 2 | 8 | 57,4 s | ✅ |
+| `searcher` | **Triggering searches.** Dry run, limits, emergency stop, vanished files and the last check before sending. | 104 | 363 | 39.3 s | ✅ |
+| `switches` | **Switching on and off.** The whole way from the click to the stand-in app. | 8 | 58 | 31.2 s | ✅ |
+| `half-year` | **Random simulation over months.** Weeks full of random crashes, wrong clocks and failures in fast motion. No limit may ever be broken. | 2 | 8 | 36.3 s | ✅ |
 
 <details>
-<summary>Alle 114 Tests dieses Bereichs, im Wortlaut</summary>
+<summary>All 114 tests of this area, word for word</summary>
 
 **searcher**
 
@@ -503,17 +505,17 @@ Nur was vereinbart ist, nur so oft wie erlaubt, nie nach dem Notstopp.
 
 </details>
 
-### Störungen
+### Trouble
 
-Abstürze, volle Festplatte, verstellte Uhr.
+Crashes, a full disk, a clock that is wrong.
 
-| Datei | Zweck | Tests | Prüfungen | Dauer | Ergebnis |
+| File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `trouble` | **Störungen beim Suchen.** Verlorene Antworten, Neustarts an jeder Stelle, falsche Uhren und volle Datenträger. | 37 | 380 | 90,4 s | ✅ |
-| `unwritable` | **Wenn nichts mehr geht.** Der Notstopp muss auch durchkommen, wenn sich nichts speichern lässt. | 10 | 67 | 22,2 s | ✅ |
+| `trouble` | **Trouble while searching.** Lost answers, restarts at every point, wrong clocks and full disks. | 37 | 380 | 59.2 s | ✅ |
+| `unwritable` | **When nothing works any more.** The emergency stop has to get through even if nothing can be saved. | 10 | 67 | 20.2 s | ✅ |
 
 <details>
-<summary>Alle 47 Tests dieses Bereichs, im Wortlaut</summary>
+<summary>All 47 tests of this area, word for word</summary>
 
 **trouble**
 
@@ -576,19 +578,19 @@ Abstürze, volle Festplatte, verstellte Uhr.
 
 </details>
 
-### Seite
+### Page
 
-Bedient in einem winzigen nachgebauten Browser.
+Used in a tiny stand-in browser.
 
-| Datei | Zweck | Tests | Prüfungen | Dauer | Ergebnis |
+| File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `page` | **Alles, was die Seite zeigt.** Listen, Fenster, Formulare, Fokus und An- und Abmelden. | 18 | 72 | 27,5 s | ✅ |
-| `controls` | **Schalter und Notstopp.** Alles, was entscheidet, ob eine App sucht. | 6 | 30 | 11,9 s | ✅ |
-| `states` | **Jeder Zustand in Worten.** Jeder Zustand einer Suche und jede Fehlermeldung, auf Deutsch und Englisch. | 27 | 353 | 12,4 s | ✅ |
-| `flow` | **Der Weg eines Nutzers.** Durch das ganze Programm, vom Browser bis zum nachgebauten Radarr. | 11 | 195 | 7,1 s | ✅ |
+| `page` | **Everything the page shows.** Lists, dialogs, forms, focus, signing in and out. | 18 | 72 | 22.7 s | ✅ |
+| `controls` | **Switches and emergency stop.** Everything that decides whether an app searches. | 6 | 30 | 7.1 s | ✅ |
+| `states` | **Every state in words.** Every state of a search and every error message, in German and English. | 27 | 353 | 10.4 s | ✅ |
+| `flow` | **The way of a user.** Through the whole program, from the browser to the stand-in Radarr. | 11 | 195 | 4.1 s | ✅ |
 
 <details>
-<summary>Alle 62 Tests dieses Bereichs, im Wortlaut</summary>
+<summary>All 62 tests of this area, word for word</summary>
 
 **page**
 
@@ -670,17 +672,17 @@ Bedient in einem winzigen nachgebauten Browser.
 
 </details>
 
-### Start und Quellcode
+### Start and source code
 
-Regeln, die schon vor dem ersten Klick gelten.
+Rules that apply before the first click.
 
-| Datei | Zweck | Tests | Prüfungen | Dauer | Ergebnis |
+| File | Purpose | Tests | Checks | Duration | Result |
 |---|---|--:|--:|--:|---|
-| `start` | **Der Start.** Rechte der Dateien, Ablehnung von Root, unbekannte Einstellungen, sauberes Ende. Startet auch das echte Programm. | 28 | 210 | 9,7 s | ✅ 2 übersprungen |
-| `source` | **Regeln für den Quellcode.** Keine Abhängigkeiten, keine Geheimnisse im Code, keine fremden Server, nur erlaubte Befehle. | 14 | 42 | 127 ms | ✅ |
+| `start` | **The start.** Rights of the files, refusal of root, unknown settings, a clean end. Also starts the real program. | 28 | 210 | 7.9 s | ✅ 2 skipped |
+| `source` | **Rules for the source code.** No dependencies, no secrets in the code, no foreign servers, only allowed commands. | 14 | 42 | 25 ms | ✅ |
 
 <details>
-<summary>Alle 42 Tests dieses Bereichs, im Wortlaut</summary>
+<summary>All 42 tests of this area, word for word</summary>
 
 **start**
 
@@ -742,100 +744,106 @@ Regeln, die schon vor dem ersten Klick gelten.
 
 </details>
 
-## Langzeitsimulation
+## Long-term simulation
 
-Ein nachgebautes Radarr oder Sonarr erlebt 90 Tage im Zeitraffer, mit zufälligen Abstürzen, verstellten Uhren, vollen Festplatten, Notstopps und Ausfällen. Geprüft wird aus Sicht der App: Nie mehr Suchen als erlaubt, nie etwas doppelt, nichts nach dem Notstopp. Jeder Startwert ergibt einen anderen Verlauf.
+A stand-in Radarr or Sonarr goes through 90 days in fast motion, with random crashes, wrong clocks, full disks, emergency stops and failures. It is checked from the point of view of the app: never more searches than allowed, never anything twice, nothing after the emergency stop. Every seed leads to a different course.
 
-| Startwerte | Radarr | Sonarr | Ergebnis |
+| Seeds | Radarr | Sonarr | Result |
 |---|---|---|---|
-| 200 bis 212 | 13 von 13 bestanden | 13 von 13 bestanden | früherer Stand, ohne Befund |
-| 300 bis 312 | 12 bestanden, 1 fehlgeschlagen | 12 bestanden, 1 fehlgeschlagen | zwei Befunde, siehe unten |
-| 400 bis 413 | 14 von 14 bestanden | 14 von 14 bestanden | nach der Korrektur |
-| 300, 301, 310, 311 | 2 von 2 bestanden | 2 bestanden, 1 fehlgeschlagen | Wiederholung vor Runde 10, siehe unten |
-| 500 bis 506 | 7 von 7 bestanden | 6 von 6 bestanden | vor Runde 10, bei Sonarr bis 505 |
-| 600 bis 605 | 6 von 6 bestanden | 6 von 6 bestanden | letzter Stand |
+| 200 to 212 | 13 of 13 passed | 13 of 13 passed | earlier state, nothing found |
+| 300 to 312 | 12 passed, 1 failed | 12 passed, 1 failed | two findings, see below |
+| 400 to 413 | 14 of 14 passed | 14 of 14 passed | after the correction |
+| 300, 301, 310, 311 | 2 of 2 passed | 2 passed, 1 failed | repeated before round 10, see below |
+| 500 to 506 | 7 of 7 passed | 6 of 6 passed | before round 10, for Sonarr up to 505 |
+| 600 to 605 | 6 of 6 passed | 6 of 6 passed | last run at home |
+| 208011167368 to 371 | 4 of 4 passed | 4 of 4 passed | first run on GitHub, seeds calculated from the ID of the run |
 
-Die beiden Fehlschläge der zweiten Zeile:
+The two failures in the second row:
 
-- **Radarr, Startwert 300: ein echter Fehler.** Lief die Uhr des Computers jahrelang vor und wurde dann richtig gestellt, vergaß das Programm frühere Suchversuche. Behoben.
-- **Sonarr, Startwert 310: die Simulation war zu streng.** Sie beanstandete eine Staffelsuche, weil eine nicht überwachte Folge dieser Staffel gerade geladen wurde. Sonarr sucht solche Folgen gar nicht. Das Programm war richtig, korrigiert wurde die Simulation.
+- **Radarr, seed 300: a real error.** If the clock of the computer had been years ahead and was then set right, the program forgot earlier attempts to search. Fixed.
+- **Sonarr, seed 310: the simulation was too strict.** It objected to a season search because an episode of that season that is not monitored was being downloaded. Sonarr does not search for such episodes at all. The program was right, the simulation was corrected.
 
-Bei der Wiederholung brach Startwert 310 zuerst nach 60 Sekunden ab. Das war das Zeitlimit des Tests, weil vier Simulationen gleichzeitig liefen. Mit höherem Limit und allein gestartet bestand er. In der normalen Testsammlung läuft je App eine kürzere Simulation über 30 Tage mit.
+When it was repeated, seed 310 first stopped after 60 seconds. That was the time limit of the test, because four simulations were running at once. With a higher limit and started alone, it passed. The normal test suite includes a shorter simulation over 30 days for each app.
 
-## Prüfungen von Hand
+## Checks by hand
 
-| Was | Ergebnis |
+| What | Result |
 |---|---|
-| **Entscheidungsregeln.** Entscheidet Retrievarr wie Radarr und Sonarr, wann eine Datei ersetzt werden darf? | 1470 durchgespielte Fälle (Version 0.1), verglichen mit den Regeln aus deren Quellcode. 102 wichen zuerst ab und wurden in Runde 2 korrigiert, seitdem stimmen alle überein. Zieht die App PROPER und REPACK vor, das ist ihre Voreinstellung, nimmt sie bei 85 davon nur eine solche Ausgabe an. Darauf weist die Seite hin |
-| **Echte Bibliothek, nur lesend.** Liest das Programm echte Antworten von Radarr und Sonarr richtig? | Ja. Gesucht oder geändert wurde dort nichts |
-| **Echte Windows-Konsole.** Läuft das Programm weiter, während jemand Text im Fenster markiert? | 1500 von 1500 Anfragen beantwortet, vor der Korrektur 992 |
-| **Aussehen der Seite.** Stimmt die Darstellung in einem echten Browser, auch schmal und dunkel? | Von der KI angesehen, dabei gefundene Fehler wurden behoben |
-| **Kleiner Rechner.** Bestehen die Tests auch auf zwei ausgelasteten Prozessoren, wie GitHub sie privaten Repositorys gibt? | Zuerst nicht. Drei Tests scheiterten: Zwei hatten zu knappe Zeitgrenzen, einer wartete einen laufenden Schritt nicht ab. Außerdem übersah die Fehlerprobe zwei eingebaute Fehler, weil zwei Tests zu früh nachsahen. Das Programm arbeitete jedes Mal richtig, korrigiert wurden die Tests. Danach bestanden zwei vollständige Läufe. Nachgestellt wurde das unter Windows, nicht auf GitHub |
-| **Echte API-Keys.** Stehen sie irgendwo in den Projektdateien? | Kein Treffer |
+| **Decision rules.** Does Retrievarr decide like Radarr and Sonarr when a file may be replaced? | 1470 cases played through (version 0.1) and compared with the rules from their source code. 102 differed at first and were corrected in round 2, since then all agree. If the app prefers PROPER and REPACK, which is its default, it accepts only such a release in 85 of them. The page points this out |
+| **Real library, read only.** Does the program read real answers of Radarr and Sonarr correctly? | Yes. Nothing was searched or changed there |
+| **Real Windows console.** Does the program keep running while someone selects text in the window? | 1500 of 1500 requests answered, 992 before the correction |
+| **Look of the page.** Is it displayed correctly in a real browser, also narrow and dark? | Looked at by the AI, and the errors found were fixed |
+| **Small computer.** Do the tests also pass on two busy processors, as GitHub gives them to private repositories? | Not at first. Three tests failed: two had time limits that were too tight, one did not wait for a step that was still running. The mutation tests also missed two built-in mistakes, because two tests looked too early. The program worked correctly every time, the tests were corrected. After that, two complete runs passed. This was simulated on Windows, not on GitHub |
+| **Fast computer.** Do the tests notice every built-in mistake there, too? | Not at first. In the first run on GitHub, one of 399 mistakes went unnoticed: a test measured slow sorting against a fixed limit, and the computer there was fast enough to stay below it. The test now measures on the spot how long the slow way takes, and compares with that |
+| **Real API keys.** Are they anywhere in the project files? | No hit |
 
-## Der Weg dorthin
+## The way there
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/bilder/testwachstum-dunkel.svg">
-  <img alt="Von 127 auf 453 Tests." src="../docs/bilder/testwachstum-hell.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/images/test-growth-dark.svg">
+  <img alt="From 127 to 455 tests." src="../docs/images/test-growth-light.svg" width="100%">
 </picture>
 
-Während der Entwicklung liefen die Tests ständig. Aufgezeichnet sind 232 Läufe mit zusammen 19.078 ausgeführten Tests, davon 68 mit mindestens einem Fehlschlag. Die Läufe der Agents kommen noch dazu.
+The tests ran all the time during the development. Recorded are 243 runs with 21,123 tests carried out in total, 70 of the runs with at least one failure. Four of the runs took place on GitHub, their results come from the log there. The time is the moment in which a result was recorded. The runs of the agents come on top of that.
 
-Rot ist auch der Lauf um 15:05 Uhr. Fünf Tests scheiterten, vier davon standen im selben Moment über eine Minute still. Die KI hatte nebenbei zwei Suchläufe über Zehntausende Dateien gestartet und den Rechner damit ausgebremst. Der Lauf wurde ohne diese Last wiederholt und bestand vollständig. Die roten Läufe um 17:43 und 17:57 Uhr stammen von der Probe auf kleinen, ausgelasteten Rechnern, siehe „Prüfungen von Hand“.
+The run at 15:05 is red as well. Five tests failed, four of which stood still for over a minute at the same moment. The AI had started two searches through tens of thousands of files on the side and slowed the computer down with them. The run was repeated without this load and passed completely. The red runs at 17:43 and 17:57 come from the trial on small, busy computers, see "Checks by hand".
 
 <details>
-<summary>Alle 48 vollständigen Läufe</summary>
+<summary>All 52 complete runs</summary>
 
-| Zeit | Tests | Dateien | Fehlgeschlagen | Prüfungen | Dauer |
+| Time | Tests | Files | Failed | Checks | Duration |
 |---|--:|--:|--:|--:|--:|
-| 25.12. 22:17 | 127 | 12 | 2 | nicht notiert | 13 s |
-| 25.12. 22:28 | 127 | 12 | 1 | nicht notiert | 14 s |
-| 25.12. 22:31 | 130 | 12 | 3 | nicht notiert | 13 s |
-| 25.12. 22:31 | 127 | 12 | 0 | nicht notiert | 14 s |
-| 25.12. 22:32 | 127 | 12 | 0 | nicht notiert | 14 s |
-| 25.12. 22:33 | 127 | 12 | 0 | nicht notiert | 13 s |
-| 25.12. 22:38 | 132 | 13 | 0 | nicht notiert | 18 s |
-| 25.12. 22:55 | 140 | 13 | 0 | 1.645 | 14 s |
-| 25.12. 23:12 | 150 | 14 | 4 | 13.762 | 29 s |
-| 25.12. 23:13 | 151 | 14 | 0 | 13.821 | 28 s |
-| 25.12. 23:23 | 151 | 14 | 0 | 13.840 | 27 s |
-| 25.12. 23:25 | 151 | 15 | 0 | 13.840 | 22 s |
-| 26.12. 00:12 | 188 | 16 | 1 | 14.040 | 34 s |
-| 26.12. 00:14 | 188 | 16 | 0 | nicht notiert | 26 s |
-| 26.12. 00:14 | 188 | 16 | 0 | nicht notiert | 27 s |
-| 26.12. 00:14 | 188 | 16 | 0 | nicht notiert | 27 s |
-| 26.12. 00:36 | 205 | 16 | 0 | 14.139 | 28 s |
-| 26.12. 00:42 | 205 | 16 | 0 | 14.139 | 28 s |
-| 26.12. 01:40 | 219 | 16 | 1 | 14.338 | 30 s |
-| 26.12. 01:51 | 220 | 16 | 0 | 14.342 | 29 s |
-| 26.12. 02:22 | 222 | 16 | 1 | 14.378 | 34 s |
-| 26.12. 02:36 | 222 | 16 | 0 | 14.382 | 32 s |
-| 26.12. 10:15 | 234 | 16 | 6 | 14.597 | 37 s |
-| 26.12. 11:38 | 384 | 23 | 0 | 15.901 | 58 s |
-| 26.12. 12:39 | 387 | 23 | 10 | 15.859 | 81 s |
-| 26.12. 12:44 | 410 | 24 | 4 | 15.996 | 86 s |
-| 26.12. 12:54 | 410 | 24 | 1 | 16.008 | 73 s |
-| 26.12. 13:42 | 428 | 24 | 0 | 16.101 | 102 s |
-| 26.12. 13:47 | 429 | 24 | 0 | 16.104 | 101 s |
-| 26.12. 14:18 | 439 | 24 | 0 | 16.144 | 88 s |
-| 26.12. 14:37 | 446 | 24 | 0 | 16.168 | 104 s |
-| 26.12. 14:57 | 446 | 24 | 0 | 16.170 | 110 s |
-| 26.12. 15:05 | 446 | 24 | 5 | 16.150 | 184 s |
-| 26.12. 15:11 | 446 | 24 | 0 | 16.170 | 64 s |
-| 26.12. 15:42 | 451 | 24 | 0 | 16.183 | 62 s |
-| 26.12. 15:58 | 451 | 24 | 0 | 16.183 | 67 s |
-| 26.12. 16:28 | 452 | 24 | 0 | 16.186 | 62 s |
-| 26.12. 16:35 | 452 | 24 | 0 | 16.186 | 63 s |
-| 26.12. 17:43 | 452 | 24 | 2 | 16.184 | 305 s |
-| 26.12. 17:49 | 452 | 24 | 0 | 16.187 | 244 s |
-| 26.12. 17:49 | 452 | 24 | 0 | 16.187 | 273 s |
-| 26.12. 17:52 | 452 | 24 | 0 | 16.187 | 140 s |
-| 26.12. 17:57 | 452 | 24 | 1 | 16.188 | 134 s |
-| 26.12. 18:04 | 452 | 24 | 0 | 16.189 | 251 s |
-| 26.12. 18:05 | 452 | 24 | 0 | 16.189 | 271 s |
-| 26.12. 18:08 | 452 | 24 | 0 | 16.189 | 122 s |
-| 26.12. 18:14 | 452 | 24 | 0 | 16.190 | 133 s |
-| 26.12. 19:41 | 453 | 24 | 0 | 16.195 | 153 s |
+| Dec 25, 22:17 | 127 | 12 | 2 | not recorded | 13 s |
+| Dec 25, 22:28 | 127 | 12 | 1 | not recorded | 14 s |
+| Dec 25, 22:31 | 130 | 12 | 3 | not recorded | 13 s |
+| Dec 25, 22:31 | 127 | 12 | 0 | not recorded | 14 s |
+| Dec 25, 22:32 | 127 | 12 | 0 | not recorded | 14 s |
+| Dec 25, 22:33 | 127 | 12 | 0 | not recorded | 13 s |
+| Dec 25, 22:38 | 132 | 13 | 0 | not recorded | 18 s |
+| Dec 25, 22:55 | 140 | 13 | 0 | 1,645 | 14 s |
+| Dec 25, 23:12 | 150 | 14 | 4 | 13,762 | 29 s |
+| Dec 25, 23:13 | 151 | 14 | 0 | 13,821 | 28 s |
+| Dec 25, 23:23 | 151 | 14 | 0 | 13,840 | 27 s |
+| Dec 25, 23:25 | 151 | 15 | 0 | 13,840 | 22 s |
+| Dec 26, 00:12 | 188 | 16 | 1 | 14,040 | 34 s |
+| Dec 26, 00:14 | 188 | 16 | 0 | not recorded | 26 s |
+| Dec 26, 00:14 | 188 | 16 | 0 | not recorded | 27 s |
+| Dec 26, 00:14 | 188 | 16 | 0 | not recorded | 27 s |
+| Dec 26, 00:36 | 205 | 16 | 0 | 14,139 | 28 s |
+| Dec 26, 00:42 | 205 | 16 | 0 | 14,139 | 28 s |
+| Dec 26, 01:40 | 219 | 16 | 1 | 14,338 | 30 s |
+| Dec 26, 01:51 | 220 | 16 | 0 | 14,342 | 29 s |
+| Dec 26, 02:22 | 222 | 16 | 1 | 14,378 | 34 s |
+| Dec 26, 02:36 | 222 | 16 | 0 | 14,382 | 32 s |
+| Dec 26, 10:15 | 234 | 16 | 6 | 14,597 | 37 s |
+| Dec 26, 11:38 | 384 | 23 | 0 | 15,901 | 58 s |
+| Dec 26, 12:39 | 387 | 23 | 10 | 15,859 | 81 s |
+| Dec 26, 12:44 | 410 | 24 | 4 | 15,996 | 86 s |
+| Dec 26, 12:54 | 410 | 24 | 1 | 16,008 | 73 s |
+| Dec 26, 13:42 | 428 | 24 | 0 | 16,101 | 102 s |
+| Dec 26, 13:47 | 429 | 24 | 0 | 16,104 | 101 s |
+| Dec 26, 14:18 | 439 | 24 | 0 | 16,144 | 88 s |
+| Dec 26, 14:37 | 446 | 24 | 0 | 16,168 | 104 s |
+| Dec 26, 14:57 | 446 | 24 | 0 | 16,170 | 110 s |
+| Dec 26, 15:05 | 446 | 24 | 5 | 16,150 | 184 s |
+| Dec 26, 15:11 | 446 | 24 | 0 | 16,170 | 64 s |
+| Dec 26, 15:42 | 451 | 24 | 0 | 16,183 | 62 s |
+| Dec 26, 15:58 | 451 | 24 | 0 | 16,183 | 67 s |
+| Dec 26, 16:28 | 452 | 24 | 0 | 16,186 | 62 s |
+| Dec 26, 16:35 | 452 | 24 | 0 | 16,186 | 63 s |
+| Dec 26, 17:43 | 452 | 24 | 2 | 16,184 | 305 s |
+| Dec 26, 17:49 | 452 | 24 | 0 | 16,187 | 244 s |
+| Dec 26, 17:49 | 452 | 24 | 0 | 16,187 | 273 s |
+| Dec 26, 17:52 | 452 | 24 | 0 | 16,187 | 140 s |
+| Dec 26, 17:57 | 452 | 24 | 1 | 16,188 | 134 s |
+| Dec 26, 18:04 | 452 | 24 | 0 | 16,189 | 251 s |
+| Dec 26, 18:05 | 452 | 24 | 0 | 16,189 | 271 s |
+| Dec 26, 18:08 | 452 | 24 | 0 | 16,189 | 122 s |
+| Dec 26, 18:14 | 452 | 24 | 0 | 16,190 | 133 s |
+| Dec 26, 19:41 | 453 | 24 | 0 | 16,195 | 153 s |
+| Dec 26, 21:20 | 453 | 24 | 0 | 16,205 | 41 s, on GitHub (Linux) |
+| Dec 26, 21:20 | 453 | 24 | 0 | 16,195 | 108 s, on GitHub (Windows) |
+| Dec 26, 21:35 | 453 | 24 | 0 | 16,195 | 122 s |
+| Dec 26, 22:03 | 455 | 24 | 0 | 16,197 | 69 s |
 
 </details>

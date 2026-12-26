@@ -1,0 +1,18 @@
+# New holes become known without anybody changing the code. GitHub sends an e-mail if this fails.
+name: Daily
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  checks:
+    name: Everything
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+      actions: read
+      security-events: write

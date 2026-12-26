@@ -1,202 +1,240 @@
-# Alle Prompts der Agents
+# All prompts of the agents
 
-[← Startseite](../README.md)
+[← Start page](../README.md)
 
-Hier liegt der vollständige Auftrag jedes der 88 Agents, die Retrievarr geprüft oder dafür recherchiert haben. Das Programm selbst schrieb eine Hauptsitzung im Gespräch mit dem Auftraggeber. Dieses Gespräch ist nicht enthalten, weil es private Angaben enthält. Auch Arbeitsunterlagen, die manche Aufträge nennen, fehlen hier: der Entwurf von Version 0.2, Faktenlisten und Listen der Änderungen.
+This folder holds the complete prompt of each of the 105 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
 
-- **Unverändert im Wortlaut.** Nur Zeilen sind umgebrochen. Ersetzt sind Pfade, Keys, die Versionen der eigenen Apps, Angaben zur echten Bibliothek und einzelne Angaben zum Computer, jeweils sichtbar, zum Beispiel als `<arbeitsordner>` oder `<Zahl>`.
-- **Sprache:** So, wie die Agents sie bekommen haben, meist Englisch.
-- **Modell:** Alle liefen mit Claude Opus 5.6. Das Reasoning-Level steht bei jedem Agent.
+- **The original words.** Only lines are wrapped. Replaced are paths, keys, the versions of the owner's apps, details about the real library and a few details about the computer, always visibly, for example as `<workspace>` or `<number>`.
+- **Language:** as the agents got them, mostly English. The documents were in German until December 26, 2026, so many prompts quote German text and [old file names](../docs/development.md#old-file-names).
+- **Model:** all of them ran on Claude Opus 5.6. The reasoning level is given for each agent.
 
-## Runde 1: erste Sicherheitsprüfung
+## Round 1: first security review
 
-Ein Agent, der das Programm nicht geschrieben hat, greift es im laufenden Betrieb an: Anmeldung, Keys, Speicher, Netzwerk.
+An agent that did not write the program attacks it while it runs: login, keys, storage, network.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Sicherheitsprüfung](runde-01/01-sicherheitspruefung.md) | `max` | 23 min | 11 min | 59 |
+| [Security review](round-01/01-security-review.md) | `max` | 23 min | 11 min | 59 |
 
-## Runde 2: Kern, Plan, Seite, Dokumente
+## Round 2: core, plan, page, documents
 
-Vier Prüfer mit je einem Gebiet. Vier weitere versuchen, jeden Befund zu widerlegen.
+Four reviewers with one area each. Four others try to refute every finding.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Kern](runde-02/01-pruefen-kern.md) | `max` | 16 min | 9 min | 56 |
-| [Prüfen: Plan](runde-02/02-pruefen-plan.md) | `max` | 16 min | 8 min | 56 |
-| [Prüfen: Seite](runde-02/03-pruefen-seite.md) | `max` | 20 min | 12 min | 33 |
-| [Prüfen: Dokumente](runde-02/04-pruefen-dokumente.md) | `max` | 22 min | 9 min | 64 |
-| [Anzweifeln: Kern](runde-02/05-anzweifeln-kern.md) | `max` | 15 min | 7 min | 65 |
-| [Anzweifeln: Plan](runde-02/06-anzweifeln-plan.md) | `max` | 15 min | 8 min | 61 |
-| [Anzweifeln: Seite](runde-02/07-anzweifeln-seite.md) | `max` | 29 min | 11 min | 94 |
-| [Anzweifeln: Dokumente](runde-02/08-anzweifeln-dokumente.md) | `max` | 27 min | 13 min | 77 |
+| [Review: Core](round-02/01-review-core.md) | `max` | 16 min | 9 min | 56 |
+| [Review: Plan](round-02/02-review-plan.md) | `max` | 16 min | 8 min | 56 |
+| [Review: Page](round-02/03-review-page.md) | `max` | 20 min | 12 min | 33 |
+| [Review: Documents](round-02/04-review-documents.md) | `max` | 22 min | 9 min | 64 |
+| [Doubt: Core](round-02/05-doubt-core.md) | `max` | 15 min | 7 min | 65 |
+| [Doubt: Plan](round-02/06-doubt-plan.md) | `max` | 15 min | 8 min | 61 |
+| [Doubt: Page](round-02/07-doubt-page.md) | `max` | 29 min | 11 min | 94 |
+| [Doubt: Documents](round-02/08-doubt-documents.md) | `max` | 27 min | 13 min | 77 |
 
-## Runde 3: Angriffe auf Anmeldung, Keys und Lesezugriff
+## Round 3: attacks on login, keys and read access
 
-Drei Angreifer, drei Zweifler.
+Three attackers, three doubters.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Angreifen: Anmeldung](runde-03/01-angreifen-anmeldung.md) | `max` | 22 min | 9 min | 37 |
-| [Angreifen: Keys](runde-03/02-angreifen-keys.md) | `max` | 19 min | 9 min | 48 |
-| [Angreifen: Zugriff auf die Apps](runde-03/03-angreifen-zugriff-auf-die-apps.md) | `max` | 23 min | 8 min | 54 |
-| [Anzweifeln: Keys](runde-03/04-anzweifeln-keys.md) | `max` | 20 min | 8 min | 67 |
-| [Anzweifeln: Anmeldung](runde-03/05-anzweifeln-anmeldung.md) | `max` | 27 min | 9 min | 59 |
-| [Anzweifeln: Zugriff auf die Apps](runde-03/06-anzweifeln-zugriff-auf-die-app.md) | `max` | 23 min | 6 min | 72 |
+| [Attack: Login](round-03/01-attack-login.md) | `max` | 22 min | 9 min | 37 |
+| [Attack: Keys](round-03/02-attack-keys.md) | `max` | 19 min | 9 min | 48 |
+| [Attack: Access to the apps](round-03/03-attack-access-to-the-apps.md) | `max` | 23 min | 8 min | 54 |
+| [Doubt: Keys](round-03/04-doubt-keys.md) | `max` | 20 min | 8 min | 67 |
+| [Doubt: Login](round-03/05-doubt-login.md) | `max` | 27 min | 9 min | 59 |
+| [Doubt: Access to the apps](round-03/06-doubt-access-to-the-apps.md) | `max` | 23 min | 6 min | 72 |
 
-## Runde 4: Angriffe auf den verbesserten Stand
+## Round 4: attacks on the improved version
 
-Wie Runde 3, dazu die Dokumente. Der Prüfer für die Anmeldung wurde vorzeitig beendet.
+Like round 3, plus the documents. The reviewer for the login was ended early.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Angreifen: Anmeldung](runde-04/01-angreifen-anmeldung.md) | `max` | 6 min | 4 min | 22 |
-| [Angreifen: Keys](runde-04/02-angreifen-keys.md) | `max` | 24 min | 10 min | 68 |
-| [Angreifen: Zugriff auf die Apps](runde-04/03-angreifen-zugriff-auf-die-apps.md) | `max` | 16 min | 7 min | 50 |
-| [Angreifen: Dokumente](runde-04/04-angreifen-dokumente.md) | `max` | 27 min | 9 min | 83 |
-| [Anzweifeln: Zugriff auf die Apps](runde-04/05-anzweifeln-zugriff-auf-die-app.md) | `max` | 20 min | 7 min | 85 |
-| [Anzweifeln: Keys](runde-04/06-anzweifeln-keys.md) | `max` | 18 min | 8 min | 64 |
-| [Anzweifeln: Dokumente](runde-04/07-anzweifeln-dokumente.md) | `max` | 21 min | 11 min | 80 |
+| [Attack: Login](round-04/01-attack-login.md) | `max` | 6 min | 4 min | 22 |
+| [Attack: Keys](round-04/02-attack-keys.md) | `max` | 24 min | 10 min | 68 |
+| [Attack: Access to the apps](round-04/03-attack-access-to-the-apps.md) | `max` | 16 min | 7 min | 50 |
+| [Attack: Documents](round-04/04-attack-documents.md) | `max` | 27 min | 9 min | 83 |
+| [Doubt: Access to the apps](round-04/05-doubt-access-to-the-apps.md) | `max` | 20 min | 7 min | 85 |
+| [Doubt: Keys](round-04/06-doubt-keys.md) | `max` | 18 min | 8 min | 64 |
+| [Doubt: Documents](round-04/07-doubt-documents.md) | `max` | 21 min | 11 min | 80 |
 
-## Runde 5: Nachprüfung aller Korrekturen
+## Round 5: all corrections checked again
 
-Sind die Fehler aus Runde 4 wirklich behoben, und sind dabei neue entstanden?
+Are the errors from round 4 really fixed, and did the fixes bring new ones?
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Keys](runde-05/01-pruefen-keys.md) | `max` | 25 min | 9 min | 70 |
-| [Prüfen: Zugriff auf die Apps](runde-05/02-pruefen-zugriff-auf-die-apps.md) | `max` | 12 min | 6 min | 44 |
-| [Prüfen: Dokumente](runde-05/03-pruefen-dokumente.md) | `max` | 15 min | 8 min | 54 |
-| [Anzweifeln: Zugriff auf die Apps](runde-05/04-anzweifeln-zugriff-auf-die-app.md) | `max` | 10 min | 4 min | 45 |
-| [Anzweifeln: Dokumente](runde-05/05-anzweifeln-dokumente.md) | `max` | 9 min | 4 min | 44 |
-| [Anzweifeln: Keys](runde-05/06-anzweifeln-keys.md) | `max` | 20 min | 5 min | 43 |
+| [Review: Keys](round-05/01-review-keys.md) | `max` | 25 min | 9 min | 70 |
+| [Review: Access to the apps](round-05/02-review-access-to-the-apps.md) | `max` | 12 min | 6 min | 44 |
+| [Review: Documents](round-05/03-review-documents.md) | `max` | 15 min | 8 min | 54 |
+| [Doubt: Access to the apps](round-05/04-doubt-access-to-the-apps.md) | `max` | 10 min | 4 min | 45 |
+| [Doubt: Documents](round-05/05-doubt-documents.md) | `max` | 9 min | 4 min | 44 |
+| [Doubt: Keys](round-05/06-doubt-keys.md) | `max` | 20 min | 5 min | 43 |
 
-## Recherche: Wie Radarr und Sonarr Suchbefehle ausführen
+## Research: how Radarr and Sonarr carry out search commands
 
-Vier Agents lesen den öffentlichen Quellcode von Radarr und Sonarr, vier weitere prüfen jede Aussage nach.
+Four agents read the public source code of Radarr and Sonarr, four others check every statement.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Lesen: Suchbefehl in Radarr](recherche/01-lesen-suchbefehl-in-radarr.md) | `max` | 18 min | 8 min | 63 |
-| [Lesen: Suchbefehl in Sonarr](recherche/02-lesen-suchbefehl-in-sonarr.md) | `max` | 22 min | 8 min | 59 |
-| [Lesen: Entscheidungen der Apps](recherche/03-lesen-entscheidungen-der-apps.md) | `max` | 28 min | 7 min | 127 |
-| [Lesen: Zustand der Apps](recherche/04-lesen-zustand-der-apps.md) | `max` | 21 min | 7 min | 118 |
-| [Nachprüfen: Suchbefehl in Radarr](recherche/05-nachpruefen-suchbefehl-in-rada.md) | `max` | 28 min | 14 min | 133 |
-| [Nachprüfen: Zustand der Apps](recherche/06-nachpruefen-zustand-der-apps.md) | `max` | 36 min | 13 min | 180 |
-| [Nachprüfen: Suchbefehl in Sonarr](recherche/07-nachpruefen-suchbefehl-in-sona.md) | `max` | 25 min | 11 min | 125 |
-| [Nachprüfen: Entscheidungen der Apps](recherche/08-nachpruefen-entscheidungen-der.md) | `max` | 39 min | 11 min | 189 |
+| [Read: Search command in Radarr](research/01-read-search-command-in-radarr.md) | `max` | 18 min | 8 min | 63 |
+| [Read: Search command in Sonarr](research/02-read-search-command-in-sonarr.md) | `max` | 22 min | 8 min | 59 |
+| [Read: Decisions of the apps](research/03-read-decisions-of-the-apps.md) | `max` | 28 min | 7 min | 127 |
+| [Read: State of the apps](research/04-read-state-of-the-apps.md) | `max` | 21 min | 7 min | 118 |
+| [Verify: Search command in Radarr](research/05-verify-search-command-in-radar.md) | `max` | 28 min | 14 min | 133 |
+| [Verify: State of the apps](research/06-verify-state-of-the-apps.md) | `max` | 36 min | 13 min | 180 |
+| [Verify: Search command in Sonarr](research/07-verify-search-command-in-sonar.md) | `max` | 25 min | 11 min | 125 |
+| [Verify: Decisions of the apps](research/08-verify-decisions-of-the-apps.md) | `max` | 39 min | 11 min | 189 |
 
-## Kritik am Entwurf von Version 0.2
+## Criticism of the design of version 0.2
 
-Bevor eine Zeile Code entsteht, suchen drei Kritiker Fehler im Entwurf: Sicherheit, Verhalten, Nutzen.
+Before a line of code is written, three critics look for errors in the design: security, behavior, usefulness.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Kritik: Sicherheit](entwurf/01-kritik-sicherheit.md) | `max` | 21 min | 17 min | 68 |
-| [Kritik: Verhalten](entwurf/02-kritik-verhalten.md) | `max` | 23 min | 18 min | 59 |
-| [Kritik: Nutzen](entwurf/03-kritik-nutzen.md) | `max` | 20 min | 17 min | 56 |
+| [Criticism: Security](design/01-criticism-security.md) | `max` | 21 min | 17 min | 68 |
+| [Criticism: Behavior](design/02-criticism-behavior.md) | `max` | 23 min | 18 min | 59 |
+| [Criticism: Usefulness](design/03-criticism-usefulness.md) | `max` | 20 min | 17 min | 56 |
 
-## Runde 6: Version 0.2
+## Round 6: version 0.2
 
-Vier Prüfer, vier Gegenprüfer und ein Agent, der nur fragt: Was hat niemand geprüft?
+Four reviewers, four second opinions, and one agent that only asks: what did nobody check?
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Suche](runde-06/01-pruefen-suche.md) | `xhigh` | 14 min | 6 min | 37 |
-| [Prüfen: Regeln](runde-06/02-pruefen-regeln.md) | `xhigh` | 12 min | 8 min | 56 |
-| [Prüfen: Schutz](runde-06/03-pruefen-schutz.md) | `xhigh` | 18 min | 5 min | 52 |
-| [Prüfen: Seite](runde-06/04-pruefen-seite.md) | `xhigh` | 8 min | 4 min | 32 |
-| [Gegenprüfen: Seite](runde-06/05-gegenpruefen-seite.md) | `xhigh` | 8 min | 2 min | 20 |
-| [Gegenprüfen: Regeln](runde-06/06-gegenpruefen-regeln.md) | `xhigh` | 5 min | 3 min | 19 |
-| [Gegenprüfen: Suche](runde-06/07-gegenpruefen-suche.md) | `xhigh` | 8 min | 2 min | 27 |
-| [Gegenprüfen: Schutz](runde-06/08-gegenpruefen-schutz.md) | `xhigh` | 18 min | 3 min | 42 |
-| [Was fehlt noch?](runde-06/09-was-fehlt-noch.md) | `xhigh` | 15 min | 7 min | 43 |
+| [Review: Searching](round-06/01-review-searching.md) | `xhigh` | 14 min | 6 min | 37 |
+| [Review: Rules](round-06/02-review-rules.md) | `xhigh` | 12 min | 8 min | 56 |
+| [Review: Protection](round-06/03-review-protection.md) | `xhigh` | 18 min | 5 min | 52 |
+| [Review: Page](round-06/04-review-page.md) | `xhigh` | 8 min | 4 min | 32 |
+| [Counter-check: Page](round-06/05-counter-check-page.md) | `xhigh` | 8 min | 2 min | 20 |
+| [Counter-check: Rules](round-06/06-counter-check-rules.md) | `xhigh` | 5 min | 3 min | 19 |
+| [Counter-check: Searching](round-06/07-counter-check-searching.md) | `xhigh` | 8 min | 2 min | 27 |
+| [Counter-check: Protection](round-06/08-counter-check-protection.md) | `xhigh` | 18 min | 3 min | 42 |
+| [What is still missing?](round-06/09-what-is-still-missing.md) | `xhigh` | 15 min | 7 min | 43 |
 
-## Runde 7: Korrekturen aus Runde 6
+## Round 7: corrections from round 6
 
-Drei Prüfer, drei Zweitmeinungen.
+Three reviewers, three second opinions.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Suchen](runde-07/01-pruefen-suchen.md) | `xhigh` | 9 min | 5 min | 31 |
-| [Prüfen: Betrieb](runde-07/02-pruefen-betrieb.md) | `xhigh` | 11 min | 4 min | 38 |
-| [Prüfen: Seite und Texte](runde-07/03-pruefen-seite-und-texte.md) | `xhigh` | 8 min | 5 min | 30 |
-| [Zweitmeinung: Seite und Texte](runde-07/04-zweitmeinung-seite-und-texte.md) | `xhigh` | 5 min | 2 min | 21 |
-| [Zweitmeinung: Suchen](runde-07/05-zweitmeinung-suchen.md) | `xhigh` | 7 min | 1 min | 26 |
-| [Zweitmeinung: Betrieb](runde-07/06-zweitmeinung-betrieb.md) | `xhigh` | 8 min | 1 min | 23 |
+| [Review: Searches](round-07/01-review-searches.md) | `xhigh` | 9 min | 5 min | 31 |
+| [Review: Operation](round-07/02-review-operation.md) | `xhigh` | 11 min | 4 min | 38 |
+| [Review: Page and texts](round-07/03-review-page-and-texts.md) | `xhigh` | 8 min | 5 min | 30 |
+| [Second opinion: Page and texts](round-07/04-second-opinion-page-and-texts.md) | `xhigh` | 5 min | 2 min | 21 |
+| [Second opinion: Searches](round-07/05-second-opinion-searches.md) | `xhigh` | 7 min | 1 min | 26 |
+| [Second opinion: Operation](round-07/06-second-opinion-operation.md) | `xhigh` | 8 min | 1 min | 23 |
 
-## Runde 8: Korrekturen aus Runde 7
+## Round 8: corrections from round 7
 
-Drei Prüfer, drei Zweitmeinungen.
+Three reviewers, three second opinions.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Suchen](runde-08/01-pruefen-suchen.md) | `xhigh` | 14 min | 6 min | 31 |
-| [Prüfen: Betrieb](runde-08/02-pruefen-betrieb.md) | `xhigh` | 8 min | 4 min | 27 |
-| [Prüfen: Seite und Texte](runde-08/03-pruefen-seite-und-texte.md) | `xhigh` | 7 min | 4 min | 35 |
-| [Zweitmeinung: Seite und Texte](runde-08/04-zweitmeinung-seite-und-texte.md) | `xhigh` | 6 min | 1 min | 25 |
-| [Zweitmeinung: Betrieb](runde-08/05-zweitmeinung-betrieb.md) | `xhigh` | 4 min | 1 min | 9 |
-| [Zweitmeinung: Suchen](runde-08/06-zweitmeinung-suchen.md) | `xhigh` | 7 min | 1 min | 19 |
+| [Review: Searches](round-08/01-review-searches.md) | `xhigh` | 14 min | 6 min | 31 |
+| [Review: Operation](round-08/02-review-operation.md) | `xhigh` | 8 min | 4 min | 27 |
+| [Review: Page and texts](round-08/03-review-page-and-texts.md) | `xhigh` | 7 min | 4 min | 35 |
+| [Second opinion: Page and texts](round-08/04-second-opinion-page-and-texts.md) | `xhigh` | 6 min | 1 min | 25 |
+| [Second opinion: Operation](round-08/05-second-opinion-operation.md) | `xhigh` | 4 min | 1 min | 9 |
+| [Second opinion: Searches](round-08/06-second-opinion-searches.md) | `xhigh` | 7 min | 1 min | 19 |
 
-## Runde 9: Korrekturen aus Runde 8
+## Round 9: corrections from round 8
 
-Zwei Prüfer, zwei Zweitmeinungen.
+Two reviewers, two second opinions.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Verschwundene Dateien](runde-09/01-pruefen-verschwundene-dateien.md) | `xhigh` | 8 min | 4 min | 16 |
-| [Prüfen: Log, Seite und Texte](runde-09/02-pruefen-log-seite-und-texte.md) | `xhigh` | 6 min | 3 min | 26 |
-| [Zweitmeinung: Log, Seite und Texte](runde-09/03-zweitmeinung-log-seite-und-tex.md) | `xhigh` | 5 min | 1 min | 13 |
-| [Zweitmeinung: Verschwundene Dateien](runde-09/04-zweitmeinung-verschwundene-dat.md) | `xhigh` | 4 min | 1 min | 14 |
+| [Review: Vanished files](round-09/01-review-vanished-files.md) | `xhigh` | 8 min | 4 min | 16 |
+| [Review: Log, page and texts](round-09/02-review-log-page-and-texts.md) | `xhigh` | 6 min | 3 min | 26 |
+| [Second opinion: Log, page and texts](round-09/03-second-opinion-log-page-and-te.md) | `xhigh` | 5 min | 1 min | 13 |
+| [Second opinion: Vanished files](round-09/04-second-opinion-vanished-files.md) | `xhigh` | 4 min | 1 min | 14 |
 
-## Runde 10: letzte Korrekturen und dieses Repository
+## Round 10: last corrections and this repository
 
-Vier Prüfer, vier Zweitmeinungen: letzte Korrekturen am Kern, CI/CD, Zahlen der Dokumentation, Datenschutz und Lesbarkeit.
+Four reviewers, four second opinions: last corrections to the core, CI/CD, figures in the documentation, privacy and readability.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Kern](runde-10/01-pruefen-kern.md) | `xhigh` | 11 min | 4 min | 38 |
-| [Prüfen: CI/CD](runde-10/02-pruefen-ci-cd.md) | `xhigh` | 15 min | 6 min | 64 |
-| [Prüfen: Datenschutz und Lesbarkeit](runde-10/03-pruefen-datenschutz-und-lesbar.md) | `xhigh` | 8 min | 3 min | 58 |
-| [Prüfen: Zahlen](runde-10/04-pruefen-zahlen.md) | `xhigh` | 9 min | 3 min | 82 |
-| [Zweitmeinung: Datenschutz und Lesbarkeit](runde-10/05-zweitmeinung-datenschutz-und-l.md) | `xhigh` | 3 min | 2 min | 21 |
-| [Zweitmeinung: Zahlen](runde-10/06-zweitmeinung-zahlen.md) | `xhigh` | 4 min | 1 min | 28 |
-| [Zweitmeinung: Kern](runde-10/07-zweitmeinung-kern.md) | `xhigh` | 5 min | 1 min | 24 |
-| [Zweitmeinung: CI/CD](runde-10/08-zweitmeinung-ci-cd.md) | `xhigh` | 4 min | 1 min | 26 |
+| [Review: Core](round-10/01-review-core.md) | `xhigh` | 11 min | 4 min | 38 |
+| [Review: CI/CD](round-10/02-review-ci-cd.md) | `xhigh` | 15 min | 6 min | 64 |
+| [Review: Privacy and readability](round-10/03-review-privacy-and-readability.md) | `xhigh` | 8 min | 3 min | 58 |
+| [Review: Figures](round-10/04-review-figures.md) | `xhigh` | 9 min | 3 min | 82 |
+| [Second opinion: Privacy and readability](round-10/05-second-opinion-privacy-and-rea.md) | `xhigh` | 3 min | 2 min | 21 |
+| [Second opinion: Figures](round-10/06-second-opinion-figures.md) | `xhigh` | 4 min | 1 min | 28 |
+| [Second opinion: Core](round-10/07-second-opinion-core.md) | `xhigh` | 5 min | 1 min | 24 |
+| [Second opinion: CI/CD](round-10/08-second-opinion-ci-cd.md) | `xhigh` | 4 min | 1 min | 26 |
 
-## Runde 11: Korrekturen aus Runde 10
+## Round 11: corrections from round 10
 
-Drei Prüfer, drei Zweitmeinungen: Programm und CI/CD, Zahlen und Aussagen, Datenschutz.
+Three reviewers, three second opinions: program and CI/CD, figures and claims, privacy.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Kern](runde-11/01-pruefen-kern.md) | `xhigh` | 17 min | 4 min | 52 |
-| [Prüfen: Zahlen](runde-11/02-pruefen-zahlen.md) | `xhigh` | 7 min | 3 min | 40 |
-| [Prüfen: Datenschutz und Lesbarkeit](runde-11/03-pruefen-datenschutz-und-lesbar.md) | `xhigh` | 8 min | 3 min | 64 |
-| [Zweitmeinung: Zahlen](runde-11/04-zweitmeinung-zahlen.md) | `xhigh` | 4 min | 2 min | 27 |
-| [Zweitmeinung: Datenschutz und Lesbarkeit](runde-11/05-zweitmeinung-datenschutz-und-l.md) | `xhigh` | 3 min | 1 min | 18 |
-| [Zweitmeinung: Kern](runde-11/06-zweitmeinung-kern.md) | `xhigh` | 6 min | 1 min | 24 |
+| [Review: Core](round-11/01-review-core.md) | `xhigh` | 17 min | 4 min | 52 |
+| [Review: Figures](round-11/02-review-figures.md) | `xhigh` | 7 min | 3 min | 40 |
+| [Review: Privacy and readability](round-11/03-review-privacy-and-readability.md) | `xhigh` | 8 min | 3 min | 64 |
+| [Second opinion: Figures](round-11/04-second-opinion-figures.md) | `xhigh` | 4 min | 2 min | 27 |
+| [Second opinion: Privacy and readability](round-11/05-second-opinion-privacy-and-rea.md) | `xhigh` | 3 min | 1 min | 18 |
+| [Second opinion: Core](round-11/06-second-opinion-core.md) | `xhigh` | 6 min | 1 min | 24 |
 
-## Runde 12: letzter Blick vor dem Hochladen
+## Round 12: a last look before the upload
 
-Drei Prüfer, drei Zweitmeinungen: Einrichtung auf GitHub, erster Lauf unter Linux, Datenschutz und Rechte anderer.
+Three reviewers, three second opinions: setup on GitHub, first run under Linux, privacy and the rights of others.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Einrichtung auf GitHub](runde-12/01-pruefen-einrichtung-auf-github.md) | `xhigh` | 11 min | 3 min | 51 |
-| [Prüfen: Betrieb unter Linux](runde-12/02-pruefen-betrieb-unter-linux.md) | `xhigh` | 35 min | 5 min | 96 |
-| [Prüfen: Datenschutz und Lesbarkeit](runde-12/03-pruefen-datenschutz-und-lesbar.md) | `xhigh` | 10 min | 2 min | 72 |
-| [Zweitmeinung: Datenschutz und Lesbarkeit](runde-12/04-zweitmeinung-datenschutz-und-l.md) | `xhigh` | 4 min | 1 min | 25 |
-| [Zweitmeinung: Einrichtung auf GitHub](runde-12/05-zweitmeinung-einrichtung-auf-g.md) | `xhigh` | 4 min | 2 min | 24 |
-| [Zweitmeinung: Betrieb unter Linux](runde-12/06-zweitmeinung-betrieb-unter-lin.md) | `xhigh` | 9 min | 1 min | 20 |
+| [Review: Setup on GitHub](round-12/01-review-setup-on-github.md) | `xhigh` | 11 min | 3 min | 51 |
+| [Review: Running under Linux](round-12/02-review-running-under-linux.md) | `xhigh` | 35 min | 5 min | 96 |
+| [Review: Privacy and readability](round-12/03-review-privacy-and-readability.md) | `xhigh` | 10 min | 2 min | 72 |
+| [Second opinion: Privacy and readability](round-12/04-second-opinion-privacy-and-rea.md) | `xhigh` | 4 min | 1 min | 25 |
+| [Second opinion: Setup on GitHub](round-12/05-second-opinion-setup-on-github.md) | `xhigh` | 4 min | 2 min | 24 |
+| [Second opinion: Running under Linux](round-12/06-second-opinion-running-under-l.md) | `xhigh` | 9 min | 1 min | 20 |
 
-## Runde 13: Korrekturen aus Runde 12
+## Round 13: corrections from round 12
 
-Zwei Prüfer, zwei Zweitmeinungen: Anleitung und Texte, berichtigte Tests.
+Two reviewers, two second opinions: guide and texts, corrected tests.
 
-| Agent | Level | Laufzeit | Denkzeit | Werkzeugaufrufe |
+| Agent | Level | Runtime | Thinking time | Tool calls |
 |---|---|--:|--:|--:|
-| [Prüfen: Anleitung und Texte](runde-13/01-pruefen-anleitung-und-texte.md) | `xhigh` | 8 min | 4 min | 57 |
-| [Prüfen: Tests](runde-13/02-pruefen-tests.md) | `xhigh` | 1:08 h | 5 min | 92 |
-| [Zweitmeinung: Anleitung und Texte](runde-13/03-zweitmeinung-anleitung-und-tex.md) | `xhigh` | 4 min | 2 min | 27 |
-| [Zweitmeinung: Tests](runde-13/04-zweitmeinung-tests.md) | `xhigh` | 8 min | 1 min | 31 |
+| [Review: Guide and texts](round-13/01-review-guide-and-texts.md) | `xhigh` | 8 min | 4 min | 57 |
+| [Review: Tests](round-13/02-review-tests.md) | `xhigh` | 1:08 h | 5 min | 92 |
+| [Second opinion: Guide and texts](round-13/03-second-opinion-guide-and-texts.md) | `xhigh` | 4 min | 2 min | 27 |
+| [Second opinion: Tests](round-13/04-second-opinion-tests.md) | `xhigh` | 8 min | 1 min | 31 |
+
+## Round 14: the English version
+
+Three reviewers, three second opinions: texts, program and checks, figures and privacy.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: English texts](round-14/01-review-english-texts.md) | `high` | 7 min | 1 min | 46 |
+| [Review: Program and checks](round-14/02-review-program-and-checks.md) | `high` | 9 min | 1 min | 31 |
+| [Review: Figures](round-14/03-review-figures.md) | `high` | 7 min | 2 min | 43 |
+| [Second opinion: Figures](round-14/04-second-opinion-figures.md) | `high` | 4 min | 1 min | 19 |
+| [Second opinion: English texts](round-14/05-second-opinion-english-texts.md) | `high` | 1 min | 1 min | 10 |
+| [Second opinion: Program and checks](round-14/06-second-opinion-program-and-che.md) | `high` | 12 min | 1 min | 24 |
+
+## Logo: four drafts and a verdict
+
+Four agents each draw a logo in a different direction, a fifth judges them side by side. The owner decides.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Draft: Monogram](logo/01-draft-monogram.md) | `xhigh` | 4 min | 2 min | 25 |
+| [Draft: Stack](logo/02-draft-stack.md) | `xhigh` | 4 min | 2 min | 22 |
+| [Draft: Search again](logo/03-draft-search-again.md) | `xhigh` | 5 min | 2 min | 27 |
+| [Draft: Radar ring](logo/04-draft-radar-ring.md) | `xhigh` | 4 min | 2 min | 21 |
+| [Verdict](logo/05-verdict.md) | `high` | 2 min | 1 min | 9 |
+
+## Translation of the documents into English
+
+Three agents translate the long documents, three others compare every sentence with the German original.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Translate: Guide and texts](translation/01-translate-guide-and-texts.md) | `high` | 2 min | 1 min | 19 |
+| [Translate: Concept](translation/02-translate-concept.md) | `high` | 1 min | 1 min | 17 |
+| [Translate: Security concept](translation/03-translate-security-concept.md) | `high` | 3 min | 1 min | 23 |
+| [Compare: Concept](translation/04-compare-concept.md) | `high` | 1 min | 1 min | 12 |
+| [Compare: Guide and texts](translation/05-compare-guide-and-texts.md) | `high` | 1 min | 1 min | 11 |
+| [Compare: Security concept](translation/06-compare-security-concept.md) | `high` | 2 min | 1 min | 11 |

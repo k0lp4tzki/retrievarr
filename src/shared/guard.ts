@@ -1,5 +1,5 @@
 /** Checks that run before anything else starts. Each one stops the program instead of warning. */
-import { chmodSync, lstatSync, mkdirSync, statSync } from 'node:fs';
+import { chmodSync, fchmodSync, fstatSync, lstatSync, mkdirSync, statSync } from 'node:fs';
 
 export class StartError extends Error {
   constructor(message: string) {
@@ -8,13 +8,16 @@ export class StartError extends Error {
   }
 }
 
+/** A path, or the handle of a file that is open already. Nobody can exchange what a handle stands for. */
+type Place = string | number;
+
 /** What these checks ask the system. Tests put something else here, because Windows has no such rights. */
 export const system = {
   me: (): number | undefined => process.getuid?.(),
-  rights: (path: string): { mode: number; uid: number } => statSync(path),
+  rights: (place: Place): { mode: number; uid: number } => (typeof place === 'number' ? fstatSync(place) : statSync(place)),
   /** Of the link itself, if the path is one. */
   owner: (path: string): number => lstatSync(path).uid,
-  close: (path: string, mode: number): void => chmodSync(path, mode),
+  close: (place: Place, mode: number): void => (typeof place === 'number' ? fchmodSync(place, mode) : chmodSync(place, mode)),
 };
 
 export function refuseRoot(uid: number | undefined = system.me()): void {
@@ -27,14 +30,14 @@ export function judgeRights(file: { mode: number; uid: number }, me: number): 'f
   return (file.mode & 0o077) === 0 ? 'fine' : 'open';
 }
 
-function closeToOthers(path: string, wanted: number): 'fine' | 'open' | 'foreign' {
+function closeToOthers(place: Place, wanted: number): 'fine' | 'open' | 'foreign' {
   const me = system.me();
   // Windows has no such rights. There the protection of the user profile applies.
   if (me === undefined) return 'fine';
-  const before = judgeRights(system.rights(path), me);
+  const before = judgeRights(system.rights(place), me);
   if (before !== 'open') return before;
-  system.close(path, wanted);
-  return judgeRights(system.rights(path), me);
+  system.close(place, wanted);
+  return judgeRights(system.rights(place), me);
 }
 
 /** Creates the folder if needed and makes sure that only this user can open it. */
@@ -53,8 +56,8 @@ export function requireOwnFolder(path: string): void {
 }
 
 /** Closes an own file to others. A file from someone else, such as a Docker secret, stays as it is. */
-export function privateFile(path: string): void {
-  if (closeToOthers(path, 0o600) === 'open') {
+export function privateFile(path: string, opened: Place = path): void {
+  if (closeToOthers(opened, 0o600) === 'open') {
     throw new StartError(`Other users can read ${path}, and this cannot be changed.`);
   }
 }

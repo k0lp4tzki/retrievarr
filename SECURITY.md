@@ -1,14 +1,14 @@
-# Sicherheitslücken melden
+# Reporting a vulnerability
 
-Danke, dass du hinsiehst. Bitte melde Lücken **nicht** in einem öffentlichen Issue, sondern privat über GitHub: Reiter „Security and quality“ (früher „Security“), dann „Report a vulnerability“.
+Thank you for taking a close look. Please do **not** report vulnerabilities in a public issue, but privately through GitHub: the "Security and quality" tab (formerly "Security"), then "Report a vulnerability".
 
-Hilfreich sind die Version, die Schritte zum Nachstellen und was ein Angreifer damit erreicht. Schick keine echten API-Keys, Passwörter oder Adressen mit.
+It helps to include the version, the steps to reproduce it and what an attacker gains from it. Do not send any real API keys, passwords or addresses.
 
-| | Zielwert |
+| | Target |
 |---|---|
-| Erste Antwort | innerhalb von 3 Tagen |
-| Kritische Lücke | innerhalb von 7 Tagen behoben oder die Funktion abgeschaltet |
+| First response | within 3 days |
+| Critical vulnerability | within 7 days, either fixed or the feature switched off |
 
-Berechtigte Meldungen werden nie gelöscht, sondern nach der Behebung veröffentlicht, auf Wunsch mit deinem Namen.
+Valid reports are never deleted. They are published after the fix, with your name if you wish.
 
-Welche Schwächen schon bekannt sind, steht im [Sicherheitskonzept](SICHERHEITSKONZEPT.md#11-stand-von-version-02) unter „Bekannte Grenzen“.
+Which weaknesses are already known is listed in the [security concept](SECURITY-CONCEPT.md#11-state-of-version-02) under "Known limits".

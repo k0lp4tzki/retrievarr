@@ -230,11 +230,15 @@ describe('the largest library that is accepted', () => {
     const parts = open();
     const { id } = await parts.connections.create({ name: 'x', kind: 'radarr', url: 'http://a', key });
     const handlers = commands(parts, () => slow);
-    for (const command of [() => handlers.overview({}), () => handlers.findings({ connection: id, page: 1 })]) {
+    const time = async (work: () => unknown) => {
       const started = performance.now();
-      await command();
-      // Well under a second, also on a small computer. Compared as in a dictionary, it takes about five.
-      expect(performance.now() - started).toBeLessThan(3000);
+      await work();
+      return performance.now() - started;
+    };
+    // Measured on the spot, because a fixed limit lets the mistake pass on a fast computer.
+    const dictionary = await time(() => Array.from({ length: 10_000 }, (_, i) => title(i)).sort((a, b) => a.localeCompare(b, 'en')));
+    for (const command of [() => handlers.overview({}), () => handlers.findings({ connection: id, page: 1 })]) {
+      expect(await time(command)).toBeLessThan(dictionary / 10);
     }
     parts.store.close();
   });
