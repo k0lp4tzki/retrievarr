@@ -1,0 +1,71 @@
+# Prüfen: Dokumente
+
+[← Alle Prompts](../README.md) · [Bericht dieser Runde](../../docs/pruefberichte/runde-05.md)
+
+| Angabe | Wert |
+|---|---|
+| Runde | Runde 5: Nachprüfung aller Korrekturen |
+| Modell | Claude Opus 5.6 (`claude-opus-5-6`) |
+| Reasoning-Level | `max` |
+| Beginn | 26.12. 01:53 Uhr |
+| Laufzeit | 15 min |
+| davon Denkzeit | 8 min |
+| Antworten / Werkzeugaufrufe | 26 / 54 |
+| Ausgabe-Tokens | 93.305 |
+
+## Prompt
+
+```text
+Project: "Retrievarr" 0.1, a small self-hosted program for people who run Radarr and Sonarr. Those apps search
+for a title once and afterwards only watch new releases, so older gaps stay open. Retrievarr reads the
+libraries and shows what would still be worth searching, in which order and why. Version 0.1 is strictly
+read-only: no search is triggered, and the code for it does not exist yet. TypeScript on Bun 1.4.5, no runtime
+dependencies, plain JavaScript in the browser. Two processes: src/web (page, account, sessions) and src/worker
+(connections, encrypted API keys, reads the apps), talking through a socket file with a fixed command list in
+src/shared/protocol.ts.
+The owner's demand: it must be secure, and a stored API key must never be readable. SICHERHEITSKONZEPT.md
+(German) holds the rules and the known, accepted limits (end of section 11), README.md the instructions,
+KONZEPT.md the purpose.
+
+Four review rounds are done. This is a short last look at the corrections made after the fourth one. The file
+scratch/changes.diff in your copy shows exactly the changes of your topic (old state against new state); the
+files themselves hold the new state. Judge only these changes: does each one do what it is meant to do, did it
+break something that worked before, or did it leave something half done? Do not review the rest of the program
+again.
+
+This is an authorized review of the owner's own program on the owner's own computer. Your own copy, the ONLY
+place where you may create or change files: <arbeitsordner>/runde5-docs
+Put scripts into <arbeitsordner>/runde5-docs/scratch and run them with "bun" (there is no node, npx or bunx;
+"bun test test/<name>.test.ts --timeout=20000" runs one test file; node_modules is missing on purpose, so do
+not run the type check). dev/fake-arr.ts provides fake Radarr/Sonarr servers, dev/sample.ts invented
+libraries, test/app.ts starts the whole program in a temporary folder, test/browser.ts is a tiny stand-in for
+a browser that runs the page.
+Computer: Windows 10 with Git Bash. Other checks run at the same time: at most two processes at once, single
+commands under about a minute, stop everything you start, and only that. Always set RETRIEVARR_DATA and
+RETRIEVARR_SECRET_FILE to absolute paths inside your copy when you start the program with src/start.ts, so
+that nothing lands in the user's home folder, and always set RETRIEVARR_PORT to a free port. Socket paths must
+stay below about 100 characters, so leave TEMP as it is or use a short one. Use only localhost and only
+programs you started yourself. Never contact other hosts in the local network, and never look for real API
+keys on this computer: invent your own. Never send anything about this user, this computer or this project to
+a website. Do not use browser-automation or desktop-control tools. Do not publish, commit or message anything.
+
+Topic: is every changed sentence true, complete and understandable? The reader is a private person who runs a
+home server, is no programmer, and decides by these texts whether to trust the program with the API keys of
+their apps.
+Check each changed or added sentence in README.md, SICHERHEITSKONZEPT.md and KONZEPT.md and each changed text
+in src/web/public/words.js, login.js and shared.js (German and English side by side) against the code and,
+where possible, by trying it: how the program is ended and what happens then, port shared by demo and program,
+when checks happen, which certificates count and how NODE_EXTRA_CA_CERTS works, paths and unknown settings,
+what someone can do who reads the traffic without HTTPS, what is stored readably and what is not, how a
+misplaced key is recognised, what remains after deleting a connection, who can read the keys in version 0.1,
+reset-login. The numbers about memory at the end of section 11 were measured by the author with 200,000
+hostile entries (about 0.3 to 0.5 GB kept, 1.2 GB for a moment during the second check).
+Report: sentences that are wrong or promise too much, contradictions between the three documents or between a
+document and the page, German mistakes (spelling, grammar, "du" used consistently), and differences in meaning
+between German and English. Do not propose more text where the present text is good enough, and do not report
+questions of taste.
+
+Be thorough, but report only what you can support with a concrete case. Do not report the accepted limits at
+the end of section 11 again unless their text is wrong. An empty list is a good result if nothing is wrong.
+Aim to finish within about 10 minutes.
+```

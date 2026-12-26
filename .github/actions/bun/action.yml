@@ -1,0 +1,31 @@
+name: Bun
+description: Installs Bun and the two development packages, both in exactly the recorded versions.
+
+runs:
+  using: composite
+  steps:
+    # Not with the usual action, because that one compares no checksum. Bun runs every single check.
+    # For another version, change all three values. The checksums are in SHASUMS256.txt of its release.
+    - name: Bun holen
+      shell: bash
+      run: | # zizmor: ignore[github-env] the path is made of fixed names, nothing from a pull request gets in
+        case "$RUNNER_OS" in
+          Linux) name=bun-linux-x64 sha256=$LINUX ;;
+          Windows) name=bun-windows-x64 sha256=$WINDOWS ;;
+          *) echo "No checksum for $RUNNER_OS" && exit 1 ;;
+        esac
+        cd "$RUNNER_TEMP"
+        curl --fail --location --silent --show-error --output bun.zip \
+          "https://github.com/oven-sh/bun/releases/download/bun-v$VERSION/$name.zip"
+        echo "$sha256  bun.zip" | sha256sum --check --strict
+        # The Bash on Windows computers of GitHub does not always bring unzip along. The tar of Windows can do it.
+        if [ "$RUNNER_OS" = Windows ]; then "$SYSTEMROOT/System32/tar.exe" -xf bun.zip; else unzip -q bun.zip; fi
+        echo "$RUNNER_TEMP/$name" >> "$GITHUB_PATH"
+      env:
+        VERSION: 1.4.5
+        LINUX: 94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb
+        WINDOWS: 815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30
+    # Fails if package.json and bun.lock do not fit together.
+    - name: Entwicklungspakete holen
+      shell: bash
+      run: bun install --frozen-lockfile

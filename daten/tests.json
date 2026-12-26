@@ -1,0 +1,3636 @@
+{
+ "zusammenfassung": {
+  "tests": 453,
+  "bestanden": 451,
+  "fehlgeschlagen": 0,
+  "uebersprungen": 2,
+  "pruefungen": 16195,
+  "sekunden": 153.3669504
+ },
+ "tests": [
+  {
+   "datei": "arr",
+   "gruppe": "Radarr and Sonarr",
+   "name": "are only read by a check, and only at the agreed addresses",
+   "ergebnis": "bestanden",
+   "pruefungen": 88,
+   "sekunden": 0.205671
+  },
+  {
+   "datei": "arr",
+   "gruppe": "Radarr and Sonarr",
+   "name": "get the key only with a valid certificate, whatever a variable of the system says",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.071215
+  },
+  {
+   "datei": "arr",
+   "gruppe": "",
+   "name": "a certificate of one's own counts only if someone names its file",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.407521
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a badly behaving app",
+   "name": "that never answers or never finishes is given up in time",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.840023
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a badly behaving app",
+   "name": "that sends without end is cut off",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 2.096159
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a badly behaving app",
+   "name": "that sends a tiny file which unpacks to 50 MB is not unpacked",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.106745
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a badly behaving app",
+   "name": "that sends something else is refused, without its text reaching anyone",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.012713
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a badly behaving app",
+   "name": "gets the same reading as from the standard parser, wherever its answer is cut",
+   "ergebnis": "bestanden",
+   "pruefungen": 12002,
+   "sekunden": 0.722888
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a badly behaving app",
+   "name": "does not hold up the page or the other app",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 2.007387
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a check",
+   "name": "ends at once when the connection is deleted",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.202554
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a check",
+   "name": "asks for nothing more after the first failure",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.350098
+  },
+  {
+   "datei": "arr",
+   "gruppe": "a check",
+   "name": "of an app that answers just quickly enough every time does not go on forever",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 1.166905
+  },
+  {
+   "datei": "arr",
+   "gruppe": "",
+   "name": "absurd values from an app break no page",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 4.471067
+  },
+  {
+   "datei": "arr",
+   "gruppe": "addresses",
+   "name": "of cloud credential services and special ranges are never contacted",
+   "ergebnis": "bestanden",
+   "pruefungen": 27,
+   "sekunden": 0.001881
+  },
+  {
+   "datei": "arr",
+   "gruppe": "addresses",
+   "name": "cannot be disguised by another notation or by a name",
+   "ergebnis": "bestanden",
+   "pruefungen": 16,
+   "sekunden": 0.001188
+  },
+  {
+   "datei": "arr",
+   "gruppe": "addresses",
+   "name": "are only accepted in a simple form",
+   "ergebnis": "bestanden",
+   "pruefungen": 20,
+   "sekunden": 0.00059
+  },
+  {
+   "datei": "condition",
+   "gruppe": "the queue",
+   "name": "counts a season in one download once, and its size as well",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.010054
+  },
+  {
+   "datei": "condition",
+   "gruppe": "the queue",
+   "name": "may be long, but not endless",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 1.99568
+  },
+  {
+   "datei": "condition",
+   "gruppe": "the queue",
+   "name": "with absurd values is refused or understood as nothing, never as a number that breaks the sum",
+   "ergebnis": "bestanden",
+   "pruefungen": 13,
+   "sekunden": 0.014572
+  },
+  {
+   "datei": "condition",
+   "gruppe": "",
+   "name": "one answer that is missing is enough to know nothing",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.007429
+  },
+  {
+   "datei": "condition",
+   "gruppe": "",
+   "name": "a drive that says nonsense about its space does not make the other folders unreadable",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.001628
+  },
+  {
+   "datei": "condition",
+   "gruppe": "",
+   "name": "a folder may name many things that the app does not know, but not without end",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.73371
+  },
+  {
+   "datei": "condition",
+   "gruppe": "",
+   "name": "something lies in the innermost folder that contains it",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.004206
+  },
+  {
+   "datei": "controls",
+   "gruppe": "on the page",
+   "name": "nobody switches the searches on without the password, or without knowing about the recycling bin",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 3.906853
+  },
+  {
+   "datei": "controls",
+   "gruppe": "on the page",
+   "name": "the emergency stop works from every page, while its end needs the password",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 2.686426
+  },
+  {
+   "datei": "controls",
+   "gruppe": "on the page",
+   "name": "the plan says why something waits, and offers a way to shorten that",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.403904
+  },
+  {
+   "datei": "controls",
+   "gruppe": "on the page",
+   "name": "the history lists what was searched, on request only what has started a download",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 1.070321
+  },
+  {
+   "datei": "controls",
+   "gruppe": "on the page",
+   "name": "nothing goes on after many files have vanished, until someone confirms that",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 1.409528
+  },
+  {
+   "datei": "controls",
+   "gruppe": "on the page",
+   "name": "a new address switches the searches off, and nobody can overlook that",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 1.457987
+  },
+  {
+   "datei": "flow",
+   "gruppe": "",
+   "name": "the overview adds up",
+   "ergebnis": "bestanden",
+   "pruefungen": 29,
+   "sekunden": 0.016528
+  },
+  {
+   "datei": "flow",
+   "gruppe": "",
+   "name": "findings can be filtered, searched and paged through without gaps",
+   "ergebnis": "bestanden",
+   "pruefungen": 15,
+   "sekunden": 0.264883
+  },
+  {
+   "datei": "flow",
+   "gruppe": "",
+   "name": "the plan follows the settings",
+   "ergebnis": "bestanden",
+   "pruefungen": 17,
+   "sekunden": 0.157432
+  },
+  {
+   "datei": "flow",
+   "gruppe": "",
+   "name": "all pages of a list have the same mark, until the list itself is another one",
+   "ergebnis": "bestanden",
+   "pruefungen": 96,
+   "sekunden": 0.961902
+  },
+  {
+   "datei": "flow",
+   "gruppe": "",
+   "name": "a hostile title arrives as plain text and does not break anything",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.002834
+  },
+  {
+   "datei": "flow",
+   "gruppe": "",
+   "name": "hints name what blocks upgrades",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.005285
+  },
+  {
+   "datei": "flow",
+   "gruppe": "connections",
+   "name": "are not created twice, and unknown ones are reported",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 1.864002
+  },
+  {
+   "datei": "flow",
+   "gruppe": "connections",
+   "name": "disappear completely when deleted, even in the middle of a check",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.22948
+  },
+  {
+   "datei": "flow",
+   "gruppe": "connections",
+   "name": "keep the last good result when an app is offline",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.142462
+  },
+  {
+   "datei": "flow",
+   "gruppe": "",
+   "name": "the event list shows who did what, without secrets",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 1.097616
+  },
+  {
+   "datei": "flow",
+   "gruppe": "",
+   "name": "without the worker, the page still answers and says so",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 2.387405
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "guessing",
+   "name": "stops after five attempts per address, even with the right password and forged headers",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 5.93998
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "guessing",
+   "name": "a flood at the same moment gets no extra attempts",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 5.557023
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "guessing",
+   "name": "gets no extra attempts by breaking off before the answer",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 6.010542
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "guessing",
+   "name": "of the old password in a hijacked session stops after five attempts",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 5.681688
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "guessing",
+   "name": "cannot fill the memory with made-up addresses",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.033271
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "guessing",
+   "name": "counts a whole IPv6 household as one sender",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.001718
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "X-Forwarded-For",
+   "name": "is ignored unless the sender is an entered proxy",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000123
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "X-Forwarded-For",
+   "name": "counts from the right, so that the client cannot choose its own address",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.000111
+  },
+  {
+   "datei": "guessing",
+   "gruppe": "X-Forwarded-For",
+   "name": "from a proxy separates the visitors, but still grants no access",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 7.532999
+  },
+  {
+   "datei": "half-year",
+   "gruppe": "",
+   "name": "30 days with radarr, number 1",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 21.710349
+  },
+  {
+   "datei": "half-year",
+   "gruppe": "",
+   "name": "30 days with sonarr, number 1",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 35.647715
+  },
+  {
+   "datei": "library",
+   "gruppe": "sorting by the rules of the profile",
+   "name": "each case gets the right reason",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 0.000615
+  },
+  {
+   "datei": "library",
+   "gruppe": "sorting by the rules of the profile",
+   "name": "without upgrades in the profile, only missing items count",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.00011
+  },
+  {
+   "datei": "library",
+   "gruppe": "sorting by the rules of the profile",
+   "name": "a quality above the cutoff that the profile does not allow is never searched, because nothing can replace it",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.000124
+  },
+  {
+   "datei": "library",
+   "gruppe": "sorting by the rules of the profile",
+   "name": "what the app would never replace is not called finished",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.000169
+  },
+  {
+   "datei": "library",
+   "gruppe": "sorting by the rules of the profile",
+   "name": "nothing is searched that the app would turn down anyway",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000114
+  },
+  {
+   "datei": "library",
+   "gruppe": "Radarr",
+   "name": "only monitored movies count, with name, cutoff group and score",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.049469
+  },
+  {
+   "datei": "library",
+   "gruppe": "Radarr",
+   "name": "large libraries are read completely",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.048091
+  },
+  {
+   "datei": "library",
+   "gruppe": "Radarr",
+   "name": "a file that vanishes while reading does not stop the check",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.009763
+  },
+  {
+   "datei": "library",
+   "gruppe": "Radarr",
+   "name": "a movie of which Radarr does not know yet whether it has a file waits for the next check",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.008108
+  },
+  {
+   "datei": "library",
+   "gruppe": "Radarr",
+   "name": "something is only missing once it has been released, whatever minimum availability is set",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.007223
+  },
+  {
+   "datei": "library",
+   "gruppe": "Radarr",
+   "name": "allowed qualities are read from single entries and from groups",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.009598
+  },
+  {
+   "datei": "library",
+   "gruppe": "Radarr",
+   "name": "a single quality as cutoff also gets its name",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.008807
+  },
+  {
+   "datei": "library",
+   "gruppe": "",
+   "name": "counting begins anew with every change of a profile that can make another release fit, but not with its name",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.113696
+  },
+  {
+   "datei": "library",
+   "gruppe": "",
+   "name": "every score that fits into the apps is accepted, because some use the largest one as \"never enough\"",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.017465
+  },
+  {
+   "datei": "library",
+   "gruppe": "Sonarr",
+   "name": "only monitored episodes of monitored series count, and only once they have aired",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.052614
+  },
+  {
+   "datei": "library",
+   "gruppe": "Sonarr",
+   "name": "a season with an episode that is not monitored is marked, because Sonarr turns down every pack of it",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.028437
+  },
+  {
+   "datei": "library",
+   "gruppe": "Sonarr",
+   "name": "specials and anime are marked, because Sonarr asks for each of their episodes anyway",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.078459
+  },
+  {
+   "datei": "library",
+   "gruppe": "the app behind an address",
+   "name": "has to be the chosen one",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.036261
+  },
+  {
+   "datei": "library",
+   "gruppe": "the app behind an address",
+   "name": "must not be too old, because old versions leave out files without saying so",
+   "ergebnis": "bestanden",
+   "pruefungen": 16,
+   "sekunden": 0.070069
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "a stored language without a track is noticed",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000223
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "both spellings of a code are the same language",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000101
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "additional tracks are fine",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000049
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "nothing is claimed when a track has no language or nothing is known",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 0.000207
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "a track in a regional variant counts for the language itself",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000061
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "rare codes that the apps translate themselves are known",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000115
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "codes are read from the text of the app",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.000146
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "a track that the app leaves out for lack of a language is noticed by the number of tracks",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.005214
+  },
+  {
+   "datei": "library",
+   "gruppe": "stored language and audio track",
+   "name": "names that every JavaScript object knows are no languages",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000088
+  },
+  {
+   "datei": "lockout",
+   "gruppe": "a limit",
+   "name": "for all strangers together does not lock out who signed in from there before",
+   "ergebnis": "bestanden",
+   "pruefungen": 13,
+   "sekunden": 28.938531
+  },
+  {
+   "datei": "lockout",
+   "gruppe": "a limit",
+   "name": "for setup codes never holds up the right one",
+   "ergebnis": "bestanden",
+   "pruefungen": 37,
+   "sekunden": 1.976914
+  },
+  {
+   "datei": "lockout",
+   "gruppe": "counts only what was checked > a limit",
+   "name": "so thousands of refused attempts from elsewhere do not wipe out a lock",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 2.178821
+  },
+  {
+   "datei": "lockout",
+   "gruppe": "counts only what was checked > a limit",
+   "name": "so waiting as told is enough, however often someone tried in between",
+   "ergebnis": "bestanden",
+   "pruefungen": 11,
+   "sekunden": 2.207688
+  },
+  {
+   "datei": "lockout",
+   "gruppe": "counts only what was checked > a limit",
+   "name": "so a crowd at the door does not use up the attempts of the owner",
+   "ergebnis": "bestanden",
+   "pruefungen": 11,
+   "sekunden": 7.824762
+  },
+  {
+   "datei": "lockout",
+   "gruppe": "a limit",
+   "name": "lasts minutes, even if the clock was wrong and is set right",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.000365
+  },
+  {
+   "datei": "lockout",
+   "gruppe": "a limit",
+   "name": "does not hold up the login after a reset, however often the old password was tried",
+   "ergebnis": "bestanden",
+   "pruefungen": 12,
+   "sekunden": 24.098553
+  },
+  {
+   "datei": "lockout",
+   "gruppe": "a limit",
+   "name": "knows an address by a login or the setup only, and not forever",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 0.069957
+  },
+  {
+   "datei": "login",
+   "gruppe": "setup",
+   "name": "needs the code from the log, works once and cannot be repeated",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 4.627377
+  },
+  {
+   "datei": "login",
+   "gruppe": "setup",
+   "name": "two requests at the same moment create one account only",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 3.104972
+  },
+  {
+   "datei": "login",
+   "gruppe": "setup",
+   "name": "a client cannot claim that setup is still running",
+   "ergebnis": "bestanden",
+   "pruefungen": 17,
+   "sekunden": 2.746769
+  },
+  {
+   "datei": "login",
+   "gruppe": "setup",
+   "name": "a restart makes the old code invalid, and none is printed once the account exists",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 2.559868
+  },
+  {
+   "datei": "login",
+   "gruppe": "passwords",
+   "name": "are stored as Argon2id with 64 MiB and three passes",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 0.039096
+  },
+  {
+   "datei": "login",
+   "gruppe": "passwords",
+   "name": "never appear in the log",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000105
+  },
+  {
+   "datei": "login",
+   "gruppe": "passwords",
+   "name": "the answer does not reveal whether name or password was wrong",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 1.328301
+  },
+  {
+   "datei": "login",
+   "gruppe": "",
+   "name": "setup codes are really random",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.435149
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "shows the first connection and its result without another click",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 1.777096
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "claims no result before there is one, and shows it as soon as it is there",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 5.01036
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "says why there is no result if the first check has failed",
+   "ergebnis": "bestanden",
+   "pruefungen": 0,
+   "sekunden": 0.124932
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "a running check moves neither the focus nor anything else, unless something is new",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 4.784354
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "a late answer changes nothing on the page that was opened in the meantime",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 4.136053
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "the next part of a list always fits behind the ones before",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 0.619277
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "nothing looks saved that is not",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.132429
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "an old settings page does not undo what was changed elsewhere",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.092998
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "while something is being sent, its window stays, and closing it by force means cancel",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.187239
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "the entry of the open page loads it again and closes the menu",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.153303
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "explains every hint and every kind of open item in words",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 0.174161
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "a new password signs this device in again and all copies of its login out",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 2.813836
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "a late refusal does not sign out a newer login of another tab",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.031795
+  },
+  {
+   "datei": "page",
+   "gruppe": "the program",
+   "name": "ends with the logout, on the server too",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.012805
+  },
+  {
+   "datei": "page",
+   "gruppe": "",
+   "name": "the login says so if the emergency stop did not get through because the last one had expired",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.543058
+  },
+  {
+   "datei": "page",
+   "gruppe": "",
+   "name": "the login does not praise the emergency stop if nobody can get to it",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.416
+  },
+  {
+   "datei": "page",
+   "gruppe": "",
+   "name": "half a login ends at the login form instead of going back and forth",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 4.315163
+  },
+  {
+   "datei": "page",
+   "gruppe": "",
+   "name": "the first page creates the account and signs in",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 2.143776
+  },
+  {
+   "datei": "plan",
+   "gruppe": "the order of searches",
+   "name": "a thousand missing titles never push out the upgrades",
+   "ergebnis": "bestanden",
+   "pruefungen": 21,
+   "sekunden": 0.234498
+  },
+  {
+   "datei": "plan",
+   "gruppe": "the order of searches",
+   "name": "the share of an empty reason goes to the others",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000331
+  },
+  {
+   "datei": "plan",
+   "gruppe": "the order of searches",
+   "name": "never searched comes first, then what has waited longest",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000661
+  },
+  {
+   "datei": "plan",
+   "gruppe": "the order of searches",
+   "name": "weight 0 switches a reason off",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000431
+  },
+  {
+   "datei": "plan",
+   "gruppe": "the order of searches",
+   "name": "new releases are left to the apps for two weeks",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000352
+  },
+  {
+   "datei": "plan",
+   "gruppe": "seasons",
+   "name": "four or more gaps become one search, fewer stay single",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.002043
+  },
+  {
+   "datei": "plan",
+   "gruppe": "seasons",
+   "name": "of which nothing is there are searched as a whole from two episodes on, because Sonarr takes a pack only then",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.001165
+  },
+  {
+   "datei": "plan",
+   "gruppe": "seasons",
+   "name": "different reasons in one season still need one search only",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000462
+  },
+  {
+   "datei": "plan",
+   "gruppe": "seasons",
+   "name": "different seasons and series are not mixed",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000447
+  },
+  {
+   "datei": "plan",
+   "gruppe": "seasons",
+   "name": "specials and anime stay single, because Sonarr asks for each of their episodes anyway",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000613
+  },
+  {
+   "datei": "plan",
+   "gruppe": "seasons",
+   "name": "a file with several episodes counts once",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000621
+  },
+  {
+   "datei": "plan",
+   "gruppe": "seasons",
+   "name": "two are enough only if Sonarr would take a pack of the whole season",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000472
+  },
+  {
+   "datei": "plan",
+   "gruppe": "are searched as a whole only if every episode in them may be loaded or replaced > seasons",
+   "name": "and not while one of them is being loaded",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000897
+  },
+  {
+   "datei": "plan",
+   "gruppe": "are searched as a whole only if every episode in them may be loaded or replaced > seasons",
+   "name": "and not if one of them has a reason that is switched off",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000546
+  },
+  {
+   "datei": "plan",
+   "gruppe": "are searched as a whole only if every episode in them may be loaded or replaced > seasons",
+   "name": "and not over a file if only missing ones are wanted",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000591
+  },
+  {
+   "datei": "plan",
+   "gruppe": "seasons",
+   "name": "every wanted episode is covered exactly once",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.011258
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "grow from 7 days over 14 and 30 to 90",
+   "ergebnis": "bestanden",
+   "pruefungen": 18,
+   "sekunden": 0.040077
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "also count for a search by the app or by hand, from the later one of both",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.000708
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "start again with another profile or another problem, but never below 7 days",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.000326
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "go on growing if a new file has the same problem again",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.001627
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "are as short as after the first search again if someone starts them anew",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000298
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "a wrong clock locks nothing for years, and does not lift anything either",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.000929
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "count as well from when something was last seen in the queue",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.00098
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "a season is due with the first of its episodes, but waits until none was searched or loaded within a week",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 0.02074
+  },
+  {
+   "datei": "plan",
+   "gruppe": "waiting times",
+   "name": "what waits is sorted by the day it is due",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000661
+  },
+  {
+   "datei": "plan",
+   "gruppe": "taking turns",
+   "name": "goes on where the last search has stopped",
+   "ergebnis": "bestanden",
+   "pruefungen": 101,
+   "sekunden": 0.719643
+  },
+  {
+   "datei": "plan",
+   "gruppe": "taking turns",
+   "name": "leaves out what cannot be loaded at the moment, and names it",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000655
+  },
+  {
+   "datei": "plan",
+   "gruppe": "taking turns",
+   "name": "a reason without anything to search saves up no turns",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.00017
+  },
+  {
+   "datei": "plan",
+   "gruppe": "limits",
+   "name": "spread the searches over the hour",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.00069
+  },
+  {
+   "datei": "plan",
+   "gruppe": "limits",
+   "name": "hold for every hour and every day, wherever these begin",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000747
+  },
+  {
+   "datei": "plan",
+   "gruppe": "limits",
+   "name": "are not lifted by a clock that was set back, and not locked for years either",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000287
+  },
+  {
+   "datei": "plan",
+   "gruppe": "limits",
+   "name": "cannot be set higher than the fixed maximum",
+   "ergebnis": "bestanden",
+   "pruefungen": 15,
+   "sekunden": 0.001335
+  },
+  {
+   "datei": "plan",
+   "gruppe": "limits",
+   "name": "the smaller limit decides",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000405
+  },
+  {
+   "datei": "plan",
+   "gruppe": "hints",
+   "name": "a clean library has none",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000757
+  },
+  {
+   "datei": "plan",
+   "gruppe": "hints",
+   "name": "each problem is named with its details",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000552
+  },
+  {
+   "datei": "plan",
+   "gruppe": "hints",
+   "name": "a quality that the profile does not allow is named, unless the target is reached or a better one is due",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000232
+  },
+  {
+   "datei": "plan",
+   "gruppe": "hints",
+   "name": "a PROPER that only another PROPER can replace is named, if the setting is to blame",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000306
+  },
+  {
+   "datei": "plan",
+   "gruppe": "hints",
+   "name": "a file with two episodes is reported once",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000214
+  },
+  {
+   "datei": "races",
+   "gruppe": "",
+   "name": "a request that is still arriving does not outlive \"sign out everywhere\"",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 3.830673
+  },
+  {
+   "datei": "races",
+   "gruppe": "while a password is still being checked",
+   "name": "a login does not outlive the old password",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 1.857304
+  },
+  {
+   "datei": "races",
+   "gruppe": "while a password is still being checked",
+   "name": "a login or a password change does not outlive a reset on the server",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 3.229926
+  },
+  {
+   "datei": "races",
+   "gruppe": "while a password is still being checked",
+   "name": "two password changes at once cannot both succeed",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 4.120761
+  },
+  {
+   "datei": "races",
+   "gruppe": "while a password is still being checked",
+   "name": "an outdated setup code creates no account",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 1.141738
+  },
+  {
+   "datei": "races",
+   "gruppe": "while an app has not answered yet",
+   "name": "a deleted connection does not come back",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 2.513282
+  },
+  {
+   "datei": "races",
+   "gruppe": "while an app has not answered yet",
+   "name": "a slow change does not overwrite a newer one",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.131773
+  },
+  {
+   "datei": "races",
+   "gruppe": "while an app has not answered yet",
+   "name": "many at once cannot exceed the limit, and none is stored twice",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.272224
+  },
+  {
+   "datei": "robust",
+   "gruppe": "",
+   "name": "every name and address that the input accepts also fits into the answers",
+   "ergebnis": "bestanden",
+   "pruefungen": 79,
+   "sekunden": 0.934237
+  },
+  {
+   "datei": "robust",
+   "gruppe": "",
+   "name": "an answer that does not fit is a mistake in here: the log names the field, never the value",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.000805
+  },
+  {
+   "datei": "robust",
+   "gruppe": "",
+   "name": "a library that cannot be evaluated hides neither the others nor itself",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.098227
+  },
+  {
+   "datei": "robust",
+   "gruppe": "",
+   "name": "what an app sends too much of does not stay in memory",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 5.212328
+  },
+  {
+   "datei": "robust",
+   "gruppe": "a Sonarr that keeps the lists of four series open",
+   "name": "does not fill the memory with what nobody needs",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 2.504988
+  },
+  {
+   "datei": "robust",
+   "gruppe": "a Sonarr that keeps the lists of four series open",
+   "name": "is stopped by one limit for all of them",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 3.258075
+  },
+  {
+   "datei": "robust",
+   "gruppe": "",
+   "name": "a movie list of one answer has room for the largest collections",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000107
+  },
+  {
+   "datei": "robust",
+   "gruppe": "the largest library that is accepted",
+   "name": "gets a plan in an acceptable time, even if everything is in one season",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 8.601886
+  },
+  {
+   "datei": "robust",
+   "gruppe": "the largest library that is accepted",
+   "name": "may have titles that take very long to compare as in a dictionary",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.318431
+  },
+  {
+   "datei": "robust",
+   "gruppe": "",
+   "name": "the plan is another one as soon as one more episode joins a season, even with the same number of searches",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.073231
+  },
+  {
+   "datei": "robust",
+   "gruppe": "",
+   "name": "no title grows while it is made ready for sorting",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.000311
+  },
+  {
+   "datei": "robust",
+   "gruppe": "",
+   "name": "open items are in the order of a dictionary, and seasons stay together",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.069986
+  },
+  {
+   "datei": "routes",
+   "gruppe": "without a login",
+   "name": "only the agreed addresses are marked as open",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000341
+  },
+  {
+   "datei": "routes",
+   "gruppe": "without a login",
+   "name": "every other address answers 401 and gives nothing away",
+   "ergebnis": "bestanden",
+   "pruefungen": 54,
+   "sekunden": 0.010846
+  },
+  {
+   "datei": "routes",
+   "gruppe": "without a login",
+   "name": "and before there is an account, no command works either",
+   "ergebnis": "bestanden",
+   "pruefungen": 25,
+   "sekunden": 0.494169
+  },
+  {
+   "datei": "routes",
+   "gruppe": "without a login",
+   "name": "the cookie alone only opens the files of the page, which are the same for everyone",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.110066
+  },
+  {
+   "datei": "routes",
+   "gruppe": "without a login",
+   "name": "the start page shows the login instead of the program",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.001131
+  },
+  {
+   "datei": "routes",
+   "gruppe": "without a login",
+   "name": "half a login is no login",
+   "ergebnis": "bestanden",
+   "pruefungen": 161,
+   "sekunden": 0.065012
+  },
+  {
+   "datei": "routes",
+   "gruppe": "without a login",
+   "name": "forged headers do not open anything",
+   "ergebnis": "bestanden",
+   "pruefungen": 23,
+   "sekunden": 0.007216
+  },
+  {
+   "datei": "routes",
+   "gruppe": "without a login",
+   "name": "other methods do not slip through",
+   "ergebnis": "bestanden",
+   "pruefungen": 30,
+   "sekunden": 0.009574
+  },
+  {
+   "datei": "routes",
+   "gruppe": "",
+   "name": "malformed requests are refused without an error in the log",
+   "ergebnis": "bestanden",
+   "pruefungen": 13,
+   "sekunden": 0.012495
+  },
+  {
+   "datei": "routes",
+   "gruppe": "addresses that look similar",
+   "name": "lead to 401 without a login",
+   "ergebnis": "bestanden",
+   "pruefungen": 108,
+   "sekunden": 0.100939
+  },
+  {
+   "datei": "routes",
+   "gruppe": "addresses that look similar",
+   "name": "cannot fetch files from the server",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 0.013059
+  },
+  {
+   "datei": "routes",
+   "gruppe": "what Huntarr had and Retrievarr does not",
+   "name": "no Plex, no recovery, no uploads, no second way in: not even with a login",
+   "ergebnis": "bestanden",
+   "pruefungen": 60,
+   "sekunden": 0.021923
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the only thing an app is asked to do",
+   "name": "is a search for one movie, one episode or one season",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 0.017058
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the only thing an app is asked to do",
+   "name": "is never sent to the wrong app, for a wrong number or without permission",
+   "ergebnis": "bestanden",
+   "pruefungen": 45,
+   "sekunden": 0.003992
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the only thing an app is asked to do",
+   "name": "needs an app that still wants to talk: nothing is noted or sent once a request was ended",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.001245
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the dry run",
+   "name": "never sends anything, however long it lasts",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.735591
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the dry run",
+   "name": "already remembers what was being loaded",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.670129
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "is followed until it is over, and its result is kept",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.110212
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "has started as many downloads as the app says, unless that is nonsense",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.475895
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "that no indexer has seen is named as such, and makes nobody wait longer the next time",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.166866
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "that fails, vanishes or never ends does not block the ones after it",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.209286
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "that brings a new file every time, but never a good one, comes at longer and longer intervals",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 8.186827
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "of a file with two episodes asks for the first one only, and both have to wait",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.125589
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "of a season covers all of its open episodes",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.111535
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "takes turns with those for other reasons, in the agreed shares and also over a restart",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.867857
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a search",
+   "name": "does not end with the first one: everything gets its turn, and nothing gets it twice",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 7.101677
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "right before a search, the item is read again",
+   "name": "and one that is no longer monitored is left out",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.121353
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "right before a search, the item is read again",
+   "name": "and one that is no longer available is left out",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.084364
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "right before a search, the item is read again",
+   "name": "and one that was deleted is left out",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.0949
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "right before a search, the item is read again",
+   "name": "and one that has a good file by now is left out",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.096454
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "right before a search, the item is read again",
+   "name": "and one that was searched by someone else is left out",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.080083
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "right before a search, the item is read again",
+   "name": "and in Sonarr, series and episode both have to be monitored",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.202224
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "right before a search, the item is read again",
+   "name": "and it is judged by its file, whatever the movie itself says about the score",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.08905
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "",
+   "name": "a whole check that ends while an item is just being read again is not overwritten by that",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.094184
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "what stands in the queue of the app",
+   "name": "is left alone, and for a week after that",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 4.699115
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "what stands in the queue of the app",
+   "name": "is known again after a restart, even if the app has forgotten it",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 4.493863
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "what stands in the queue of the app",
+   "name": "can be any episode, if Sonarr does not know more than the series",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.703952
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "what stands in the queue of the app",
+   "name": "keeps a season from being searched as a whole",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.528116
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a full queue: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.241964
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a queue full of what still waits for its turn: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.267419
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "19 downloads: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.266058
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a season of 30 episodes in one download: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.138988
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a hundred paused downloads of others: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.136905
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a hundred downloads that nobody imports: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.12552
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "no download client: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.309082
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "one client of several that does not answer: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.080119
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "all clients blocked: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.265332
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "one client of several blocked: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.101497
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "no indexer to search: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.266676
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "no indexer that answers: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.242936
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "all indexers down: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.282154
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "all indexers down for long: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.332448
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "one indexer down: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.154311
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "no search by hand: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.072179
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "other findings: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.074596
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a search by someone else: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.240921
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a search by someone else that waits for its turn: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.216191
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a search that is over: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.102164
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "another task: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.072071
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a folder that is gone: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.370322
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a full disk: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.41928
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "just enough space: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.14562
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a queue that will fill the disk: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.265188
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a queue that will fill the disk, with the new name of the field: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.255253
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "a folder of which nothing is known: goes on",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.095724
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "space of which nothing is known: waits and says why",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.255432
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "for one folder is still searched for the others, and says which one is left out",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 2.257947
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "is asked about its folders only if the rest is fine, and never with the limit 0",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.187815
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "has to look at its disks once an hour at most, and again after a download was started",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 1.925376
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "takes no more once the downloads started from here fill the queue, also if they are paused",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 3.808979
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "is looked at again at once when a setting was changed",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.171191
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "is looked at again soon if a setting was changed while it was just answering",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.095525
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "says why if it does not answer, and is tried again later",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.209258
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "is looked at again as soon as its library was read again",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.103834
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "is looked at again soon if its library was read while it was just answering",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.116012
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "or was not read for a day is not searched",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.080343
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "an app that cannot take a search",
+   "name": "because it is just starting is tried again by itself",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.094751
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "all at once end the searches until they are back",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.973336
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "end them also after a restart, until someone says that this is right",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 1.736381
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "while the next search is just being prepared let nothing out either",
+   "ergebnis": "bestanden",
+   "pruefungen": 12,
+   "sekunden": 1.656023
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "may be the news of a check that has only just ended, so the next search waits for a look at it",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.112425
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "are noticed right before a search, even if the last check still knew them",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.478706
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "one by one are searched, once a whole check has shown that it is only them",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.47842
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "are noticed for a season as well, together with what is finished in it",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.284126
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "are not forgotten if they vanish just while a check reads them",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.287458
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "are accepted only as many as someone has seen",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.524155
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "are counted over a whole day, because an app notices a missing disk one title after the other",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 1.651049
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "day by day are nothing special",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 4.362937
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "during the check that someone is asked about do not count as accepted",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.541136
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "still count if they are back for a moment, just while a check reads them",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.144329
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "are not forgotten by a click that comes too late",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.153958
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "count as well if they have only arrived or come back while a loss was open",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.342326
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "do not fill the disk while a loss is open, even if the app names other ones with every check",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.697506
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "since the last check do not count as accepted, even if a search has already come across them",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.583724
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "one by one are simply missing",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 1.201532
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "files that vanish",
+   "name": "are noticed in the dry run as well",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.185845
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the emergency stop",
+   "name": "lets nothing through any more, not even what was already on its way to the app",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.965454
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the emergency stop",
+   "name": "counts even if it cannot be written to the disk, and is written as soon as that works",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.319702
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the emergency stop",
+   "name": "stays if its end cannot be written to the disk, also if the stop itself could not",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.688531
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the emergency stop",
+   "name": "is asked about once more in the moment of sending",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.093127
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the emergency stop",
+   "name": "has nothing between it and the request, not even a line in the log",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.09015
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the emergency stop",
+   "name": "survives a restart and ends only when someone says so",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.299813
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the emergency stop",
+   "name": "still lets the page see how the last search ended",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.079006
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the limits",
+   "name": "survive a restart",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.143087
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the limits",
+   "name": "hold for two programs with the same data together",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.099486
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the limits",
+   "name": "are asked about once more in the very step in which a search is noted, like everything else",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.086333
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the limits",
+   "name": "count separately for each app",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.130896
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the limits",
+   "name": "cannot be started anew by deleting a connection and adding it again",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 2.939529
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the waiting times",
+   "name": "can be started anew, and then a week is enough again",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 1.70216
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "the waiting times",
+   "name": "started anew do not mean that something is searched at once, even if the app has not noted its search",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.923631
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a connection",
+   "name": "that is deleted takes everything with it, also a search that is about to start",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.11465
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a connection",
+   "name": "that is deleted leaves nothing of a long history in the file, not even between its tables",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 3.138304
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a connection",
+   "name": "is deleted even if there is no space to write the file anew",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.086003
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a connection",
+   "name": "that moves to another address goes back to the dry run, but its limits still count",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.106793
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a connection",
+   "name": "that only gets another name or key goes on as before",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.058155
+  },
+  {
+   "datei": "searcher",
+   "gruppe": "a connection",
+   "name": "to an app that is connected already is refused, also under another address",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.108356
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "API keys",
+   "name": "do not appear in any answer, header, log line or file, whatever is called",
+   "ergebnis": "bestanden",
+   "pruefungen": 58,
+   "sekunden": 1.068218
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "API keys",
+   "name": "are refused in every other field, because names and addresses are stored as they are",
+   "ergebnis": "bestanden",
+   "pruefungen": 24,
+   "sekunden": 0.143282
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "API keys",
+   "name": "that are stored and look unusual are recognised as a whole",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.045459
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "API keys",
+   "name": "neither do paths and file names from the library",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.010481
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "API keys",
+   "name": "never reach the files of the web process, not even encrypted",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.022608
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "",
+   "name": "a deleted connection and a replaced key are gone from the files at once",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.782835
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "",
+   "name": "a key can be deleted while another program is reading the file",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.52001
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "a stolen login",
+   "name": "cannot redirect a stored key to another server",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.054993
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "a stolen login",
+   "name": "cannot find out a stored key bit by bit",
+   "ergebnis": "bestanden",
+   "pruefungen": 56,
+   "sekunden": 1.416147
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "a stolen login",
+   "name": "can rename without the key, and the connection keeps working",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.057203
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "a stolen login",
+   "name": "an app that answers with a redirect does not get the key forwarded",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.011443
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "a stolen login",
+   "name": "changing the address in the database does not help either",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 1.203271
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "the encryption",
+   "name": "opens only with the same secret, the same owner and unchanged content",
+   "ergebnis": "bestanden",
+   "pruefungen": 12,
+   "sekunden": 0.001124
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "the encryption",
+   "name": "gives a different result every time",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.002746
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "the encryption",
+   "name": "refuses a weak secret, and a folder in place of the file",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.13147
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "the encryption",
+   "name": "without the key file, a copied database is worthless, and the program says so",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 3.344334
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "a failed connection",
+   "name": "always gives the same answer, so it cannot be used to look around in the network",
+   "ergebnis": "bestanden",
+   "pruefungen": 11,
+   "sekunden": 2.29945
+  },
+  {
+   "datei": "secrets",
+   "gruppe": "a failed connection",
+   "name": "can only happen ten times in ten minutes, even if other attempts work",
+   "ergebnis": "bestanden",
+   "pruefungen": 21,
+   "sekunden": 0.29462
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "sessions",
+   "name": "the cookie is closed to scripts and other websites",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 2.743236
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "sessions",
+   "name": "with HTTPS the cookie is limited to HTTPS and this host",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 2.691932
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "sessions",
+   "name": "neither half of the login is stored readably",
+   "ergebnis": "bestanden",
+   "pruefungen": 18,
+   "sekunden": 2.427099
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "sessions",
+   "name": "planted cookies from another program do not lock the user out",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 2.825968
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "sessions",
+   "name": "logout and logout everywhere end sessions on the server",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 3.654634
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "sessions",
+   "name": "changing the password needs the old one and ends all other sessions, a stolen copy of this one included",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 6.629322
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "sessions",
+   "name": "end after a day without use, and after a week in any case",
+   "ergebnis": "bestanden",
+   "pruefungen": 16,
+   "sekunden": 2.135899
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "",
+   "name": "a flood of one kind of event does not push out the others",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 2.411328
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "",
+   "name": "events also go to the log, which nobody can fill or empty through the page",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 3.018903
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "forgotten password",
+   "name": "can only be reset on the server itself, and that ends every session",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 4.967378
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "forgotten password",
+   "name": "a code that got lost can be replaced",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 4.100221
+  },
+  {
+   "datei": "sessions",
+   "gruppe": "forgotten password",
+   "name": "a reset in the wrong folder says so instead of claiming success",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 0.44389
+  },
+  {
+   "datei": "source",
+   "gruppe": "dependencies",
+   "name": "the running program has none",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.05717
+  },
+  {
+   "datei": "source",
+   "gruppe": "dependencies",
+   "name": "development tools have fixed versions and nothing runs on install",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.000773
+  },
+  {
+   "datei": "source",
+   "gruppe": "dependencies",
+   "name": "Bun reads no stray .env file and reports nothing to its makers",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000352
+  },
+  {
+   "datei": "source",
+   "gruppe": "dependencies",
+   "name": "the package cannot be published by accident",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000051
+  },
+  {
+   "datei": "source",
+   "gruppe": "secrets",
+   "name": "are not in the repository",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.012306
+  },
+  {
+   "datei": "source",
+   "gruppe": "foreign text",
+   "name": "is never turned into markup or code",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.00486
+  },
+  {
+   "datei": "source",
+   "gruppe": "foreign text",
+   "name": "never becomes part of a database command",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.001102
+  },
+  {
+   "datei": "source",
+   "gruppe": "connections to the outside",
+   "name": "exist in three places only",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.034928
+  },
+  {
+   "datei": "source",
+   "gruppe": "connections to the outside",
+   "name": "to Radarr and Sonarr can only read, except for one address",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.000668
+  },
+  {
+   "datei": "source",
+   "gruppe": "connections to the outside",
+   "name": "name three searches and no other task of the apps",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.003313
+  },
+  {
+   "datei": "source",
+   "gruppe": "connections to the outside",
+   "name": "never go without a valid certificate",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.001021
+  },
+  {
+   "datei": "source",
+   "gruppe": "connections to the outside",
+   "name": "name no foreign server anywhere in the program",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000769
+  },
+  {
+   "datei": "source",
+   "gruppe": "separation",
+   "name": "the web process contains no code that can open keys",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.009258
+  },
+  {
+   "datei": "source",
+   "gruppe": "separation",
+   "name": "settings come from the known list only",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000927
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "is the only one that writes to the window, because marking text there holds up everyone who does",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.00054
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "goes on to take the lines of the others while the window takes none, and leaves some out in the end",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.067201
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "says that lines are missing even if there is no further one",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.029194
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "is refused for root",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.001553
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "judges the rights of files",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 0.000281
+  },
+  {
+   "datei": "start",
+   "gruppe": "looks after the rights of its files > the start",
+   "name": "and closes every folder, both databases and the secret to others",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.197771
+  },
+  {
+   "datei": "start",
+   "gruppe": "looks after the rights of its files > the start",
+   "name": "and does not start if that is impossible",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.287808
+  },
+  {
+   "datei": "start",
+   "gruppe": "looks after the rights of its files > the start",
+   "name": "and uses no folder of another user",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.00117
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "closes a data folder that others can open",
+   "ergebnis": "übersprungen",
+   "pruefungen": 0,
+   "sekunden": 0
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "stops at an unknown setting, so there is no hidden switch and no silent typo",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 0.000782
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "stops at wrong values instead of guessing",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 0.003126
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "takes complete paths only, because nobody replaces the short form of a home folder in them",
+   "ergebnis": "bestanden",
+   "pruefungen": 13,
+   "sekunden": 0.000845
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "stops if the file with own certificates is missing or holds none, because Bun would go on without a word",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.023853
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "keeps the secret that opens the keys out of the data folder",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 0.010068
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "puts the secret into the project folder only if someone wants that",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.00315
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "is not fooled by links or unusual names when it looks where the secret lies",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.019994
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "names an address of the page that can be opened",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000178
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "listens on this computer only, unless told otherwise",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.000169
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "gives each process only what it needs, and API keys from variables to none",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000625
+  },
+  {
+   "datei": "start",
+   "gruppe": "the start",
+   "name": "forgets settings of the system that would show every key to a proxy or on the screen",
+   "ergebnis": "bestanden",
+   "pruefungen": 14,
+   "sekunden": 0.541934
+  },
+  {
+   "datei": "start",
+   "gruppe": "",
+   "name": "the end waits until a folder can be deleted, instead of leaving secrets behind",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.368467
+  },
+  {
+   "datei": "start",
+   "gruppe": "the log",
+   "name": "hides known secrets and keeps every event on one line",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.000319
+  },
+  {
+   "datei": "start",
+   "gruppe": "the log",
+   "name": "shows a crafted title as what it is, whatever it does to a terminal",
+   "ergebnis": "bestanden",
+   "pruefungen": 43,
+   "sekunden": 0.0011
+  },
+  {
+   "datei": "start",
+   "gruppe": "the log",
+   "name": "always names the event, even if someone calls that a secret",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.00014
+  },
+  {
+   "datei": "start",
+   "gruppe": "the log",
+   "name": "hides a secret that is cut off at the end of a long text",
+   "ergebnis": "bestanden",
+   "pruefungen": 31,
+   "sekunden": 0.000857
+  },
+  {
+   "datei": "start",
+   "gruppe": "both processes together",
+   "name": "start with one command, answer only with a login and never write an API key readably",
+   "ergebnis": "bestanden",
+   "pruefungen": 24,
+   "sekunden": 3.805611
+  },
+  {
+   "datei": "start",
+   "gruppe": "both processes together",
+   "name": "end together and tidy up, whichever way they are told to",
+   "ergebnis": "übersprungen",
+   "pruefungen": 0,
+   "sekunden": 0
+  },
+  {
+   "datei": "start",
+   "gruppe": "both processes together",
+   "name": "of the demo need nothing but the command, and an old demo that was cut off disappears",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 4.330716
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "each state is one sentence that says what goes on, or why nothing does",
+   "ergebnis": "bestanden",
+   "pruefungen": 37,
+   "sekunden": 0.473292
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "the card also says what is left out, what counts and what it has brought",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.020922
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "everybody sees whether something is searched, and how to end that",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.035198
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "a stop that is not on the disk is shown as such",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.013901
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "the stop is there even if nobody knows what is going on, and says whether it got through",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 0.086648
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "only Retrievarr itself can say that a stop has got through",
+   "ergebnis": "bestanden",
+   "pruefungen": 12,
+   "sekunden": 0.21832
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "a stop that another device has done in the meantime has not failed",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.046581
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "whoever is sent to the login by the stop learns there that it did not get through",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.060791
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "an error of a proxy is put into words as well",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.001004
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "a logout that did not work does not look like one",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.074592
+  },
+  {
+   "datei": "states",
+   "gruppe": "beside the menu",
+   "name": "a slow answer from before does not hide a stop",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.063997
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "no request waits for ever, or the button for the stop would stay grey as well",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.000742
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "an app that was never read says so, instead of promising a search",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.021248
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "the overview looks again by itself, whatever it shows",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.656968
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "what went wrong stays beside its button, although the page looks again by itself",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 0.61591
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "what went wrong stays in the right card, even if two apps have the same name",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.377469
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "a list that could not be made longer still looks again by itself",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.453992
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "a list that had to start again says so for a while, and then looks again by itself",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 2.99965
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "the note about that is there even if the new start takes long",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.644718
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "a part of the old list that arrives while the new one is loading changes nothing any more",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.956352
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "a part of the old list that arrives after the new one changes nothing any more",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.893487
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "a list that fails late changes nothing on the page that is open by now",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.493204
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "what went wrong is not lost if its button is gone at that moment, or if someone tries to load the page again",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.336104
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "the focus stays with the right app, even if two have the same name",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 1.884959
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "the same goes for the links between the apps above a list",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.295597
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "a late part of a list with another filter does not start the new one again",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.402913
+  },
+  {
+   "datei": "states",
+   "gruppe": "",
+   "name": "every code has its own text in both languages",
+   "ergebnis": "bestanden",
+   "pruefungen": 229,
+   "sekunden": 0.234681
+  },
+  {
+   "datei": "switches",
+   "gruppe": "",
+   "name": "nothing is searched until someone switches it on, with the password",
+   "ergebnis": "bestanden",
+   "pruefungen": 17,
+   "sekunden": 4.217257
+  },
+  {
+   "datei": "switches",
+   "gruppe": "",
+   "name": "whoever has no recycle bin has to say that this is fine",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 4.012446
+  },
+  {
+   "datei": "switches",
+   "gruppe": "",
+   "name": "what was never read cannot be switched on",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 4.449508
+  },
+  {
+   "datei": "switches",
+   "gruppe": "the emergency stop",
+   "name": "works for all apps with one click, survives a restart and needs the password to end",
+   "ergebnis": "bestanden",
+   "pruefungen": 10,
+   "sekunden": 6.484265
+  },
+  {
+   "datei": "switches",
+   "gruppe": "the emergency stop",
+   "name": "also works for someone who has used up the attempts for the password",
+   "ergebnis": "bestanden",
+   "pruefungen": 13,
+   "sekunden": 7.912565
+  },
+  {
+   "datei": "switches",
+   "gruppe": "",
+   "name": "behind a new address, nothing is searched until someone switches it on again",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 3.269049
+  },
+  {
+   "datei": "switches",
+   "gruppe": "",
+   "name": "waiting times can be started anew, and vanished files can be accepted",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 4.860689
+  },
+  {
+   "datei": "switches",
+   "gruppe": "",
+   "name": "the limits hold, however often someone presses what makes the searches look again",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 3.824962
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "",
+   "name": "wherever the program ends, no search is ever sent twice",
+   "ergebnis": "bestanden",
+   "pruefungen": 119,
+   "sekunden": 13.391211
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "",
+   "name": "the emergency stop holds, whatever the program is just waiting for",
+   "ergebnis": "bestanden",
+   "pruefungen": 20,
+   "sekunden": 8.649286
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "200 instead of 201: done",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 1.380986
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "nothing at all: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.396133
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "a page: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.263671
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "half of it: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.146839
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "a number as a text: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.146956
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "a negative number: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.157604
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "a huge number: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.207489
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "a list: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.150768
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "somewhere else: refused",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.311513
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "400: refused",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.236756
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "401: refused",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.347307
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "403: refused",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.4312
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "404: refused",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.184006
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "409: refused",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.267324
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "415: refused",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.175461
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "503: refused",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.302948
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "500: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.459249
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "502: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.361372
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "504: unknown",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 1.367571
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "the order goes out only once, also if a connection that was in use before ends without any answer",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.204462
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "one that was turned down waits as long as before",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.171621
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "whatever an app answers to a search",
+   "name": "if its answer got lost, the next one waits until the app is done",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.301817
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "a clock",
+   "name": "that jumps to and fro gives no more searches than the limits allow",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 11.680755
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "a clock",
+   "name": "that is set back does not end the searches for long, not even with a restart",
+   "ergebnis": "bestanden",
+   "pruefungen": 96,
+   "sekunden": 12.014781
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "a clock",
+   "name": "that is wrong after every start still counts what was searched before",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 3.808976
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "a clock",
+   "name": "that is far behind after a start still counts what was searched before",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 2.119139
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "a clock",
+   "name": "that is years ahead for an hour does not make the program forget what it has done",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.240919
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "a clock",
+   "name": "that was wrong for years and is set right again does not keep anything back",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 2.380792
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "a clock",
+   "name": "that stands still for a night counts as a night",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 0.137846
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "data on disk",
+   "name": "from version 0.1 goes on working, and nothing is searched because of that",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.537866
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "data on disk",
+   "name": "that nobody understands any more searches nothing, until someone saves the settings again",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 0.837005
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "",
+   "name": "what an app calls queued cannot fill the disk either",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 4.334086
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "",
+   "name": "what is kept on disk does not grow without end",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 4.997192
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "",
+   "name": "the program goes on if its data cannot be read for a moment",
+   "ergebnis": "bestanden",
+   "pruefungen": 5,
+   "sekunden": 0.092964
+  },
+  {
+   "datei": "trouble",
+   "gruppe": "a disk that is full",
+   "name": "ends the searches before they are sent, and the app is not to blame",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.24143
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "while nothing can be stored",
+   "name": "the emergency stop gets through, and stays",
+   "ergebnis": "bestanden",
+   "pruefungen": 7,
+   "sekunden": 3.466476
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "while nothing can be stored",
+   "name": "whatever else fails says why, instead of blaming the part that searches",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 2.530702
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "while nothing can be stored",
+   "name": "a session that is over does not count, even if it cannot be deleted",
+   "ergebnis": "bestanden",
+   "pruefungen": 1,
+   "sekunden": 1.660399
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "while nothing can be stored",
+   "name": "neither signing out nor a new password looks as if it had worked, or works by half",
+   "ergebnis": "bestanden",
+   "pruefungen": 12,
+   "sekunden": 6.951884
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "while nothing can be stored",
+   "name": "whoever is using the page stays signed in, but not for longer than a week",
+   "ergebnis": "bestanden",
+   "pruefungen": 9,
+   "sekunden": 1.828378
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "while nothing can be stored",
+   "name": "another program that has locked the data holds up one request a minute, not each of them",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 5.088538
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "while nothing can be stored",
+   "name": "a forgotten password is not reset by half",
+   "ergebnis": "bestanden",
+   "pruefungen": 3,
+   "sekunden": 0.102554
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "the way to the part that searches",
+   "name": "is opened again after someone has tidied up the folder for temporary files",
+   "ergebnis": "bestanden",
+   "pruefungen": 12,
+   "sekunden": 0.49279
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "the way to the part that searches",
+   "name": "is never taken through a folder of someone else, who could read along there",
+   "ergebnis": "bestanden",
+   "pruefungen": 8,
+   "sekunden": 0.053804
+  },
+  {
+   "datei": "unwritable",
+   "gruppe": "the way to the part that searches",
+   "name": "is mentioned in the log when it is gone and when it is back, but not with every request",
+   "ergebnis": "bestanden",
+   "pruefungen": 6,
+   "sekunden": 0.008518
+  },
+  {
+   "datei": "websites",
+   "gruppe": "a foreign website",
+   "name": "cannot change anything, even with a stolen login",
+   "ergebnis": "bestanden",
+   "pruefungen": 193,
+   "sekunden": 0.08129
+  },
+  {
+   "datei": "websites",
+   "gruppe": "a foreign website",
+   "name": "is never allowed to read an answer",
+   "ergebnis": "bestanden",
+   "pruefungen": 15,
+   "sekunden": 0.006597
+  },
+  {
+   "datei": "websites",
+   "gruppe": "a foreign website",
+   "name": "cannot point its own domain at this server",
+   "ergebnis": "bestanden",
+   "pruefungen": 16,
+   "sekunden": 0.006407
+  },
+  {
+   "datei": "websites",
+   "gruppe": "a foreign website",
+   "name": "whoever just typed the name of the server learns what to do, but not which address is set",
+   "ergebnis": "bestanden",
+   "pruefungen": 14,
+   "sekunden": 0.205886
+  },
+  {
+   "datei": "websites",
+   "gruppe": "a foreign website",
+   "name": "accepted names are IP addresses and localhost, or only the configured address",
+   "ergebnis": "bestanden",
+   "pruefungen": 21,
+   "sekunden": 0.000447
+  },
+  {
+   "datei": "websites",
+   "gruppe": "a foreign website",
+   "name": "without a login the health check answers one word",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.002603
+  },
+  {
+   "datei": "websites",
+   "gruppe": "uploads and forms",
+   "name": "are refused by every address",
+   "ergebnis": "bestanden",
+   "pruefungen": 168,
+   "sekunden": 0.083713
+  },
+  {
+   "datei": "websites",
+   "gruppe": "uploads and forms",
+   "name": "every POST has a list of allowed fields and refuses others",
+   "ergebnis": "bestanden",
+   "pruefungen": 192,
+   "sekunden": 0.081606
+  },
+  {
+   "datei": "websites",
+   "gruppe": "uploads and forms",
+   "name": "large requests are cut off",
+   "ergebnis": "bestanden",
+   "pruefungen": 2,
+   "sekunden": 0.002339
+  },
+  {
+   "datei": "websites",
+   "gruppe": "the page itself",
+   "name": "every answer carries the protective headers",
+   "ergebnis": "bestanden",
+   "pruefungen": 90,
+   "sekunden": 0.00591
+  },
+  {
+   "datei": "websites",
+   "gruppe": "the page itself",
+   "name": "allows no inline scripts, no foreign sources and no framing",
+   "ergebnis": "bestanden",
+   "pruefungen": 4,
+   "sekunden": 0.000226
+  },
+  {
+   "datei": "websites",
+   "gruppe": "the page itself",
+   "name": "contains no inline code and no foreign addresses",
+   "ergebnis": "bestanden",
+   "pruefungen": 12,
+   "sekunden": 0.001051
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "retrievarr",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Has Radarr and Sonarr search again for what they no longer look for: gaps, and files that do not match the profile.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "bun src/start.ts",
+    "demo": "bun dev/demo.ts",
+    "reset-login": "bun src/reset-login.ts",
+    "test": "bun test --parallel --timeout=60000",
+    "typecheck": "tsc -p . && tsc -p src/web/public",
+    "docs": "bun dev/check-docs.ts",
+    "check": "bun run typecheck && bun run docs && bun run test && bun audit"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,12 @@
+# Settings come from real environment variables only. A stray .env file must not change them.
+env = false
+# Otherwise Bun itself would report a crash of its own to its makers.
+telemetry = false
+
+[install]
+exact = true
+# Freshly published packages are the usual way in for supply chain attacks: wait seven days.
+minimumReleaseAge = 604800
+
+[test]
+timeout = 60000
