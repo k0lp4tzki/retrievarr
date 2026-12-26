@@ -37,10 +37,11 @@ function start(script: string, dir: string, settings: Record<string, string>) {
   const started = {
     program,
     output: '',
-    /** Waits until this text appears. */
+    /** Waits until this text appears. Long, because a slow disk alone can hold up the demo for ten seconds. */
     async written(what: RegExp): Promise<void> {
-      for (let i = 0; i < 200 && !what.test(started.output); i++) await Bun.sleep(50);
-      expect(started.output).toMatch(what);
+      for (let i = 0; i < 800 && program.exitCode === null && !what.test(started.output); i++) await Bun.sleep(50);
+      if (program.exitCode !== null) await started.end();
+      expect(`${started.output}\n(exit code: ${program.exitCode})`).toMatch(what);
     },
     /** Waits for the last output. Its processes may keep it open for a moment longer. */
     end: () => program.exited.then(() => Promise.race([Promise.all(reading), Bun.sleep(500)])),
@@ -371,6 +372,8 @@ describe('both processes together', () => {
     const radarr = startFakeArr('radarr', { data: demoData() });
     const both = start('src/start.ts', dir, { RETRIEVARR_PORT: port });
     await both.written(/setup code/);
+    // The page can be ready before the other process is. Until then, it says that it cannot reach it.
+    await both.written(/worker started/);
     const host = `127.0.0.1:${port}`;
     expect(await (await fetch(`http://${host}/health`)).text()).toBe('ok');
     expect((await fetch(`http://${host}/`)).status).toBe(401);

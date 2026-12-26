@@ -2,26 +2,26 @@
 
 [← Start page](../README.md)
 
-Retrievarr was made between Dec 25, 21:34 and Dec 26, 22:08 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 105 other agents reviewed, researched, translated and drew.
+Retrievarr was made between Dec 25, 21:34 and Dec 26, 22:34 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 105 other agents reviewed, researched, translated and drew.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 26, 22:08." src="../docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 26, 22:34." src="../docs/images/timeline-light.svg" width="100%">
 </picture>
 
 ## Totals
 
 |  | Main session | 105 agents | Together |
 |---|--:|--:|--:|
-| Runtime | 12:17 h | 22:56 h | **35:13 h** |
-| of which thinking time (reasoning) | 3:02 h | 8:42 h | **11:44 h** |
-| Answers of the model | 1,202 | 2,300 | 3,502 |
-| Tool calls | 1,938 | 4,974 | 6,912 |
-| Tokens for thinking | 1.28 million | 3.74 million | 5.02 million |
-| Output tokens, including thinking | 2.84 million | 6.47 million | 9.31 million |
-| Input tokens, including the cache | 332 million | 481 million | 813 million |
+| Runtime | 12:28 h | 22:56 h | **35:24 h** |
+| of which thinking time (reasoning) | 3:03 h | 8:42 h | **11:45 h** |
+| Answers of the model | 1,239 | 2,300 | 3,539 |
+| Tool calls | 1,992 | 4,974 | 6,966 |
+| Tokens for thinking | 1.28 million | 3.74 million | 5.03 million |
+| Output tokens, including thinking | 2.87 million | 6.47 million | 9.34 million |
+| Input tokens, including the cache | 343 million | 481 million | 824 million |
 
-**By the clock**, 24:34 h passed. Without the breaks in which nobody worked, 15:30 h remain. The runtimes above are longer, because several agents ran at the same time.
+**By the clock**, 25:00 h passed. Without the breaks in which nobody worked, 15:40 h remain. The runtimes above are longer, because several agents ran at the same time.
 
 ## Model and reasoning level
 
@@ -32,7 +32,7 @@ Everything was made with a single model, **Claude Opus 5.6** (`claude-opus-5-6`)
 | Dec 25, 21:34 to Dec 25, 21:48 | `xhigh` | 20 | Concept |
 | Dec 25, 21:54 to Dec 26, 11:43 | `max` | 616 | Version 0.1, its five review rounds, research, design and building of version 0.2 |
 | Dec 26, 11:43 to Dec 26, 21:26 | `xhigh` | 515 | Review rounds 6 to 13, corrections, tests, documentation, upload to GitHub, start of logo and translation |
-| Dec 26, 21:26 to Dec 26, 22:08 | `high` | 51 | Rest of the translation into English, review round 14 and its corrections |
+| Dec 26, 21:26 to Dec 26, 22:34 | `high` | 88 | Rest of the translation into English, review round 14 and its corrections |
 
 Agents took over the level that was set in the session. It is given for each one. At two points the records overlap. The first four agents of round 6 already ran with `xhigh` from 11:38, while the main session still reports `max` until 11:43. The verdict on the logo and the six agents for the translation already ran with `high` from 21:23, while the main session still reports `xhigh` until 21:26. The change probably did not apply yet to the answer it was working on.
 
@@ -299,8 +299,8 @@ A click on the name opens the complete prompt.
 1. **Concept.** Goal, rules and limits, still without code. The [security concept](../SECURITY-CONCEPT.md) was written before the program.
 2. **Version 0.1, read only** (1:15 h thinking time of the main session). Two processes, login, encrypted keys, evaluation of the library. Five review rounds.
 3. **Research and design for 0.2.** How do Radarr and Sonarr really carry out search commands? 146 statements from their source code, each checked by a second agent: 85 were right, 53 incomplete, 8 wrong. The corrections are in the [report](reports/research.md). After that, 36 objections to the design before a single line was written.
-4. **Version 0.2, searches** (1:44 h thinking time of the main session, including the work since the upload). Search commands, limits, waiting times, emergency stop. 9 more review rounds and the long-term simulation.
-5. **On GitHub.** First upload and [first run of the checks](ci.md#the-first-run), then the logo and the translation of the whole repository into English.
+4. **Version 0.2, searches** (1:46 h thinking time of the main session, including the work since the upload). Search commands, limits, waiting times, emergency stop. 9 more review rounds and the long-term simulation.
+5. **On GitHub.** First upload and [first run of the checks](ci.md#the-first-run), then the logo, the translation of the whole repository into English and the [second upload](ci.md#the-second-upload).
 
 ## What the human decided
 

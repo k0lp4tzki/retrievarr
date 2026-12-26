@@ -47,6 +47,10 @@ It took place on December 26, 2026, with the first version uploaded: [run 3 of t
 | Static analysis | ✅ ran through and reported [three places in the program](security-review.md#what-codeql-found) |
 | All checks passed | ❌ because of the mutation tests, as intended |
 
+## The second upload
+
+With the English version, everything passed except one job: [run of December 26, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52009429418). On Windows, a test gave the demo ten seconds to start, and that was not enough on the computer there. An update of the type definitions was merged while this run was still going, and [its own run](https://github.com/k0lp4tzki/retrievarr/actions/runs/52009642613) failed in the same place. There, another test also asked the page before the second process was ready. The program worked correctly both times. The tests [wait longer now](tests.md#checks-by-hand).
+
 The "Actions" tab shows what has run since then.
 
 ## What is checked

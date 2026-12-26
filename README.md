@@ -32,12 +32,12 @@ Radarr and Sonarr search thoroughly for a title once and after that only watch f
 
 | Topic | State |
 |---|---|
-| **Automatic tests** | 455, of which 452 passed, 0 failed and 3 cannot run on Windows. On Linux, all 453 tests of that time passed in the [first run on GitHub](docs/ci.md#the-first-run) · [Overview](docs/tests.md) |
+| **Automatic tests** | 455, of which 452 passed, 0 failed and 3 cannot run on Windows. On Linux, all of them passed [on GitHub](docs/ci.md#the-second-upload) · [Overview](docs/tests.md) |
 | **Mutation tests** | 399 of 399 mistakes built in on purpose were noticed · [List](docs/mutation-tests.md) |
 | **Review by AI agents** | 14 rounds with 83 agents, 329 findings, of which 315 were justified · [Review rounds](docs/review-rounds.md) |
 | **Security** | 16 of the 20 single Huntarr findings dealt with, 2 partly, 2 follow with the Docker image · [Security review](docs/security-review.md) |
-| **Working time of the AI** | 12:17 h main session and 22:56 h agents · [Development](docs/development.md) |
-| **Size** | 8,300 lines of program, 8,498 lines of tests, no runtime dependencies |
+| **Working time of the AI** | 12:28 h main session and 22:56 h agents · [Development](docs/development.md) |
+| **Size** | 8,300 lines of program, 8,504 lines of tests, no runtime dependencies |
 
 ## Trying it out
 
@@ -62,10 +62,10 @@ New tests came with every new feature and with errors that were found. In additi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 26, 22:08: main session and agents." src="docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 26, 22:34: main session and agents." src="docs/images/timeline-light.svg" width="100%">
 </picture>
 
-Not a single prompt, and not one afternoon: 24:34 h lie between the first concept and this state, and the AI worked during 15:30 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
+Not a single prompt, and not one afternoon: 25:00 h lie between the first concept and this state, and the AI worked during 15:40 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
 
 ## What is still missing
 

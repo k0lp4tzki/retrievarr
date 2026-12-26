@@ -29,7 +29,7 @@ The first run on GitHub reported three places, all rated "high":
 
 | Place | Report | What we did |
 |---|---|---|
-| `src/worker/vault.ts`, twice | The file with the secret was first checked and then opened by its name. In between, someone could have exchanged it. | Fixed. The file is opened once. Its kind, its rights and its content all come from that one opening. One of the two reports concerned the moment in which the file is created, and there an existing file was already refused. The hole was small: only someone who can write in the folder of the secret could have used it, and they could also put a secret of their own there. Whether CodeQL agrees will be shown by the next run. |
+| `src/worker/vault.ts`, twice | The file with the secret was first checked and then opened by its name. In between, someone could have exchanged it. | Fixed. The file is opened once. Its kind, its rights and its content all come from that one opening. One of the two reports concerned the moment in which the file is created, and there an existing file was already refused. The hole was small: only someone who can write in the folder of the secret could have used it, and they could also put a secret of their own there. With the second upload, CodeQL closed both reports as fixed. |
 | `src/web/public/shared.js` | A part of the login is stored readably in the browser. | On purpose, and unchanged. It is one of two halves. The other one is a cookie that no script can read, and neither is worth anything alone. The [reason](../SECURITY-CONCEPT.md) is that browsers send cookies to every port of a server, so another program there could collect the cookie, but never this half. |
 
 ## The Huntarr findings
