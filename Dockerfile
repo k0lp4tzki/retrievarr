@@ -2,7 +2,7 @@
 # Bun only, without a shell and without a package manager. The version has to be the one in .github/actions/bun.
 # The image of Bun stands on the second one, but is not renewed when the libraries of the system are corrected.
 # So only Bun itself comes from there.
-FROM oven/bun:1.4.5-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a AS bun
+FROM oven/bun:1.5.0-distroless@sha256:68cb4fac8a13b70a8f4921ef471fef7978959debf5b7381210665a873b354df2 AS bun
 FROM gcr.io/distroless/base-nossl-debian13@sha256:aab9cf53da97798026be648b5437aedac7ea65ef03cdc43b2a5f362e07f4f603
 
 COPY --chown=0:0 --chmod=755 --from=bun /usr/local/bin/bun /usr/local/bin/bun
