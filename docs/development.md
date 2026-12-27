@@ -2,26 +2,26 @@
 
 [← Start page](../README.md)
 
-Retrievarr was made between Dec 25, 21:34 and Dec 27, 00:29 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 112 other agents reviewed, researched, translated and drew.
+Retrievarr was made between Dec 25, 21:34 and Dec 27, 11:27 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 136 other agents reviewed, researched, translated and drew.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 00:29." src="../docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 11:27." src="../docs/images/timeline-light.svg" width="100%">
 </picture>
 
 ## Totals
 
-|  | Main session | 112 agents | Together |
+|  | Main session | 136 agents | Together |
 |---|--:|--:|--:|
-| Runtime | 13:10 h | 24:25 h | **37:35 h** |
-| of which thinking time (reasoning) | 3:08 h | 8:50 h | **11:58 h** |
-| Answers of the model | 1,294 | 2,376 | 3,670 |
-| Tool calls | 2,067 | 5,133 | 7,200 |
-| Tokens for thinking | 1.31 million | 3.79 million | 5.10 million |
-| Output tokens, including thinking | 2.95 million | 6.59 million | 9.54 million |
-| Input tokens, including the cache | 360 million | 491 million | 850 million |
+| Runtime | 14:43 h | 25:38 h | **40:21 h** |
+| of which thinking time (reasoning) | 3:16 h | 9:10 h | **12:26 h** |
+| Answers of the model | 1,473 | 2,529 | 4,002 |
+| Tool calls | 2,321 | 5,984 | 8,305 |
+| Tokens for thinking | 1.36 million | 3.92 million | 5.28 million |
+| Output tokens, including thinking | 3.18 million | 6.96 million | 10 million |
+| Input tokens, including the cache | 405 million | 509 million | 914 million |
 
-**By the clock**, 26:55 h passed. Without the breaks in which nobody worked, 17:21 h remain. The runtimes above are longer, because several agents ran at the same time.
+**By the clock**, 37:53 h passed. Without the breaks in which nobody worked, 18:58 h remain. The runtimes above are longer, because several agents ran at the same time.
 
 ## Model and reasoning level
 
@@ -33,7 +33,7 @@ Everything was made with a single model, **Claude Opus 5.6** (`claude-opus-5-6`)
 | Dec 25, 21:54 to Dec 26, 11:43 | `max` | 616 | Version 0.1, its five review rounds, research, design and building of version 0.2 |
 | Dec 26, 11:43 to Dec 26, 21:26 | `xhigh` | 515 | Review rounds 6 to 13, corrections, tests, documentation, upload to GitHub, start of logo and translation |
 | Dec 26, 21:26 to Dec 27, 00:04 | `high` | 125 | Rest of the translation into English, review round 14 and its corrections |
-| Dec 27, 00:10 to Dec 27, 00:29 | `medium` | 18 | Translation into English, checks |
+| Dec 27, 00:10 to Dec 27, 11:27 | `medium` | 197 | Rounds 15 to 18, the later uploads, logo, and version 0.3 with its containers |
 
 Agents took over the level that was set in the session. It is given for each one. At two points the records overlap. The first four agents of round 6 already ran with `xhigh` from 11:38, while the main session still reports `max` until 11:43. The verdict on the logo and the six agents for the translation already ran with `high` from 21:23, while the main session still reports `xhigh` until 21:26. The change probably did not apply yet to the answer it was working on.
 
@@ -292,6 +292,70 @@ A click on the name opens the complete prompt.
 </details>
 
 <details>
+<summary><b>Research: images, containers and publishing</b>: 6 agents, 0:16 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [research:image](../prompts/research-docker/01-research-image.md) | `medium` | Dec 27, 09:13 | 3 min | 1 min | 8 | 71 | 18,653 |
+| [research:runtime](../prompts/research-docker/02-research-runtime.md) | `medium` | Dec 27, 09:14 | 3 min | 1 min | 7 | 76 | 18,731 |
+| [research:supply](../prompts/research-docker/03-research-supply.md) | `medium` | Dec 27, 09:14 | 3 min | 1 min | 7 | 68 | 17,863 |
+| [Verify: Supply chain](../prompts/research-docker/04-verify-supply-chain.md) | `medium` | Dec 27, 09:16 | 2 min | 1 min | 6 | 58 | 15,045 |
+| [Verify: Containers at runtime](../prompts/research-docker/05-verify-containers-at-runtime.md) | `medium` | Dec 27, 09:17 | 2 min | 1 min | 4 | 50 | 12,577 |
+| [Verify: The image](../prompts/research-docker/06-verify-the-image.md) | `medium` | Dec 27, 09:17 | 2 min | 1 min | 5 | 52 | 13,052 |
+
+</details>
+
+<details>
+<summary><b>Research: containers on Unraid</b>: 2 agents, 0:07 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [research:unraid](../prompts/research-unraid/01-research-unraid.md) | `medium` | Dec 27, 09:14 | 4 min | 1 min | 9 | 90 | 21,264 |
+| [Verify: Unraid](../prompts/research-unraid/02-verify-unraid.md) | `medium` | Dec 27, 09:18 | 3 min | 1 min | 5 | 66 | 17,170 |
+
+</details>
+
+<details>
+<summary><b>Criticism of the design of the containers</b>: 6 agents, 0:15 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [Review: Separation](../prompts/design-containers/01-review-separation.md) | `medium` | Dec 27, 09:23 | 3 min | 2 min | 6 | 17 | 19,476 |
+| [Review: Operation](../prompts/design-containers/02-review-operation.md) | `medium` | Dec 27, 09:23 | 3 min | 1 min | 7 | 26 | 19,264 |
+| [Review: Supply chain](../prompts/design-containers/03-review-supply-chain.md) | `medium` | Dec 27, 09:23 | 3 min | 1 min | 7 | 25 | 13,485 |
+| [verify:supply](../prompts/design-containers/04-verify-supply.md) | `medium` | Dec 27, 09:26 | 2 min | 1 min | 5 | 17 | 11,249 |
+| [verify:operation](../prompts/design-containers/05-verify-operation.md) | `medium` | Dec 27, 09:26 | 2 min | 1 min | 5 | 14 | 14,230 |
+| [verify:separation](../prompts/design-containers/06-verify-separation.md) | `medium` | Dec 27, 09:26 | 1 min | 1 min | 4 | 10 | 8,601 |
+
+</details>
+
+<details>
+<summary><b>Round 17: version 0.3 with its containers</b>: 6 agents, 0:25 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [Review: Program and checks](../prompts/round-17/01-review-program-and-checks.md) | `medium` | Dec 27, 09:52 | 6 min | 2 min | 10 | 24 | 20,855 |
+| [Review: On real Docker](../prompts/round-17/02-review-on-real-docker.md) | `medium` | Dec 27, 09:52 | 9 min | 3 min | 11 | 36 | 28,079 |
+| [Review: Workflows](../prompts/round-17/03-review-workflows.md) | `medium` | Dec 27, 09:52 | 5 min | 2 min | 10 | 47 | 24,041 |
+| [verify:workflows](../prompts/round-17/04-verify-workflows.md) | `medium` | Dec 27, 09:57 | 2 min | 1 min | 4 | 11 | 8,771 |
+| [verify:program](../prompts/round-17/05-verify-program.md) | `medium` | Dec 27, 09:57 | 2 min | 1 min | 4 | 6 | 8,597 |
+| [verify:docker](../prompts/round-17/06-verify-docker.md) | `medium` | Dec 27, 10:00 | 2 min | 1 min | 5 | 13 | 7,758 |
+
+</details>
+
+<details>
+<summary><b>Round 18: corrections from round 17</b>: 4 agents, 0:11 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [Review: Corrections](../prompts/round-18/01-review-corrections.md) | `medium` | Dec 27, 10:04 | 4 min | 2 min | 8 | 28 | 20,129 |
+| [Review: Release and documents](../prompts/round-18/02-review-release-and-documents.md) | `medium` | Dec 27, 10:04 | 4 min | 2 min | 9 | 35 | 22,636 |
+| [verify:corrections](../prompts/round-18/03-verify-corrections.md) | `medium` | Dec 27, 10:09 | 1 min | 1 min | 3 | 3 | 3,034 |
+| [verify:release-docs](../prompts/round-18/04-verify-release-docs.md) | `medium` | Dec 27, 10:09 | 1 min | 1 min | 4 | 8 | 5,249 |
+
+</details>
+
+<details>
 <summary><b>Logo: four drafts and a verdict</b>: 5 agents, 0:18 h</summary>
 
 | Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
@@ -323,15 +387,17 @@ A click on the name opens the complete prompt.
 1. **Concept.** Goal, rules and limits, still without code. The [security concept](../SECURITY-CONCEPT.md) was written before the program.
 2. **Version 0.1, read only** (1:15 h thinking time of the main session). Two processes, login, encrypted keys, evaluation of the library. Five review rounds.
 3. **Research and design for 0.2.** How do Radarr and Sonarr really carry out search commands? 146 statements from their source code, each checked by a second agent: 85 were right, 53 incomplete, 8 wrong. The corrections are in the [report](reports/research.md). After that, 36 objections to the design before a single line was written.
-4. **Version 0.2, searches** (1:51 h thinking time of the main session, including the work since the upload). Search commands, limits, waiting times, emergency stop. 11 more review rounds and the long-term simulation.
+4. **Version 0.2, searches** (1:52 h thinking time of the main session, including the work since the upload). Search commands, limits, waiting times, emergency stop. 11 more review rounds and the long-term simulation.
 5. **On GitHub.** First upload and [first run of the checks](ci.md#the-first-run), then the logo, the translation of the whole repository into English and [two more uploads](ci.md#the-second-upload).
+6. **Version 0.3, containers** (0:07 h thinking time of the main session). First 167 statements about Docker, Bun images and Unraid, then a design with 33 objections to it, then the program, the image and 2 review rounds. The image itself could not be built during the development, because there was no Docker on the computer.
 
 ## What the human decided
 
 - A new project from scratch, not a fork of Huntarr or Newtarr.
 - Security before features, and API keys only encrypted.
 - Retrievarr only triggers searches. It does not become another downloader.
-- First a version that only reads, then one that searches. Docker comes later.
+- First a version that only reads, then one that searches.
+- Docker in version 0.3 and not only with 1.0, with the secret apart from the data and a page that is open to the home network.
 - Everything is disclosed, including prompts, runtimes and errors.
 - The choice of the logo, and English as the language of the repository.
 

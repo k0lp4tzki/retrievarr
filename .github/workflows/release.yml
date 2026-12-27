@@ -1,4 +1,5 @@
-# Runs for a tag such as v0.2.0. Prepares a release, but publishes nothing: someone has to press the button.
+# Runs for a tag such as v0.3.0. After all checks it waits for a person. Then it publishes the image that was
+# tested, and prepares a release. That one stays a draft until someone presses the button.
 name: Release
 
 on:
@@ -7,9 +8,16 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 defaults:
   run:
     shell: bash
+
+env:
+  IMAGE: ghcr.io/k0lp4tzki/retrievarr
 
 jobs:
   checks:
@@ -20,19 +28,14 @@ jobs:
       actions: read
       security-events: write
 
-  draft:
-    name: Create the draft
-    needs: checks
+  ready:
+    name: Is everything prepared?
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    # Can be limited to certain people in the settings of the repository.
-    environment: release
+    timeout-minutes: 5
     permissions:
-      # For the draft of the release.
-      contents: write
-      # For the proof of where the archive comes from.
-      id-token: write
-      attestations: write
+      contents: read
+      # To read the settings of the environment.
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,21 +47,145 @@ jobs:
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
         env:
           TAG: ${{ github.ref_name }}
-      - name: Archive and checksum
+      # An environment that does not exist would be created by GitHub without a word, and without any protection.
+      - name: Does the next job really wait for a person?
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/environments/release" |
+            jq --exit-status 'any(.protection_rules[]; .type == "required_reviewers" and (.reviewers | length > 0))'
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  image:
+    name: Publish the image
+    needs: [checks, ready]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Waits here for the approval. Until then, the tested image can be downloaded from this run and tried out.
+    environment: release
+    permissions:
+      packages: write
+      # For the proof of where the image comes from.
+      id-token: write
+      attestations: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    # Only two actions, both from GitHub itself: whatever runs in here could publish any image.
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+      - name: Is it the one that was tested?
+        run: |
+          tar --extract --to-stdout --file image.tar manifest.json > tested.json
+          jq --exit-status --arg tested "$TESTED" --arg name "$IMAGE:${TAG#v}" \
+            'length == 1 and "sha256:" + (.[0].Config | split("/") | last) == $tested and .[0].RepoTags == [$name]' tested.json
+          docker load --input image.tar
+        env:
+          TAG: ${{ github.ref_name }}
+          TESTED: ${{ needs.checks.outputs.image }}
+      - name: Is this version still free?
+        # Asked directly, because Docker itself calls it "no such manifest" both if a version is missing and if it may not look.
+        run: |
+          ask() { curl --silent --show-error --output "$1" --write-out '%{http_code}' --config - "https://ghcr.io/$2"; }
+          name=${IMAGE#ghcr.io/}
+          echo '{}' > tags.json
+          status=$(ask token.json "token?service=ghcr.io&scope=repository:$name:pull" <<< "user = \"$GITHUB_ACTOR:$TOKEN\"")
+          if [ "$status" = 200 ]; then
+            access="header = \"Authorization: Bearer $(jq --raw-output .token token.json)\""
+            types='header = "Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.docker.distribution.manifest.list.v2+json"'
+            status=$(ask tags.json "v2/$name/tags/list?n=1000" <<< "$access")
+            if [ "$status" = 200 ]; then status=$(ask found.json "v2/$name/manifests/${TAG#v}" <<< "$access"$'\n'"$types"); fi
+          fi
+          rm -f token.json
+          case "$status" in
+            # The same image may pass, so that a release that was interrupted can go on.
+            200) test "$(jq --raw-output .config.digest found.json)" = "$TESTED" || { echo "::error::$TAG exists already, with something else in it"; exit 1; } ;;
+            404) echo "$TAG is free" ;;
+            # The answer as long as there has never been an image.
+            403) test "$FIRST" = yes || { echo "::error::No access to the images. Only before the very first one: set the variable FIRST_IMAGE of the repository to yes, and delete it afterwards"; exit 1; } ;;
+            *) echo "::error::Cannot tell whether $TAG exists already (answer $status)"; exit 1 ;;
+          esac
+        env:
+          TAG: ${{ github.ref_name }}
+          TESTED: ${{ needs.checks.outputs.image }}
+          TOKEN: ${{ github.token }}
+          FIRST: ${{ vars.FIRST_IMAGE }}
+      - name: Publish
+        id: push
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          version=${TAG#v}
+          docker push "$IMAGE:$version"
+          digest=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGE:$version" | sed --quiet "s|^$IMAGE@||p" | head --lines=1)
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          # What lies there now has to be what was tested.
+          test "$(docker manifest inspect "$IMAGE@$digest" | jq --raw-output .config.digest)" = "$TESTED"
+          # Versions such as 0.4.0-beta.1 are only for those who ask for them. And whoever repeats the release of an
+          # older version must not take the newer one away from everyone.
+          if [[ "$version" != *-* ]]; then
+            highest() { jq --raw-output --arg own "$version" '[.tags // [] | .[]] + [$own] | .[]' tags.json | grep --extended-regexp "$1" | sort --version-sort | tail --lines=1; }
+            minor=${version%.*}
+            names=()
+            if [ "$(highest "^${minor//./\\.}\\.[0-9]+$")" = "$version" ]; then names+=("$minor"); fi
+            if [ "$(highest '^[0-9]+\.[0-9]+\.[0-9]+$')" = "$version" ]; then names+=(latest); fi
+            for name in "${names[@]}"; do
+              docker tag "$IMAGE:$version" "$IMAGE:$name"
+              docker push "$IMAGE:$name"
+            done
+            echo "Names that lead to it now: $version ${names[*]}" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "digest=$digest" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+        env:
+          TAG: ${{ github.ref_name }}
+          TESTED: ${{ needs.checks.outputs.image }}
+          TOKEN: ${{ github.token }}
+      - name: Certify the origin
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: false
+      - name: Forget the access
+        if: always()
+        run: docker logout ghcr.io
+
+  draft:
+    name: Create the draft
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      # For the draft of the release.
+      contents: write
+      # For the proof of where the archive comes from.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Archive, checksum and the digest of the image
         run: |
           mkdir finished
           name="retrievarr-${TAG#v}"
           git archive --format=tar.gz --prefix="$name/" --output="finished/$name.tar.gz" "$GITHUB_SHA"
+          echo "$IMAGE@$DIGEST" > finished/IMAGE
           cd finished
-          sha256sum "$name.tar.gz" | tee SHA256SUMS
+          sha256sum "$name.tar.gz" IMAGE | tee SHA256SUMS
         env:
           TAG: ${{ github.ref_name }}
+          DIGEST: ${{ needs.image.outputs.digest }}
       - name: Certify the origin
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: finished/*.tar.gz
+          create-storage-record: false
       - name: Create the draft
-        run: gh release create "$TAG" finished/* --draft --verify-tag --title "Retrievarr ${TAG#v}" --generate-notes
+        run: |
+          options=()
+          if [[ "$TAG" == *-* ]]; then options+=(--prerelease); fi
+          gh release create "$TAG" finished/* --draft --verify-tag --title "Retrievarr ${TAG#v}" --generate-notes "${options[@]}"
         env:
           TAG: ${{ github.ref_name }}
           GH_TOKEN: ${{ github.token }}

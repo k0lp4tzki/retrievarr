@@ -1,0 +1,7 @@
+# For the image. Settings come from real environment variables only.
+env = false
+telemetry = false
+
+[install]
+# A typing error in an import must never load a foreign package from the internet.
+auto = "disable"

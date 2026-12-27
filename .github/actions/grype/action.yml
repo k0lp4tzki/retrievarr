@@ -1,0 +1,18 @@
+name: Grype
+description: Installs the scanner for known vulnerabilities in exactly the recorded version.
+
+runs:
+  using: composite
+  steps:
+    # Not with the usual action, because that one records no checksum of what it downloads.
+    - shell: bash
+      run: | # zizmor: ignore[github-env] a fixed path, nothing from a pull request gets in
+        mkdir "$RUNNER_TEMP/grype"
+        curl --fail --location --silent --show-error --output "$RUNNER_TEMP/grype.tar.gz" \
+          "https://github.com/anchore/grype/releases/download/v$VERSION/grype_${VERSION}_linux_amd64.tar.gz"
+        echo "$SHA256  $RUNNER_TEMP/grype.tar.gz" | sha256sum --check --strict
+        tar --extract --gzip --file "$RUNNER_TEMP/grype.tar.gz" --directory "$RUNNER_TEMP/grype" grype
+        echo "$RUNNER_TEMP/grype" >> "$GITHUB_PATH"
+      env:
+        VERSION: 0.124.0
+        SHA256: eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe

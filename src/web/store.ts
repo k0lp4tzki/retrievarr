@@ -64,7 +64,8 @@ export class WebStore {
     this.#db = new Database(file, { create: true, strict: true });
     privateFile(file);
     this.#db.run('PRAGMA busy_timeout = 3000');
-    this.#db.run('PRAGMA journal_mode = WAL');
+    // Not WAL: it needs memory that is shared through a file, and not every file system of a home server can do that.
+    this.#db.run('PRAGMA journal_mode = DELETE');
     this.#db.run('PRAGMA secure_delete = ON');
     // The fixed id allows one account and one setup code at most, even if two requests race.
     this.#db.run(`CREATE TABLE IF NOT EXISTS account (
@@ -183,14 +184,17 @@ export class WebStore {
     }
   }
 
+  /** In one step, so that the disk is only waited for once. */
   #note(event: EventName, address: string | null, detail: string | null, at: number): void {
-    this.#db.query('INSERT INTO events (at, event, address, detail) VALUES (?, ?, ?, ?)').run(at, event, address, detail);
-    this.#db
-      .query(
-        `DELETE FROM events WHERE event = $event
-         AND id <= (SELECT id FROM events WHERE event = $event ORDER BY id DESC LIMIT 1 OFFSET $keep)`,
-      )
-      .run({ event, keep: KEEP_EVENTS });
+    this.#db.transaction(() => {
+      this.#db.query('INSERT INTO events (at, event, address, detail) VALUES (?, ?, ?, ?)').run(at, event, address, detail);
+      this.#db
+        .query(
+          `DELETE FROM events WHERE event = $event
+           AND id <= (SELECT id FROM events WHERE event = $event ORDER BY id DESC LIMIT 1 OFFSET $keep)`,
+        )
+        .run({ event, keep: KEEP_EVENTS });
+    })();
   }
 
   /** The newest ones first, and of each kind only so many. */

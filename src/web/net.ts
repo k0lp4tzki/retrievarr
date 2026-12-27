@@ -51,6 +51,10 @@ export function isOwnPage(headers: Headers, publicUrl: URL | null): boolean {
 /** The address to open in a browser. IPv6 addresses need brackets there. */
 export const originOf = (host: string, port: number): string => `http://${host.includes(':') ? `[${host}]` : host}:${port}`;
 
+/** For the log. Whoever listens everywhere, as in a container, has to look up the address of the server. */
+export const reachableAt = (host: string, port: number): string =>
+  host === '0.0.0.0' || host === '::' ? `http://IP-ADDRESS-OF-THE-SERVER:${port}` : originOf(host, port);
+
 export function cookiesNamed(name: string, header: string | null): string[] {
   return (header ?? '')
     .split(';')

@@ -10,6 +10,13 @@ updates:
     groups:
       actions:
         patterns: ['*']
+  # Bun in the image. The check stays red until .github/actions/bun has the same version, which is on purpose.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: bun
     directory: /
     schedule:

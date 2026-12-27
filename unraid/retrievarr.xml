@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>retrievarr</Name>
+  <Repository>ghcr.io/k0lp4tzki/retrievarr:latest</Repository>
+  <Registry>https://github.com/k0lp4tzki/retrievarr/pkgs/container/retrievarr</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/k0lp4tzki/retrievarr/issues</Support>
+  <Project>https://github.com/k0lp4tzki/retrievarr</Project>
+  <Overview>The page of Retrievarr. It has Radarr and Sonarr search again for what they no longer look for: gaps, and files that do not match the profile.
+
+Retrievarr needs two containers: "retrievarr" (the page) and "retrievarr-worker" (the searches). Install both.
+
+Before the first start, run this once in the terminal of Unraid. If your appdata lies somewhere else, change the paths:
+
+mkdir -p /mnt/user/appdata/retrievarr/web /mnt/user/appdata/retrievarr/worker &amp;&amp; chown root:root /mnt/user/appdata/retrievarr &amp;&amp; chmod 755 /mnt/user/appdata/retrievarr &amp;&amp; chown 47381:47380 /mnt/user/appdata/retrievarr/web &amp;&amp; chown 47382:47380 /mnt/user/appdata/retrievarr/worker &amp;&amp; chmod 700 /mnt/user/appdata/retrievarr/web /mnt/user/appdata/retrievarr/worker
+
+Never run "New Permissions" on appdata. "Docker Safe New Perms" is fine.
+
+After the first start, the log of this container shows the setup code for your account. Stopping this container does NOT stop the searches. For that, stop "retrievarr-worker".</Overview>
+  <Category>MediaApp:Video Downloaders:</Category>
+  <WebUI>http://[IP]:[PORT:7387]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/k0lp4tzki/retrievarr/main/unraid/icon.png</Icon>
+  <ExtraParams>--user=47381:47380 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --pids-limit 256 --tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m</ExtraParams>
+  <PostArgs>web</PostArgs>
+  <Config Name="Page" Target="7387" Default="7387" Mode="tcp" Description="Port of the page. Open it with the IP address of the server. Do not make it reachable from the internet." Type="Port" Display="always" Required="true" Mask="false">7387</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/retrievarr/web" Mode="rw" Description="Account and sign-ins. A folder of its own, not the one of the worker." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/retrievarr/web</Config>
+  <Config Name="Connection to the worker" Target="/run/retrievarr" Default="retrievarr-run" Mode="ro" Description="A Docker volume, not a folder. Must have the same name in both containers." Type="Path" Display="advanced" Required="true" Mask="false">retrievarr-run</Config>
+  <Config Name="Public address" Target="RETRIEVARR_PUBLIC_URL" Default="" Mode="" Description="Only with HTTPS through a reverse proxy, for example https://retrievarr.example.org. Then only this address works, no longer the IP address." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Trusted proxies" Target="RETRIEVARR_TRUSTED_PROXIES" Default="" Mode="" Description="IP addresses from which the reverse proxy arrives, separated by commas. Never 127.0.0.1 here. The event list on the page shows the right one after a sign-in through the proxy." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

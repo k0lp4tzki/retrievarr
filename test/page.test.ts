@@ -316,8 +316,8 @@ test('the login says so if the emergency stop did not get through because the la
 
 test('the login does not praise the emergency stop if nobody can get to it', async () => {
   for (const [kind, button, text] of [
-    ['login', 'Anmelden', 'Soll nichts mehr gesucht werden, beende Retrievarr ganz.'],
-    ['setup', 'Konto anlegen', 'Soll nichts mehr gesucht werden, beende Retrievarr ganz.'],
+    ['login', 'Anmelden', 'Soll nichts mehr gesucht werden, beende Retrievarr ganz, in Docker den Container „retrievarr-worker“.'],
+    ['setup', 'Konto anlegen', 'Soll nichts mehr gesucht werden, beende Retrievarr ganz, in Docker den Container „retrievarr-worker“.'],
   ] as const) {
     // The disk is full, so there can be no new session.
     const send = async () => ({ status: 409, headers: new Headers(), text: '{"error":"not_stored"}', json: null });

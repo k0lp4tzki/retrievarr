@@ -1,6 +1,6 @@
 {
- "noticed": 401,
- "of": 401,
+ "noticed": 465,
+ "of": 465,
  "mistakes": [
   {
    "mistake": "all commands open to everyone",
@@ -18,11 +18,6 @@
    "noticed": true
   },
   {
-   "mistake": "setup stays open",
-   "noticedBy": "setup > needs the code from the log, works once and cannot be repeated",
-   "noticed": true
-  },
-  {
    "mistake": "malformed requests fill the log",
    "noticedBy": "malformed requests are refused without an error in the log",
    "noticed": true
@@ -30,6 +25,11 @@
   {
    "mistake": "commands are open until there is an account",
    "noticedBy": "without a login > and before there is an account, no command works either",
+   "noticed": true
+  },
+  {
+   "mistake": "setup stays open",
+   "noticedBy": "setup > needs the code from the log, works once and cannot be repeated",
    "noticed": true
   },
   {
@@ -43,6 +43,11 @@
    "noticed": true
   },
   {
+   "mistake": "a clock set right locks for years",
+   "noticedBy": "a limit > lasts minutes, even if the clock was wrong and is set right",
+   "noticed": true
+  },
+  {
    "mistake": "a crowd at the door uses up the attempts of the owner",
    "noticedBy": "a limit > counts only what was checked > so a crowd at the door does not use up the attempts of the owner",
    "noticed": true
@@ -50,11 +55,6 @@
   {
    "mistake": "unknown names are answered faster",
    "noticedBy": "passwords > the answer does not reveal whether name or password was wrong",
-   "noticed": true
-  },
-  {
-   "mistake": "a clock set right locks for years",
-   "noticedBy": "a limit > lasts minutes, even if the clock was wrong and is set right",
    "noticed": true
   },
   {
@@ -88,13 +88,13 @@
    "noticed": true
   },
   {
-   "mistake": "a full disk looks like a mistake in the program",
-   "noticedBy": "while nothing can be stored > neither signing out nor a new password looks as if it had worked, or works by half",
+   "mistake": "a new password leaves other sessions open",
+   "noticedBy": "sessions > changing the password needs the old one and ends all other sessions, a stolen copy of this one included",
    "noticed": true
   },
   {
-   "mistake": "a new password leaves other sessions open",
-   "noticedBy": "sessions > changing the password needs the old one and ends all other sessions, a stolen copy of this one included",
+   "mistake": "a full disk looks like a mistake in the program",
+   "noticedBy": "while nothing can be stored > neither signing out nor a new password looks as if it had worked, or works by half",
    "noticed": true
   },
   {
@@ -113,13 +113,18 @@
    "noticed": true
   },
   {
-   "mistake": "a flood pushes out other events",
-   "noticedBy": "a flood of one kind of event does not push out the others",
+   "mistake": "a failed attempt notes what was typed",
+   "noticedBy": "a failed connection > always gives the same answer, so it cannot be used to look around in the network",
    "noticed": true
   },
   {
-   "mistake": "a failed attempt notes what was typed",
-   "noticedBy": "a failed connection > always gives the same answer, so it cannot be used to look around in the network",
+   "mistake": "a lock for all strangers goes unnoticed",
+   "noticedBy": "a limit > for all strangers together does not lock out who signed in from there before",
+   "noticed": true
+  },
+  {
+   "mistake": "a flood pushes out other events",
+   "noticedBy": "a flood of one kind of event does not push out the others",
    "noticed": true
   },
   {
@@ -133,18 +138,13 @@
    "noticed": true
   },
   {
-   "mistake": "a lock for all strangers goes unnoticed",
+   "mistake": "a login of the owner gives strangers new attempts",
    "noticedBy": "a limit > for all strangers together does not lock out who signed in from there before",
    "noticed": true
   },
   {
    "mistake": "a key as the address is looked up in the network",
    "noticedBy": "API keys > are refused in every other field, because names and addresses are stored as they are",
-   "noticed": true
-  },
-  {
-   "mistake": "a login of the owner gives strangers new attempts",
-   "noticedBy": "a limit > for all strangers together does not lock out who signed in from there before",
    "noticed": true
   },
   {
@@ -223,6 +223,11 @@
    "noticed": true
   },
   {
+   "mistake": "a guess does not count if the sender breaks off",
+   "noticedBy": "guessing > gets no extra attempts by breaking off before the answer",
+   "noticed": true
+  },
+  {
    "mistake": "paths from the library are passed on",
    "noticedBy": "API keys > neither do paths and file names from the library",
    "noticed": true
@@ -233,8 +238,8 @@
    "noticed": true
   },
   {
-   "mistake": "unlimited attempts to find open ports",
-   "noticedBy": "a failed connection > can only happen ten times in ten minutes, even if other attempts work",
+   "mistake": "locked data holds up every request",
+   "noticedBy": "while nothing can be stored > another program that has locked the data holds up one request a minute, not each of them",
    "noticed": true
   },
   {
@@ -253,13 +258,8 @@
    "noticed": true
   },
   {
-   "mistake": "one broken library hides all others",
-   "noticedBy": "a library that cannot be evaluated hides neither the others nor itself",
-   "noticed": true
-  },
-  {
-   "mistake": "items are only looked at in the end",
-   "noticedBy": "a badly behaving app > that sends without end is cut off",
+   "mistake": "an app that hangs holds up the check of the others",
+   "noticedBy": "a badly behaving app > does not hold up the page or the other app",
    "noticed": true
   },
   {
@@ -268,23 +268,33 @@
    "noticed": true
   },
   {
+   "mistake": "items are only looked at in the end",
+   "noticedBy": "a badly behaving app > that sends without end is cut off",
+   "noticed": true
+  },
+  {
+   "mistake": "unlimited attempts to find open ports",
+   "noticedBy": "a failed connection > can only happen ten times in ten minutes, even if other attempts work",
+   "noticed": true
+  },
+  {
+   "mistake": "one broken library hides all others",
+   "noticedBy": "a library that cannot be evaluated hides neither the others nor itself",
+   "noticed": true
+  },
+  {
    "mistake": "a setting in small letters is ignored",
    "noticedBy": "the start > stops at an unknown setting, so there is no hidden switch and no silent typo",
    "noticed": true
   },
   {
-   "mistake": "locked data holds up every request",
-   "noticedBy": "while nothing can be stored > another program that has locked the data holds up one request a minute, not each of them",
-   "noticed": true
-  },
-  {
-   "mistake": "the secret may lie next to the keys",
-   "noticedBy": "the start > keeps the secret that opens the keys out of the data folder",
-   "noticed": true
-  },
-  {
    "mistake": "a link leads the secret into the data folder",
    "noticedBy": "the start > is not fooled by links or unusual names when it looks where the secret lies",
+   "noticed": true
+  },
+  {
+   "mistake": "the secret is read by its name",
+   "noticedBy": "the encryption > judges and reads the file it has opened, even if someone exchanges it meanwhile",
    "noticed": true
   },
   {
@@ -298,13 +308,8 @@
    "noticed": true
   },
   {
-   "mistake": "the secret is read by its name",
-   "noticedBy": "the encryption > judges and reads the file it has opened, even if someone exchanges it meanwhile",
-   "noticed": true
-  },
-  {
-   "mistake": "an app that hangs holds up the check of the others",
-   "noticedBy": "a badly behaving app > does not hold up the page or the other app",
+   "mistake": "the secret may lie next to the keys",
+   "noticedBy": "the start > keeps the secret that opens the keys out of the data folder",
    "noticed": true
   },
   {
@@ -313,18 +318,13 @@
    "noticed": true
   },
   {
-   "mistake": "a guess does not count if the sender breaks off",
-   "noticedBy": "guessing > gets no extra attempts by breaking off before the answer",
+   "mistake": "a locked folder stays behind with its secrets",
+   "noticedBy": "the end waits until a folder can be deleted, instead of leaving secrets behind",
    "noticed": true
   },
   {
    "mistake": "open files are only reported",
    "noticedBy": "the start > looks after the rights of its files > and does not start if that is impossible",
-   "noticed": true
-  },
-  {
-   "mistake": "a locked folder stays behind with its secrets",
-   "noticedBy": "the end waits until a folder can be deleted, instead of leaving secrets behind",
    "noticed": true
   },
   {
@@ -363,13 +363,13 @@
    "noticed": true
   },
   {
-   "mistake": "no upper limit for searches",
-   "noticedBy": "limits > cannot be set higher than the fixed maximum",
+   "mistake": "titles become markup",
+   "noticedBy": "foreign text > is never turned into markup or code",
    "noticed": true
   },
   {
-   "mistake": "titles become markup",
-   "noticedBy": "foreign text > is never turned into markup or code",
+   "mistake": "no upper limit for searches",
+   "noticedBy": "limits > cannot be set higher than the fixed maximum",
    "noticed": true
   },
   {
@@ -393,13 +393,13 @@
    "noticed": true
   },
   {
-   "mistake": "texts that nobody needs fill the memory",
-   "noticedBy": "stored language and audio track > a track that the app leaves out for lack of a language is noticed by the number of tracks",
+   "mistake": "old versions with incomplete answers are accepted",
+   "noticedBy": "the app behind an address > must not be too old, because old versions leave out files without saying so",
    "noticed": true
   },
   {
-   "mistake": "old versions with incomplete answers are accepted",
-   "noticedBy": "the app behind an address > must not be too old, because old versions leave out files without saying so",
+   "mistake": "texts that nobody needs fill the memory",
+   "noticedBy": "stored language and audio track > a track that the app leaves out for lack of a language is noticed by the number of tracks",
    "noticed": true
   },
   {
@@ -408,13 +408,13 @@
    "noticed": true
   },
   {
-   "mistake": "locked items count as finished",
-   "noticedBy": "the overview adds up",
+   "mistake": "two programs share one port",
+   "noticedBy": "both processes together > start with one command, answer only with a login and never write an API key readably",
    "noticed": true
   },
   {
-   "mistake": "names are not looked up",
-   "noticedBy": "addresses > cannot be disguised by another notation or by a name",
+   "mistake": "locked items count as finished",
+   "noticedBy": "the overview adds up",
    "noticed": true
   },
   {
@@ -433,8 +433,8 @@
    "noticed": true
   },
   {
-   "mistake": "two programs share one port",
-   "noticedBy": "both processes together > start with one command, answer only with a login and never write an API key readably",
+   "mistake": "names are not looked up",
+   "noticedBy": "addresses > cannot be disguised by another notation or by a name",
    "noticed": true
   },
   {
@@ -458,6 +458,16 @@
    "noticed": true
   },
   {
+   "mistake": "a missing recycling bin goes unnoticed",
+   "noticedBy": "whoever has no recycle bin has to say that this is fine",
+   "noticed": true
+  },
+  {
+   "mistake": "a stop is not stored later on",
+   "noticedBy": "the emergency stop > counts even if it cannot be written to the disk, and is written as soon as that works",
+   "noticed": true
+  },
+  {
    "mistake": "a stop only counts for the next step",
    "noticedBy": "the emergency stop > lets nothing through any more, not even what was already on its way to the app",
    "noticed": true
@@ -468,13 +478,8 @@
    "noticed": true
   },
   {
-   "mistake": "a stop is not stored later on",
-   "noticedBy": "the emergency stop > counts even if it cannot be written to the disk, and is written as soon as that works",
-   "noticed": true
-  },
-  {
-   "mistake": "a missing recycling bin goes unnoticed",
-   "noticedBy": "whoever has no recycle bin has to say that this is fine",
+   "mistake": "a login is reset although nobody will ever see that",
+   "noticedBy": "while nothing can be stored > a forgotten password is not reset by half",
    "noticed": true
   },
   {
@@ -483,18 +488,8 @@
    "noticed": true
   },
   {
-   "mistake": "a login is reset although nobody will ever see that",
-   "noticedBy": "while nothing can be stored > a forgotten password is not reset by half",
-   "noticed": true
-  },
-  {
    "mistake": "titles made for that hold up the open items",
    "noticedBy": "the largest library that is accepted > may have titles that take very long to compare as in a dictionary",
-   "noticed": true
-  },
-  {
-   "mistake": "the socket is used through a link of someone else",
-   "noticedBy": "the way to the part that searches > is never taken through a folder of someone else, who could read along there",
    "noticed": true
   },
   {
@@ -503,8 +498,18 @@
    "noticed": true
   },
   {
+   "mistake": "the socket is used through a link of someone else",
+   "noticedBy": "the way to the part that searches > is never taken through a folder of someone else, who could read along there",
+   "noticed": true
+  },
+  {
    "mistake": "marking text in the window holds up both processes",
    "noticedBy": "the start > is the only one that writes to the window, because marking text there holds up everyone who does",
+   "noticed": true
+  },
+  {
+   "mistake": "a session that is over counts if it cannot be deleted",
+   "noticedBy": "while nothing can be stored > a session that is over does not count, even if it cannot be deleted",
    "noticed": true
   },
   {
@@ -513,18 +518,18 @@
    "noticed": true
   },
   {
-   "mistake": "the log looks complete until the next line",
-   "noticedBy": "the start > says that lines are missing even if there is no further one",
-   "noticed": true
-  },
-  {
    "mistake": "one failed line ends the log",
    "noticedBy": "the start > goes on to take the lines of the others while the window takes none, and leaves some out in the end",
    "noticed": true
   },
   {
-   "mistake": "a session that is over counts if it cannot be deleted",
-   "noticedBy": "while nothing can be stored > a session that is over does not count, even if it cannot be deleted",
+   "mistake": "with a full disk, nobody gets through to the stop",
+   "noticedBy": "while nothing can be stored > the emergency stop gets through, and stays",
+   "noticed": true
+  },
+  {
+   "mistake": "the log looks complete until the next line",
+   "noticedBy": "the start > says that lines are missing even if there is no further one",
    "noticed": true
   },
   {
@@ -548,13 +553,13 @@
    "noticed": true
   },
   {
-   "mistake": "with a full disk, nobody gets through to the stop",
-   "noticedBy": "while nothing can be stored > the emergency stop gets through, and stays",
+   "mistake": "two programs with the same data search at the same time",
+   "noticedBy": "the limits > are asked about once more in the very step in which a search is noted, like everything else",
    "noticed": true
   },
   {
-   "mistake": "two programs with the same data search at the same time",
-   "noticedBy": "the limits > are asked about once more in the very step in which a search is noted, like everything else",
+   "mistake": "a connection that is added again gets a new budget",
+   "noticedBy": "the limits > cannot be started anew by deleting a connection and adding it again",
    "noticed": true
   },
   {
@@ -563,8 +568,8 @@
    "noticed": true
   },
   {
-   "mistake": "a connection that is added again gets a new budget",
-   "noticedBy": "the limits > cannot be started anew by deleting a connection and adding it again",
+   "mistake": "a folder that was tidied away stays away",
+   "noticedBy": "the way to the part that searches > is opened again after someone has tidied up the folder for temporary files",
    "noticed": true
   },
   {
@@ -575,11 +580,6 @@
   {
    "mistake": "searches by others do not count",
    "noticedBy": "waiting times > also count for a search by the app or by hand, from the later one of both",
-   "noticed": true
-  },
-  {
-   "mistake": "a folder that was tidied away stays away",
-   "noticedBy": "the way to the part that searches > is opened again after someone has tidied up the folder for temporary files",
    "noticed": true
   },
   {
@@ -633,6 +633,11 @@
    "noticed": true
   },
   {
+   "mistake": "a season is searched although its files have just vanished",
+   "noticedBy": "files that vanish > are noticed for a season as well, together with what is finished in it",
+   "noticed": true
+  },
+  {
    "mistake": "a search goes out although files are missing",
    "noticedBy": "the limits > are asked about once more in the very step in which a search is noted, like everything else",
    "noticed": true
@@ -643,28 +648,8 @@
    "noticed": true
   },
   {
-   "mistake": "a season is searched although its files have just vanished",
-   "noticedBy": "files that vanish > are noticed for a season as well, together with what is finished in it",
-   "noticed": true
-  },
-  {
    "mistake": "a check in the middle of a loss splits it into two harmless ones",
    "noticedBy": "files that vanish > are counted over a whole day, because an app notices a missing disk one title after the other",
-   "noticed": true
-  },
-  {
-   "mistake": "after a day, a loss that nobody has looked at is forgotten",
-   "noticedBy": "files that vanish > are counted over a whole day, because an app notices a missing disk one title after the other",
-   "noticed": true
-  },
-  {
-   "mistake": "a movie that is no longer monitored is searched",
-   "noticedBy": "right before a search, the item is read again > and one that is no longer monitored is left out",
-   "noticed": true
-  },
-  {
-   "mistake": "a season is searched while one of its episodes is being loaded",
-   "noticedBy": "seasons > are searched as a whole only if every episode in them may be loaded or replaced > and not while one of them is being loaded",
    "noticed": true
   },
   {
@@ -673,13 +658,13 @@
    "noticed": true
   },
   {
-   "mistake": "a season search replaces files that nobody wants to replace",
-   "noticedBy": "seasons > are searched as a whole only if every episode in them may be loaded or replaced > and not over a file if only missing ones are wanted",
+   "mistake": "a movie that is no longer monitored is searched",
+   "noticedBy": "right before a search, the item is read again > and one that is no longer monitored is left out",
    "noticed": true
   },
   {
-   "mistake": "a library that was read long ago is good enough",
-   "noticedBy": "an app that cannot take a search > or was not read for a day is not searched",
+   "mistake": "after a day, a loss that nobody has looked at is forgotten",
+   "noticedBy": "files that vanish > are counted over a whole day, because an app notices a missing disk one title after the other",
    "noticed": true
   },
   {
@@ -688,13 +673,23 @@
    "noticed": true
   },
   {
-   "mistake": "every episode of a season counts as a download",
-   "noticedBy": "the queue > counts a season in one download once, and its size as well",
+   "mistake": "a library that was read long ago is good enough",
+   "noticedBy": "an app that cannot take a search > or was not read for a day is not searched",
    "noticed": true
   },
   {
-   "mistake": "a clock that jumps gives more searches",
-   "noticedBy": "a clock > that jumps to and fro gives no more searches than the limits allow",
+   "mistake": "a season is searched while one of its episodes is being loaded",
+   "noticedBy": "seasons > are searched as a whole only if every episode in them may be loaded or replaced > and not while one of them is being loaded",
+   "noticed": true
+  },
+  {
+   "mistake": "a season search replaces files that nobody wants to replace",
+   "noticedBy": "seasons > are searched as a whole only if every episode in them may be loaded or replaced > and not over a file if only missing ones are wanted",
+   "noticed": true
+  },
+  {
+   "mistake": "every episode of a season counts as a download",
+   "noticedBy": "the queue > counts a season in one download once, and its size as well",
    "noticed": true
   },
   {
@@ -713,23 +708,28 @@
    "noticed": true
   },
   {
-   "mistake": "disks are woken up although nobody wants that",
-   "noticedBy": "an app that cannot take a search > is asked about its folders only if the rest is fine, and never with the limit 0",
-   "noticed": true
-  },
-  {
    "mistake": "after a restart, nobody knows what was being loaded",
    "noticedBy": "what stands in the queue of the app > is known again after a restart, even if the app has forgotten it",
    "noticed": true
   },
   {
-   "mistake": "a check during a step counts as seen",
-   "noticedBy": "an app that cannot take a search > is looked at again soon if its library was read while it was just answering",
+   "mistake": "a clock that jumps gives more searches",
+   "noticedBy": "a clock > that jumps to and fro gives no more searches than the limits allow",
+   "noticed": true
+  },
+  {
+   "mistake": "disks are woken up although nobody wants that",
+   "noticedBy": "an app that cannot take a search > is asked about its folders only if the rest is fine, and never with the limit 0",
    "noticed": true
   },
   {
    "mistake": "the search of someone else is overlooked",
    "noticedBy": "an app that cannot take a search > a search by someone else: waits and says why",
+   "noticed": true
+  },
+  {
+   "mistake": "a check during a step counts as seen",
+   "noticedBy": "an app that cannot take a search > is looked at again soon if its library was read while it was just answering",
    "noticed": true
   },
   {
@@ -763,6 +763,11 @@
    "noticed": true
   },
   {
+   "mistake": "a download that was just started takes no space",
+   "noticedBy": "an app that cannot take a search > has to look at its disks once an hour at most, and again after a download was started",
+   "noticed": true
+  },
+  {
    "mistake": "unknown space counts as enough",
    "noticedBy": "an app that cannot take a search > space of which nothing is known: waits and says why",
    "noticed": true
@@ -773,13 +778,8 @@
    "noticed": true
   },
   {
-   "mistake": "a download that was just started takes no space",
-   "noticedBy": "an app that cannot take a search > has to look at its disks once an hour at most, and again after a download was started",
-   "noticed": true
-  },
-  {
-   "mistake": "with a wrong clock, the program forgets what was in the queue",
-   "noticedBy": "a clock > that is years ahead for an hour does not make the program forget what it has done",
+   "mistake": "the page does not say how many vanished files it has shown",
+   "noticedBy": "waiting times can be started anew, and vanished files can be accepted",
    "noticed": true
   },
   {
@@ -788,8 +788,8 @@
    "noticed": true
   },
   {
-   "mistake": "the page does not say how many vanished files it has shown",
-   "noticedBy": "waiting times can be started anew, and vanished files can be accepted",
+   "mistake": "with a wrong clock, the program forgets what was in the queue",
+   "noticedBy": "a clock > that is years ahead for an hour does not make the program forget what it has done",
    "noticed": true
   },
   {
@@ -798,23 +798,23 @@
    "noticed": true
   },
   {
-   "mistake": "what was turned down has to wait",
-   "noticedBy": "whatever an app answers to a search > one that was turned down waits as long as before",
-   "noticed": true
-  },
-  {
    "mistake": "a search that has failed holds up all others",
    "noticedBy": "a search > that fails, vanishes or never ends does not block the ones after it",
    "noticed": true
   },
   {
-   "mistake": "the same app is searched twice under two addresses",
-   "noticedBy": "a connection > to an app that is connected already is refused, also under another address",
+   "mistake": "what was turned down has to wait",
+   "noticedBy": "whatever an app answers to a search > one that was turned down waits as long as before",
    "noticed": true
   },
   {
    "mistake": "a full disk is blamed on the app",
    "noticedBy": "a disk that is full > ends the searches before they are sent, and the app is not to blame",
+   "noticed": true
+  },
+  {
+   "mistake": "the same app is searched twice under two addresses",
+   "noticedBy": "a connection > to an app that is connected already is refused, also under another address",
    "noticed": true
   },
   {
@@ -828,13 +828,18 @@
    "noticed": true
   },
   {
+   "mistake": "what went wrong vanishes with the next look",
+   "noticedBy": "what went wrong stays beside its button, although the page looks again by itself",
+   "noticed": true
+  },
+  {
    "mistake": "the history grows without end",
    "noticedBy": "what is kept on disk does not grow without end",
    "noticed": true
   },
   {
-   "mistake": "what went wrong vanishes with the next look",
-   "noticedBy": "what went wrong stays beside its button, although the page looks again by itself",
+   "mistake": "a deleted connection leaves old copies of its titles behind",
+   "noticedBy": "a connection > that is deleted leaves nothing of a long history in the file, not even between its tables",
    "noticed": true
   },
   {
@@ -855,11 +860,6 @@
   {
    "mistake": "the note about a list that had to start again is over before it can be read",
    "noticedBy": "the note about that is there even if the new start takes long",
-   "noticed": true
-  },
-  {
-   "mistake": "a deleted connection leaves old copies of its titles behind",
-   "noticedBy": "a connection > that is deleted leaves nothing of a long history in the file, not even between its tables",
    "noticed": true
   },
   {
@@ -913,11 +913,6 @@
    "noticed": true
   },
   {
-   "mistake": "a slow answer to a longer list ends all further looks",
-   "noticedBy": "a list that could not be made longer still looks again by itself",
-   "noticed": true
-  },
-  {
    "mistake": "a stop that is not on the disk looks like any other",
    "noticedBy": "beside the menu > a stop that is not on the disk is shown as such",
    "noticed": true
@@ -925,6 +920,11 @@
   {
    "mistake": "nobody sees what is left out",
    "noticedBy": "the card also says what is left out, what counts and what it has brought",
+   "noticed": true
+  },
+  {
+   "mistake": "a slow answer to a longer list ends all further looks",
+   "noticedBy": "a list that could not be made longer still looks again by itself",
    "noticed": true
   },
   {
@@ -978,13 +978,28 @@
    "noticed": true
   },
   {
+   "mistake": "the logout leaves the token behind",
+   "noticedBy": "the program > ends with the logout, on the server too",
+   "noticed": true
+  },
+  {
+   "mistake": "any user may be the page",
+   "noticedBy": "a container > has the role of its user and of nobody else",
+   "noticed": true
+  },
+  {
    "mistake": "the login page believes in a login without asking",
    "noticedBy": "half a login ends at the login form instead of going back and forth",
    "noticed": true
   },
   {
-   "mistake": "the logout leaves the token behind",
-   "noticedBy": "the program > ends with the logout, on the server too",
+   "mistake": "the places in the container can be moved",
+   "noticedBy": "a container > has fixed places, and takes only the settings that belong to its role",
+   "noticed": true
+  },
+  {
+   "mistake": "the page in the container cannot be reached",
+   "noticedBy": "a container > has fixed places, and takes only the settings that belong to its role",
    "noticed": true
   },
   {
@@ -993,8 +1008,153 @@
    "noticed": true
   },
   {
+   "mistake": "a single file of the secret goes unnoticed",
+   "noticedBy": "a container > does not start without its folders, and the page not with the secret",
+   "noticed": true
+  },
+  {
    "mistake": "the filter of the history does nothing",
    "noticedBy": "on the page > the history lists what was searched, on request only what has started a download",
+   "noticed": true
+  },
+  {
+   "mistake": "the secret is lost with the next update",
+   "noticedBy": "a container > does not start without its folders, and the page not with the secret",
+   "noticed": true
+  },
+  {
+   "mistake": "capabilities that are left go unnoticed",
+   "noticedBy": "a container > says which of its protections are missing",
+   "noticed": true
+  },
+  {
+   "mistake": "a new folder that is open stops the start",
+   "noticedBy": "a container > starts with a new folder, whatever its rights, as long as it is its own",
+   "noticed": true
+  },
+  {
+   "mistake": "a folder of another user is used",
+   "noticedBy": "a container > names the command for a folder that Unraid or Docker has created",
+   "noticed": true
+  },
+  {
+   "mistake": "the repair hands the folder of the worker to the page",
+   "noticedBy": "a container > never offers to take the folder of the other one",
+   "noticed": true
+  },
+  {
+   "mistake": "a secret that was open is used again",
+   "noticedBy": "a container > stops at every single file and folder that others can open, and says what that may have meant",
+   "noticed": true
+  },
+  {
+   "mistake": "a side file that is gone ends the program",
+   "noticedBy": "a container > does not stumble over a side file that is gone a moment later",
+   "noticed": true
+  },
+  {
+   "mistake": "a failed check ends the program again and again",
+   "noticedBy": "a container > ends as soon as a check fails while it is running, and only once",
+   "noticed": true
+  },
+  {
+   "mistake": "a worker with a wrong group cannot be reached by the page",
+   "noticedBy": "a container > has the role of its user and of nobody else",
+   "noticed": true
+  },
+  {
+   "mistake": "the repair changes everything below the folder",
+   "noticedBy": "a container > names the command for a folder that Unraid or Docker has created",
+   "noticed": true
+  },
+  {
+   "mistake": "a worker goes on although the page cannot get to it",
+   "noticedBy": "a container > of the worker ends if the page and its emergency stop could no longer get through",
+   "noticed": true
+  },
+  {
+   "mistake": "the wrong group on the way goes unnoticed",
+   "noticedBy": "a container > of the worker ends if the page and its emergency stop could no longer get through",
+   "noticed": true
+  },
+  {
+   "mistake": "the log names an address that leads nowhere",
+   "noticedBy": "a container > does not call its own address the one of the server",
+   "noticed": true
+  },
+  {
+   "mistake": "the page trusts a folder that others can change",
+   "noticedBy": "page and worker as two users > meet in the folder of the worker, and in no other",
+   "noticed": true
+  },
+  {
+   "mistake": "a page of another version can change something",
+   "noticedBy": "page and worker as two users > with different versions, only the emergency stop goes through, both ways round",
+   "noticed": true
+  },
+  {
+   "mistake": "another version looks like a worker that is gone",
+   "noticedBy": "page and worker as two users > with different versions, only the emergency stop goes through, both ways round",
+   "noticed": true
+  },
+  {
+   "mistake": "a worker that hangs counts as gone",
+   "noticedBy": "two workers with one socket > one that hangs or hangs up counts as well, one that has crashed does not",
+   "noticed": true
+  },
+  {
+   "mistake": "a worker cannot start again after a crash on Linux",
+   "noticedBy": "two workers with one socket > a socket left over from a crash is recognized on every system, and nothing else is taken for one",
+   "noticed": true
+  },
+  {
+   "mistake": "a system that says nothing ends the worker",
+   "noticedBy": "two workers with one socket > if it happens all the same, the one that nobody can stop any more ends itself",
+   "noticed": true
+  },
+  {
+   "mistake": "the image keeps the old libraries of the system",
+   "noticedBy": "the image > is built on a fixed Bun, the one that all tests use",
+   "noticed": true
+  },
+  {
+   "mistake": "the image starts as root",
+   "noticedBy": "the image > contains only the program, belongs to root and never runs as root",
+   "noticed": true
+  },
+  {
+   "mistake": "a typing error loads a package from the internet",
+   "noticedBy": "the image > loads no packages and no file with settings",
+   "noticed": true
+  },
+  {
+   "mistake": "compose.yaml gives the secret to the page",
+   "noticedBy": "the protections of a container > are all in compose.yaml",
+   "noticed": true
+  },
+  {
+   "mistake": "a template mounts both folders of the data",
+   "noticedBy": "the protections of a container > are all in the templates for Unraid",
+   "noticed": true
+  },
+  {
+   "mistake": "after a failure, the last job is skipped",
+   "noticedBy": "no check can fail without blocking the merge",
+   "noticed": true
+  },
+  {
+   "mistake": "a check may fail",
+   "noticedBy": "no check can fail without blocking the merge",
+   "noticed": true
+  },
+  {
+   "mistake": "an image is published before the checks are through",
+   "noticedBy": "only one job may publish an image, and it waits for the checks and for a person",
+   "noticed": true
+  },
+  {
+   "mistake": "a stop during the start is lost",
+   "noticedBy": "a container > can be stopped while it is still starting",
    "noticed": true
   },
   {
@@ -1013,6 +1173,11 @@
    "noticed": true
   },
   {
+   "mistake": "forwarded requests count as local",
+   "noticedBy": "without a login > forged headers do not open anything",
+   "noticed": true
+  },
+  {
    "mistake": "setup code is not checked",
    "noticedBy": "setup > needs the code from the log, works once and cannot be repeated",
    "noticed": true
@@ -1020,11 +1185,6 @@
   {
    "mistake": "token without cookie is enough",
    "noticedBy": "without a login > half a login is no login",
-   "noticed": true
-  },
-  {
-   "mistake": "forwarded requests count as local",
-   "noticedBy": "without a login > forged headers do not open anything",
    "noticed": true
   },
   {
@@ -1053,13 +1213,13 @@
    "noticed": true
   },
   {
-   "mistake": "refused attempts count as well",
-   "noticedBy": "a limit > counts only what was checked > so thousands of refused attempts from elsewhere do not wipe out a lock",
+   "mistake": "password change without the old password",
+   "noticedBy": "sessions > changing the password needs the old one and ends all other sessions, a stolen copy of this one included",
    "noticed": true
   },
   {
-   "mistake": "password change without the old password",
-   "noticedBy": "sessions > changing the password needs the old one and ends all other sessions, a stolen copy of this one included",
+   "mistake": "wrong setup codes block the right one",
+   "noticedBy": "a limit > for setup codes never holds up the right one",
    "noticed": true
   },
   {
@@ -1068,8 +1228,8 @@
    "noticed": true
   },
   {
-   "mistake": "wrong setup codes block the right one",
-   "noticedBy": "a limit > for setup codes never holds up the right one",
+   "mistake": "refused attempts count as well",
+   "noticedBy": "a limit > counts only what was checked > so thousands of refused attempts from elsewhere do not wipe out a lock",
    "noticed": true
   },
   {
@@ -1103,13 +1263,13 @@
    "noticed": true
   },
   {
-   "mistake": "a new password is stored although the old sessions stay",
-   "noticedBy": "while nothing can be stored > neither signing out nor a new password looks as if it had worked, or works by half",
+   "mistake": "an old cookie next to the right one signs out",
+   "noticedBy": "sessions > planted cookies from another program do not lock the user out",
    "noticed": true
   },
   {
-   "mistake": "an old cookie next to the right one signs out",
-   "noticedBy": "sessions > planted cookies from another program do not lock the user out",
+   "mistake": "a new password is stored although the old sessions stay",
+   "noticedBy": "while nothing can be stored > neither signing out nor a new password looks as if it had worked, or works by half",
    "noticed": true
   },
   {
@@ -1163,13 +1323,13 @@
    "noticed": true
   },
   {
-   "mistake": "foreign domains are answered",
-   "noticedBy": "a foreign website > cannot point its own domain at this server",
+   "mistake": "the list has an entry about the lock for every attempt",
+   "noticedBy": "a limit > for all strangers together does not lock out who signed in from there before",
    "noticed": true
   },
   {
-   "mistake": "the list has an entry about the lock for every attempt",
-   "noticedBy": "a limit > for all strangers together does not lock out who signed in from there before",
+   "mistake": "foreign domains are answered",
+   "noticedBy": "a foreign website > cannot point its own domain at this server",
    "noticed": true
   },
   {
@@ -1183,23 +1343,23 @@
    "noticed": true
   },
   {
-   "mistake": "a deleted connection stays in a side file",
-   "noticedBy": "a deleted connection and a replaced key are gone from the files at once",
-   "noticed": true
-  },
-  {
    "mistake": "a key stays because another program is reading the file",
    "noticedBy": "a key can be deleted while another program is reading the file",
    "noticed": true
   },
   {
-   "mistake": "an answer contains a key",
-   "noticedBy": "API keys > do not appear in any answer, header, log line or file, whatever is called",
+   "mistake": "a folder is taken for the secret",
+   "noticedBy": "the encryption > refuses a weak secret, and a folder in place of the file",
    "noticed": true
   },
   {
-   "mistake": "a folder is taken for the secret",
-   "noticedBy": "the encryption > refuses a weak secret, and a folder in place of the file",
+   "mistake": "a deleted connection stays in a side file",
+   "noticedBy": "a deleted connection and a replaced key are gone from the files at once",
+   "noticed": true
+  },
+  {
+   "mistake": "an answer contains a key",
+   "noticedBy": "API keys > do not appear in any answer, header, log line or file, whatever is called",
    "noticed": true
   },
   {
@@ -1218,13 +1378,13 @@
    "noticed": true
   },
   {
-   "mistake": "failures reveal what runs at an address",
-   "noticedBy": "a failed connection > always gives the same answer, so it cannot be used to look around in the network",
+   "mistake": "writing to the apps",
+   "noticedBy": "Radarr and Sonarr > are only read by a check, and only at the agreed addresses",
    "noticed": true
   },
   {
-   "mistake": "writing to the apps",
-   "noticedBy": "Radarr and Sonarr > are only read by a check, and only at the agreed addresses",
+   "mistake": "failures reveal what runs at an address",
+   "noticedBy": "a failed connection > always gives the same answer, so it cannot be used to look around in the network",
    "noticed": true
   },
   {
@@ -1253,11 +1413,6 @@
    "noticed": true
   },
   {
-   "mistake": "an unfit answer looks like a wrong request",
-   "noticedBy": "an answer that does not fit is a mistake in here: the log names the field, never the value",
-   "noticed": true
-  },
-  {
    "mistake": "one endless item fills the memory",
    "noticedBy": "a badly behaving app > that sends without end is cut off",
    "noticed": true
@@ -1265,6 +1420,11 @@
   {
    "mistake": "a failed check goes on in the background",
    "noticedBy": "a check > asks for nothing more after the first failure",
+   "noticed": true
+  },
+  {
+   "mistake": "an unfit answer looks like a wrong request",
+   "noticedBy": "an answer that does not fit is a mistake in here: the log names the field, never the value",
    "noticed": true
   },
   {
@@ -1308,8 +1468,8 @@
    "noticed": true
   },
   {
-   "mistake": "own successes allow further attempts",
-   "noticedBy": "a failed connection > can only happen ten times in ten minutes, even if other attempts work",
+   "mistake": "Bun prints every request with its key",
+   "noticedBy": "the start > forgets settings of the system that would show every key to a proxy or on the screen",
    "noticed": true
   },
   {
@@ -1318,8 +1478,8 @@
    "noticed": true
   },
   {
-   "mistake": "Bun prints every request with its key",
-   "noticedBy": "the start > forgets settings of the system that would show every key to a proxy or on the screen",
+   "mistake": "own successes allow further attempts",
+   "noticedBy": "a failed connection > can only happen ten times in ten minutes, even if other attempts work",
    "noticed": true
   },
   {
@@ -1348,6 +1508,11 @@
    "noticed": true
   },
   {
+   "mistake": "a huge library breaks a page",
+   "noticedBy": "absurd values from an app break no page",
+   "noticed": true
+  },
+  {
    "mistake": "a new dependency",
    "noticedBy": "dependencies > the running program has none",
    "noticed": true
@@ -1358,13 +1523,13 @@
    "noticed": true
   },
   {
-   "mistake": "a huge library breaks a page",
-   "noticedBy": "absurd values from an app break no page",
+   "mistake": "new releases are searched at once",
+   "noticedBy": "the order of searches > new releases are left to the apps for two weeks",
    "noticed": true
   },
   {
-   "mistake": "new releases are searched at once",
-   "noticedBy": "the order of searches > new releases are left to the apps for two weeks",
+   "mistake": "a key in the repository",
+   "noticedBy": "secrets > are not in the repository",
    "noticed": true
   },
   {
@@ -1378,23 +1543,18 @@
    "noticed": true
   },
   {
-   "mistake": "a demo deletes the files of another one that is still running",
-   "noticedBy": "both processes together > of the demo need nothing but the command, and an old demo that was cut off disappears",
-   "noticed": true
-  },
-  {
    "mistake": "a quality that is not allowed is searched forever",
    "noticedBy": "sorting by the rules of the profile > a quality above the cutoff that the profile does not allow is never searched, because nothing can replace it",
    "noticed": true
   },
   {
-   "mistake": "a key in the repository",
-   "noticedBy": "secrets > are not in the repository",
+   "mistake": "unreleased movies count as missing",
+   "noticedBy": "Radarr > something is only missing once it has been released, whatever minimum availability is set",
    "noticed": true
   },
   {
-   "mistake": "unreleased movies count as missing",
-   "noticedBy": "Radarr > something is only missing once it has been released, whatever minimum availability is set",
+   "mistake": "a demo deletes the files of another one that is still running",
+   "noticedBy": "both processes together > of the demo need nothing but the command, and an old demo that was cut off disappears",
    "noticed": true
   },
   {
@@ -1468,13 +1628,13 @@
    "noticed": true
   },
   {
-   "mistake": "nobody is told that a new address has switched them off",
-   "noticedBy": "behind a new address, nothing is searched until someone switches it on again",
+   "mistake": "nobody learns that a stop could not be stored",
+   "noticedBy": "the emergency stop > counts even if it cannot be written to the disk, and is written as soon as that works",
    "noticed": true
   },
   {
-   "mistake": "nobody learns that a stop could not be stored",
-   "noticedBy": "the emergency stop > counts even if it cannot be written to the disk, and is written as soon as that works",
+   "mistake": "nobody is told that a new address has switched them off",
+   "noticedBy": "behind a new address, nothing is searched until someone switches it on again",
    "noticed": true
   },
   {
@@ -1488,6 +1648,11 @@
    "noticed": true
   },
   {
+   "mistake": "a cut-off text keeps the long one in memory",
+   "noticedBy": "what an app sends too much of does not stay in memory",
+   "noticed": true
+  },
+  {
    "mistake": "new keys are sent through a folder of someone else",
    "noticedBy": "the way to the part that searches > is never taken through a folder of someone else, who could read along there",
    "noticed": true
@@ -1498,23 +1663,18 @@
    "noticed": true
   },
   {
-   "mistake": "a cut-off text keeps the long one in memory",
-   "noticedBy": "what an app sends too much of does not stay in memory",
-   "noticed": true
-  },
-  {
    "mistake": "nobody learns that lines are missing",
    "noticedBy": "the start > goes on to take the lines of the others while the window takes none, and leaves some out in the end",
    "noticed": true
   },
   {
-   "mistake": "a socket that was tidied away stays away",
-   "noticedBy": "the way to the part that searches > is opened again after someone has tidied up the folder for temporary files",
+   "mistake": "every missing line is mentioned",
+   "noticedBy": "the start > says that lines are missing even if there is no further one",
    "noticed": true
   },
   {
-   "mistake": "every missing line is mentioned",
-   "noticedBy": "the start > says that lines are missing even if there is no further one",
+   "mistake": "a socket that was tidied away stays away",
+   "noticedBy": "the way to the part that searches > is opened again after someone has tidied up the folder for temporary files",
    "noticed": true
   },
   {
@@ -1528,8 +1688,8 @@
    "noticed": true
   },
   {
-   "mistake": "searches go on although the end of the stop was not stored",
-   "noticedBy": "the emergency stop > stays if its end cannot be written to the disk, also if the stop itself could not",
+   "mistake": "the worker opens its socket in a folder of someone else",
+   "noticedBy": "the way to the part that searches > is never taken through a folder of someone else, who could read along there",
    "noticed": true
   },
   {
@@ -1538,8 +1698,8 @@
    "noticed": true
   },
   {
-   "mistake": "the worker opens its socket in a folder of someone else",
-   "noticedBy": "the way to the part that searches > is never taken through a folder of someone else, who could read along there",
+   "mistake": "searches go on although the end of the stop was not stored",
+   "noticedBy": "the emergency stop > stays if its end cannot be written to the disk, also if the stop itself could not",
    "noticed": true
   },
   {
@@ -1570,6 +1730,11 @@
   {
    "mistake": "a new file that is as bad starts the counting again",
    "noticedBy": "waiting times > go on growing if a new file has the same problem again",
+   "noticed": true
+  },
+  {
+   "mistake": "no time limit",
+   "noticedBy": "a badly behaving app > that never answers or never finishes is given up in time",
    "noticed": true
   },
   {
@@ -1623,13 +1788,18 @@
    "noticed": true
   },
   {
+   "mistake": "files that vanish over weeks end the searches",
+   "noticedBy": "files that vanish > day by day are nothing special",
+   "noticed": true
+  },
+  {
    "mistake": "files that vanish between two checks are searched",
    "noticedBy": "files that vanish > are noticed right before a search, even if the last check still knew them",
    "noticed": true
   },
   {
-   "mistake": "no time limit",
-   "noticedBy": "a badly behaving app > that never answers or never finishes is given up in time",
+   "mistake": "a check that failed looks like no reason to wait",
+   "noticedBy": "files that vanish > are noticed right before a search, even if the last check still knew them",
    "noticed": true
   },
   {
@@ -1638,23 +1808,13 @@
    "noticed": true
   },
   {
-   "mistake": "files that vanish over weeks end the searches",
-   "noticedBy": "files that vanish > day by day are nothing special",
-   "noticed": true
-  },
-  {
-   "mistake": "the log can hold up a search after the last look at the stop",
-   "noticedBy": "the emergency stop > has nothing between it and the request, not even a line in the log",
-   "noticed": true
-  },
-  {
    "mistake": "a smaller step between two scores keeps the long waiting time",
    "noticedBy": "counting begins anew with every change of a profile that can make another release fit, but not with its name",
    "noticed": true
   },
   {
-   "mistake": "a check that failed looks like no reason to wait",
-   "noticedBy": "files that vanish > are noticed right before a search, even if the last check still knew them",
+   "mistake": "the log can hold up a search after the last look at the stop",
+   "noticedBy": "the emergency stop > has nothing between it and the request, not even a line in the log",
    "noticed": true
   },
   {
@@ -1718,13 +1878,13 @@
    "noticed": true
   },
   {
-   "mistake": "a new check does not end a break",
-   "noticedBy": "an app that cannot take a search > is looked at again as soon as its library was read again",
+   "mistake": "every open list has a limit of its own",
+   "noticedBy": "a Sonarr that keeps the lists of four series open > is stopped by one limit for all of them",
    "noticed": true
   },
   {
-   "mistake": "a disk that is missing is overlooked",
-   "noticedBy": "an app that cannot take a search > a folder that is gone: waits and says why",
+   "mistake": "a new check does not end a break",
+   "noticedBy": "an app that cannot take a search > is looked at again as soon as its library was read again",
    "noticed": true
   },
   {
@@ -1733,8 +1893,8 @@
    "noticed": true
   },
   {
-   "mistake": "disks are woken up before every search",
-   "noticedBy": "an app that cannot take a search > has to look at its disks once an hour at most, and again after a download was started",
+   "mistake": "a disk that is missing is overlooked",
+   "noticedBy": "an app that cannot take a search > a folder that is gone: waits and says why",
    "noticed": true
   },
   {
@@ -1743,8 +1903,8 @@
    "noticed": true
   },
   {
-   "mistake": "what is still to come needs no space",
-   "noticedBy": "an app that cannot take a search > a queue that will fill the disk: waits and says why",
+   "mistake": "disks are woken up before every search",
+   "noticedBy": "an app that cannot take a search > has to look at its disks once an hour at most, and again after a download was started",
    "noticed": true
   },
   {
@@ -1755,6 +1915,11 @@
   {
    "mistake": "the disk of the outer folder counts for the inner one",
    "noticedBy": "something lies in the innermost folder that contains it",
+   "noticed": true
+  },
+  {
+   "mistake": "what is still to come needs no space",
+   "noticedBy": "an app that cannot take a search > a queue that will fill the disk: waits and says why",
    "noticed": true
   },
   {
@@ -1773,13 +1938,13 @@
    "noticed": true
   },
   {
-   "mistake": "a folder without end fills the memory",
-   "noticedBy": "a folder may name many things that the app does not know, but not without end",
+   "mistake": "with a wrong clock, the program forgets what it has searched",
+   "noticedBy": "a clock > that is years ahead for an hour does not make the program forget what it has done",
    "noticed": true
   },
   {
-   "mistake": "with a wrong clock, the program forgets what it has searched",
-   "noticedBy": "a clock > that is years ahead for an hour does not make the program forget what it has done",
+   "mistake": "a folder without end fills the memory",
+   "noticedBy": "a folder may name many things that the app does not know, but not without end",
    "noticed": true
   },
   {
@@ -1798,18 +1963,8 @@
    "noticed": true
   },
   {
-   "mistake": "an app that names other downloads every time fills the disk",
-   "noticedBy": "what an app calls queued cannot fill the disk either",
-   "noticed": true
-  },
-  {
    "mistake": "a search goes out although it cannot be noted",
    "noticedBy": "a disk that is full > ends the searches before they are sent, and the app is not to blame",
-   "noticed": true
-  },
-  {
-   "mistake": "a search whose answer got lost is sent again",
-   "noticedBy": "whatever an app answers to a search > nothing at all: unknown",
    "noticed": true
   },
   {
@@ -1820,6 +1975,16 @@
   {
    "mistake": "without space on the disk, no connection can be deleted",
    "noticedBy": "a connection > is deleted even if there is no space to write the file anew",
+   "noticed": true
+  },
+  {
+   "mistake": "an app that names other downloads every time fills the disk",
+   "noticedBy": "what an app calls queued cannot fill the disk either",
+   "noticed": true
+  },
+  {
+   "mistake": "a search whose answer got lost is sent again",
+   "noticedBy": "whatever an app answers to a search > nothing at all: unknown",
    "noticed": true
   },
   {
@@ -1843,13 +2008,18 @@
    "noticed": true
   },
   {
-   "mistake": "every open list has a limit of its own",
-   "noticedBy": "a Sonarr that keeps the lists of four series open > is stopped by one limit for all of them",
+   "mistake": "a late part of a list with another filter starts the new one again",
+   "noticedBy": "a late part of a list with another filter does not start the new one again",
    "noticed": true
   },
   {
-   "mistake": "a late part of a list with another filter starts the new one again",
-   "noticedBy": "a late part of a list with another filter does not start the new one again",
+   "mistake": "a stop that did not get through looks as if it had",
+   "noticedBy": "beside the menu > the stop is there even if nobody knows what is going on, and says whether it got through",
+   "noticed": true
+  },
+  {
+   "mistake": "a page of a proxy counts as an answer",
+   "noticedBy": "beside the menu > a logout that did not work does not look like one",
    "noticed": true
   },
   {
@@ -1868,16 +2038,6 @@
    "noticed": true
   },
   {
-   "mistake": "a stop that did not get through looks as if it had",
-   "noticedBy": "beside the menu > the stop is there even if nobody knows what is going on, and says whether it got through",
-   "noticed": true
-  },
-  {
-   "mistake": "a page of a proxy counts as an answer",
-   "noticedBy": "beside the menu > a logout that did not work does not look like one",
-   "noticed": true
-  },
-  {
    "mistake": "an error of a proxy is shown as undefined",
    "noticedBy": "beside the menu > an error of a proxy is put into words as well",
    "noticed": true
@@ -1893,8 +2053,8 @@
    "noticed": true
   },
   {
-   "mistake": "a late refresh throws a longer list back",
-   "noticedBy": "the program > the next part of a list always fits behind the ones before",
+   "mistake": "a full window holds up both processes after a while",
+   "noticedBy": "the start > goes on to take the lines of the others while the window takes none, and leaves some out in the end",
    "noticed": true
   },
   {
@@ -1913,8 +2073,8 @@
    "noticed": true
   },
   {
-   "mistake": "what went wrong is lost if the page was filled in the meantime",
-   "noticedBy": "what went wrong stays beside its button, although the page looks again by itself",
+   "mistake": "a late refresh throws a longer list back",
+   "noticedBy": "the program > the next part of a list always fits behind the ones before",
    "noticed": true
   },
   {
@@ -1923,18 +2083,8 @@
    "noticed": true
   },
   {
-   "mistake": "a failed logout looks like a logout",
-   "noticedBy": "beside the menu > a logout that did not work does not look like one",
-   "noticed": true
-  },
-  {
    "mistake": "nobody is asked about the recycling bin",
    "noticedBy": "on the page > nobody switches the searches on without the password, or without knowing about the recycling bin",
-   "noticed": true
-  },
-  {
-   "mistake": "a longer list keeps its old dates after a new start",
-   "noticedBy": "on the page > the plan says why something waits, and offers a way to shorten that",
    "noticed": true
   },
   {
@@ -1943,13 +2093,18 @@
    "noticed": true
   },
   {
-   "mistake": "an overview that could not be loaded gives up",
-   "noticedBy": "the overview looks again by itself, whatever it shows",
+   "mistake": "what went wrong is lost if the page was filled in the meantime",
+   "noticedBy": "what went wrong stays beside its button, although the page looks again by itself",
    "noticed": true
   },
   {
-   "mistake": "a full window holds up both processes after a while",
-   "noticedBy": "the start > goes on to take the lines of the others while the window takes none, and leaves some out in the end",
+   "mistake": "a failed logout looks like a logout",
+   "noticedBy": "beside the menu > a logout that did not work does not look like one",
+   "noticed": true
+  },
+  {
+   "mistake": "an overview that could not be loaded gives up",
+   "noticedBy": "the overview looks again by itself, whatever it shows",
    "noticed": true
   },
   {
@@ -1958,13 +2113,13 @@
    "noticed": true
   },
   {
-   "mistake": "a refresh throws the focus back to the top",
-   "noticedBy": "the program > a running check moves neither the focus nor anything else, unless something is new",
+   "mistake": "a longer list keeps its old dates after a new start",
+   "noticedBy": "on the page > the plan says why something waits, and offers a way to shorten that",
    "noticed": true
   },
   {
-   "mistake": "every check starts the lists again",
-   "noticedBy": "all pages of a list have the same mark, until the list itself is another one",
+   "mistake": "a refresh throws the focus back to the top",
+   "noticedBy": "the program > a running check moves neither the focus nor anything else, unless something is new",
    "noticed": true
   },
   {
@@ -1973,23 +2128,8 @@
    "noticed": true
   },
   {
-   "mistake": "a changed form still says that it is saved",
-   "noticedBy": "the program > nothing looks saved that is not",
-   "noticed": true
-  },
-  {
-   "mistake": "a window closes while something is being sent",
-   "noticedBy": "the program > while something is being sent, its window stays, and closing it by force means cancel",
-   "noticed": true
-  },
-  {
    "mistake": "the first connection does not show up",
    "noticedBy": "the program > shows the first connection and its result without another click",
-   "noticed": true
-  },
-  {
-   "mistake": "a new password signs out this device as well",
-   "noticedBy": "the program > a new password signs this device in again and all copies of its login out",
    "noticed": true
   },
   {
@@ -1998,13 +2138,193 @@
    "noticed": true
   },
   {
+   "mistake": "a changed form still says that it is saved",
+   "noticedBy": "the program > nothing looks saved that is not",
+   "noticed": true
+  },
+  {
+   "mistake": "every check starts the lists again",
+   "noticedBy": "all pages of a list have the same mark, until the list itself is another one",
+   "noticed": true
+  },
+  {
+   "mistake": "a container runs as root",
+   "noticedBy": "a container > has the role of its user and of nobody else",
+   "noticed": true
+  },
+  {
+   "mistake": "page and worker are the same user",
+   "noticedBy": "a container > has the role of its user and of nobody else",
+   "noticed": true
+  },
+  {
    "mistake": "a page stays on \"no result yet\"",
    "noticedBy": "the program > claims no result before there is one, and shows it as soon as it is there",
    "noticed": true
   },
   {
+   "mistake": "an empty field in Unraid stops the start",
+   "noticedBy": "a container > has fixed places, and takes only the settings that belong to its role",
+   "noticed": true
+  },
+  {
+   "mistake": "the page may have the secret",
+   "noticedBy": "a container > does not start without its folders, and the page not with the secret",
+   "noticed": true
+  },
+  {
+   "mistake": "data without a folder on the server is lost",
+   "noticedBy": "a container > does not start without its folders, and the page not with the secret",
+   "noticed": true
+  },
+  {
+   "mistake": "a file system that can be written counts as protected",
+   "noticedBy": "a container > says which of its protections are missing",
+   "noticed": true
+  },
+  {
+   "mistake": "a window closes while something is being sent",
+   "noticedBy": "the program > while something is being sent, its window stays, and closing it by force means cancel",
+   "noticed": true
+  },
+  {
+   "mistake": "a missing no-new-privileges goes unnoticed",
+   "noticedBy": "a container > says which of its protections are missing",
+   "noticed": true
+  },
+  {
+   "mistake": "files of others stop the start",
+   "noticedBy": "a container > starts with a new folder, whatever its rights, as long as it is its own",
+   "noticed": true
+  },
+  {
+   "mistake": "the repair gives the folder to the wrong one",
+   "noticedBy": "a container > names the command for a folder that Unraid or Docker has created",
+   "noticed": true
+  },
+  {
+   "mistake": "a database that was open is used again",
+   "noticedBy": "a container > stops at every single file and folder that others can open, and says what that may have meant",
+   "noticed": true
+  },
+  {
+   "mistake": "nobody is told that others could read the data",
+   "noticedBy": "a container > stops at every single file and folder that others can open, and says what that may have meant",
+   "noticed": true
+  },
+  {
+   "mistake": "a worker that is gone counts as healthy",
+   "noticedBy": "a container > is told apart from one that does not answer",
+   "noticed": true
+  },
+  {
+   "mistake": "the repair takes over a folder with foreign things",
+   "noticedBy": "a container > takes a folder with foreign things in it for the wrong one, and offers no command",
+   "noticed": true
+  },
+  {
+   "mistake": "a folder that shows nothing counts as new",
+   "noticedBy": "a container > does not call a folder new if it cannot look into it",
+   "noticed": true
+  },
+  {
+   "mistake": "a new password signs out this device as well",
+   "noticedBy": "the program > a new password signs this device in again and all copies of its login out",
+   "noticed": true
+  },
+  {
+   "mistake": "a way that is closed to the page counts as open",
+   "noticedBy": "a container > of the worker ends if the page and its emergency stop could no longer get through",
+   "noticed": true
+  },
+  {
+   "mistake": "a container starts with any word",
+   "noticedBy": "a container > refuses to start with anything but its few words",
+   "noticed": true
+  },
+  {
+   "mistake": "the page trusts a folder of its own",
+   "noticedBy": "page and worker as two users > meet in the folder of the worker, and in no other",
+   "noticed": true
+  },
+  {
+   "mistake": "the worker starts in a folder of someone else",
+   "noticedBy": "page and worker as two users > the worker opens no socket in a folder of someone else, not even at the start",
+   "noticed": true
+  },
+  {
+   "mistake": "the emergency stop needs the same version",
+   "noticedBy": "page and worker as two users > with different versions, only the emergency stop goes through, both ways round",
+   "noticed": true
+  },
+  {
+   "mistake": "a second worker takes over the socket",
+   "noticedBy": "two workers with one socket > are impossible: the second one does not start, and the first one keeps its socket",
+   "noticed": true
+  },
+  {
+   "mistake": "a proxy makes the page look ill",
+   "noticedBy": "a container > is told apart from one that does not answer",
+   "noticed": true
+  },
+  {
+   "mistake": "a worker cannot start again after a crash",
+   "noticedBy": "two workers with one socket > one that hangs or hangs up counts as well, one that has crashed does not",
+   "noticed": true
+  },
+  {
+   "mistake": "the image is built on any Bun",
+   "noticedBy": "the image > is built on a fixed Bun, the one that all tests use",
+   "noticed": true
+  },
+  {
+   "mistake": "a program goes on after a failed check",
+   "noticedBy": "a container > ends as soon as a check fails while it is running, and only once",
+   "noticed": true
+  },
+  {
+   "mistake": "the image contains whatever lies around",
+   "noticedBy": "the image > contains only the program, belongs to root and never runs as root",
+   "noticed": true
+  },
+  {
+   "mistake": "everyone can open the volume of the secret",
+   "noticedBy": "the image > prepares the two volumes for the worker",
+   "noticed": true
+  },
+  {
+   "mistake": "compose.yaml forgets a protection",
+   "noticedBy": "the protections of a container > are all in compose.yaml",
+   "noticed": true
+  },
+  {
+   "mistake": "a template forgets a protection",
+   "noticedBy": "the protections of a container > are all in the templates for Unraid",
+   "noticed": true
+  },
+  {
+   "mistake": "a failed check of the image does not block the merge",
+   "noticedBy": "no check can fail without blocking the merge",
+   "noticed": true
+  },
+  {
+   "mistake": "any result counts as passed",
+   "noticedBy": "no check can fail without blocking the merge",
+   "noticed": true
+  },
+  {
+   "mistake": "an image is published without a person",
+   "noticedBy": "only one job may publish an image, and it waits for the checks and for a person",
+   "noticed": true
+  },
+  {
    "mistake": "a list goes on with the days of other settings",
    "noticedBy": "the program > the next part of a list always fits behind the ones before",
+   "noticed": true
+  },
+  {
+   "mistake": "a worker that nobody can stop any more goes on",
+   "noticedBy": "two workers with one socket > if it happens all the same, the one that nobody can stop any more ends itself",
    "noticed": true
   }
  ]

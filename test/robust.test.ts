@@ -57,7 +57,7 @@ test('every name and address that the input accepts also fits into the answers',
 
 test('an answer that does not fit is a mistake in here: the log names the field, never the value', async () => {
   const handlers = { 'connections.delete': () => ({ name: 'secret\nvalue' }) } as unknown as Parameters<typeof execute>[0];
-  const failed = await execute(handlers, { command: 'connections.delete', input: { id: 'c-1' } }).catch((error) => error);
+  const failed = await execute(handlers, { command: 'connections.delete', input: { id: 'c-1' } }, true).catch((error) => error);
   expect(failed).not.toBeInstanceOf(Invalid);
   expect(String(failed)).toContain('connections.delete.name');
   expect(String(failed)).not.toContain('secret');

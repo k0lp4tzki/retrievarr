@@ -1,13 +1,14 @@
 {
  "mainSession": {
   "start": "2026-12-25T20:34:48.345Z",
-  "end": "2026-12-26T23:29:59.415Z",
-  "runtimeMs": 47417062,
-  "thinkingMs": 11277887,
+  "end": "2026-12-27T10:27:27.170Z",
+  "runtimeMs": 52978012,
+  "thinkingMs": 11737097,
   "thinkingMsPerPart": {
    "Concept": 114570,
    "Version 0.1": 4520200,
-   "Version 0.2": 6643117
+   "Version 0.2": 6692499,
+   "Version 0.3": 409828
   },
   "levels": [
    {
@@ -37,15 +38,15 @@
    {
     "level": "medium",
     "from": "2026-12-26T23:10:34.353Z",
-    "to": "2026-12-26T23:29:59.415Z",
-    "answers": 18
+    "to": "2026-12-27T10:27:27.170Z",
+    "answers": 197
    }
   ],
-  "answers": 1294,
-  "toolCalls": 2067,
-  "thinkingTokens": 1309292,
-  "outputTokens": 2953754,
-  "inputTokens": 359531733,
+  "answers": 1473,
+  "toolCalls": 2321,
+  "thinkingTokens": 1358222,
+  "outputTokens": 3183627,
+  "inputTokens": 405378309,
   "periods": [
    [
     "2026-12-25T20:34:48.345Z",
@@ -220,16 +221,112 @@
     "2026-12-26T23:11:09.237Z"
    ],
    [
-    "2026-12-26T23:16:38.651Z",
-    "2026-12-26T23:21:40.631Z"
+    "2026-12-26T23:12:03.054Z",
+    "2026-12-26T23:31:20.984Z"
    ],
    [
-    "2026-12-26T23:21:49.316Z",
-    "2026-12-26T23:21:55.173Z"
+    "2026-12-26T23:35:49.249Z",
+    "2026-12-26T23:36:06.373Z"
    ],
    [
-    "2026-12-26T23:28:48.430Z",
-    "2026-12-26T23:29:59.415Z"
+    "2026-12-26T23:43:25.217Z",
+    "2026-12-26T23:44:03.789Z"
+   ],
+   [
+    "2026-12-26T23:44:49.908Z",
+    "2026-12-26T23:45:46.061Z"
+   ],
+   [
+    "2026-12-26T23:47:25.582Z",
+    "2026-12-26T23:48:05.509Z"
+   ],
+   [
+    "2026-12-26T23:49:04.321Z",
+    "2026-12-26T23:49:19.499Z"
+   ],
+   [
+    "2026-12-26T23:54:19.856Z",
+    "2026-12-26T23:54:55.732Z"
+   ],
+   [
+    "2026-12-26T23:55:52.500Z",
+    "2026-12-26T23:57:04.849Z"
+   ],
+   [
+    "2026-12-26T23:59:12.903Z",
+    "2026-12-26T23:59:21.568Z"
+   ],
+   [
+    "2026-12-27T08:03:06.631Z",
+    "2026-12-27T08:04:04.128Z"
+   ],
+   [
+    "2026-12-27T08:08:05.405Z",
+    "2026-12-27T08:09:12.276Z"
+   ],
+   [
+    "2026-12-27T08:09:53.879Z",
+    "2026-12-27T08:10:10.717Z"
+   ],
+   [
+    "2026-12-27T08:11:23.556Z",
+    "2026-12-27T08:12:45.396Z"
+   ],
+   [
+    "2026-12-27T08:13:21.572Z",
+    "2026-12-27T08:14:09.142Z"
+   ],
+   [
+    "2026-12-27T08:14:34.511Z",
+    "2026-12-27T08:14:59.319Z"
+   ],
+   [
+    "2026-12-27T08:19:27.967Z",
+    "2026-12-27T08:19:38.695Z"
+   ],
+   [
+    "2026-12-27T08:21:39.964Z",
+    "2026-12-27T08:30:09.191Z"
+   ],
+   [
+    "2026-12-27T08:39:38.138Z",
+    "2026-12-27T09:00:03.312Z"
+   ],
+   [
+    "2026-12-27T09:02:11.382Z",
+    "2026-12-27T09:27:11.875Z"
+   ],
+   [
+    "2026-12-27T09:36:03.413Z",
+    "2026-12-27T09:39:14.199Z"
+   ],
+   [
+    "2026-12-27T09:43:17.590Z",
+    "2026-12-27T09:45:48.892Z"
+   ],
+   [
+    "2026-12-27T09:51:12.937Z",
+    "2026-12-27T09:51:39.042Z"
+   ],
+   [
+    "2026-12-27T09:54:41.770Z",
+    "2026-12-27T09:59:15.954Z"
+   ],
+   [
+    "2026-12-27T10:08:10.172Z",
+    "2026-12-27T10:09:49.937Z"
+   ],
+   [
+    "2026-12-27T10:11:20.225Z",
+    "2026-12-27T10:11:54.536Z"
+   ],
+   [
+    "2026-12-27T10:15:54.569Z",
+    "2026-12-27T10:18:47.376Z"
+   ],
+   [
+    "2026-12-27T10:27:19.478Z",
+    "2026-12-27T10:27:27.170Z"
    ]
   ]
  },
@@ -1748,6 +1845,366 @@
    "thinkingTokens": 31,
    "outputTokens": 987,
    "inputTokens": 147438
+  },
+  {
+   "round": "Research: images, containers and publishing",
+   "agent": "research:image",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:13:59.485Z",
+   "end": "2026-12-27T08:17:21.497Z",
+   "runtimeMs": 202012,
+   "thinkingMs": 9713,
+   "answers": 8,
+   "toolCalls": 71,
+   "thinkingTokens": 901,
+   "outputTokens": 18653,
+   "inputTokens": 801528
+  },
+  {
+   "round": "Research: images, containers and publishing",
+   "agent": "research:runtime",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:14:00.852Z",
+   "end": "2026-12-27T08:17:12.095Z",
+   "runtimeMs": 191243,
+   "thinkingMs": 10648,
+   "answers": 7,
+   "toolCalls": 76,
+   "thinkingTokens": 1185,
+   "outputTokens": 18731,
+   "inputTokens": 683709
+  },
+  {
+   "round": "Research: images, containers and publishing",
+   "agent": "research:supply",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:14:00.859Z",
+   "end": "2026-12-27T08:16:59.573Z",
+   "runtimeMs": 178714,
+   "thinkingMs": 6138,
+   "answers": 7,
+   "toolCalls": 68,
+   "thinkingTokens": 572,
+   "outputTokens": 17863,
+   "inputTokens": 677836
+  },
+  {
+   "round": "Research: images, containers and publishing",
+   "agent": "Verify: Supply chain",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:16:59.659Z",
+   "end": "2026-12-27T08:19:27.820Z",
+   "runtimeMs": 148161,
+   "thinkingMs": 19725,
+   "answers": 6,
+   "toolCalls": 58,
+   "thinkingTokens": 2321,
+   "outputTokens": 15045,
+   "inputTokens": 594071
+  },
+  {
+   "round": "Research: images, containers and publishing",
+   "agent": "Verify: Containers at runtime",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:17:12.176Z",
+   "end": "2026-12-27T08:19:11.699Z",
+   "runtimeMs": 119523,
+   "thinkingMs": 19836,
+   "answers": 4,
+   "toolCalls": 50,
+   "thinkingTokens": 2206,
+   "outputTokens": 12577,
+   "inputTokens": 371907
+  },
+  {
+   "round": "Research: images, containers and publishing",
+   "agent": "Verify: The image",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:17:21.584Z",
+   "end": "2026-12-27T08:19:24.882Z",
+   "runtimeMs": 123298,
+   "thinkingMs": 9801,
+   "answers": 5,
+   "toolCalls": 52,
+   "thinkingTokens": 1095,
+   "outputTokens": 13052,
+   "inputTokens": 489232
+  },
+  {
+   "round": "Research: containers on Unraid",
+   "agent": "research:unraid",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:14:54.820Z",
+   "end": "2026-12-27T08:18:51.064Z",
+   "runtimeMs": 236244,
+   "thinkingMs": 5918,
+   "answers": 9,
+   "toolCalls": 90,
+   "thinkingTokens": 738,
+   "outputTokens": 21264,
+   "inputTokens": 967409
+  },
+  {
+   "round": "Research: containers on Unraid",
+   "agent": "Verify: Unraid",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:18:51.141Z",
+   "end": "2026-12-27T08:21:39.305Z",
+   "runtimeMs": 168164,
+   "thinkingMs": 22967,
+   "answers": 5,
+   "toolCalls": 66,
+   "thinkingTokens": 2521,
+   "outputTokens": 17170,
+   "inputTokens": 510000
+  },
+  {
+   "round": "Criticism of the design of the containers",
+   "agent": "Review: Separation",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:23:30.115Z",
+   "end": "2026-12-27T08:26:45.888Z",
+   "runtimeMs": 195773,
+   "thinkingMs": 108643,
+   "answers": 6,
+   "toolCalls": 17,
+   "thinkingTokens": 12042,
+   "outputTokens": 19476,
+   "inputTokens": 715178
+  },
+  {
+   "round": "Criticism of the design of the containers",
+   "agent": "Review: Operation",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:23:31.428Z",
+   "end": "2026-12-27T08:26:45.653Z",
+   "runtimeMs": 194225,
+   "thinkingMs": 87286,
+   "answers": 7,
+   "toolCalls": 26,
+   "thinkingTokens": 9775,
+   "outputTokens": 19264,
+   "inputTokens": 1153754
+  },
+  {
+   "round": "Criticism of the design of the containers",
+   "agent": "Review: Supply chain",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:23:31.433Z",
+   "end": "2026-12-27T08:26:07.246Z",
+   "runtimeMs": 155813,
+   "thinkingMs": 35633,
+   "answers": 7,
+   "toolCalls": 25,
+   "thinkingTokens": 3774,
+   "outputTokens": 13485,
+   "inputTokens": 786016
+  },
+  {
+   "round": "Criticism of the design of the containers",
+   "agent": "verify:supply",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:26:07.342Z",
+   "end": "2026-12-27T08:28:04.650Z",
+   "runtimeMs": 117308,
+   "thinkingMs": 38165,
+   "answers": 5,
+   "toolCalls": 17,
+   "thinkingTokens": 4114,
+   "outputTokens": 11249,
+   "inputTokens": 506993
+  },
+  {
+   "round": "Criticism of the design of the containers",
+   "agent": "verify:operation",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:26:45.729Z",
+   "end": "2026-12-27T08:29:01.588Z",
+   "runtimeMs": 135859,
+   "thinkingMs": 67941,
+   "answers": 5,
+   "toolCalls": 14,
+   "thinkingTokens": 7082,
+   "outputTokens": 14230,
+   "inputTokens": 624608
+  },
+  {
+   "round": "Criticism of the design of the containers",
+   "agent": "verify:separation",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:26:45.952Z",
+   "end": "2026-12-27T08:28:11.092Z",
+   "runtimeMs": 85140,
+   "thinkingMs": 41145,
+   "answers": 4,
+   "toolCalls": 10,
+   "thinkingTokens": 4258,
+   "outputTokens": 8601,
+   "inputTokens": 414537
+  },
+  {
+   "round": "Round 17: version 0.3 with its containers",
+   "agent": "Review: Program and checks",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:52:00.290Z",
+   "end": "2026-12-27T08:57:31.360Z",
+   "runtimeMs": 331070,
+   "thinkingMs": 107408,
+   "answers": 10,
+   "toolCalls": 24,
+   "thinkingTokens": 11742,
+   "outputTokens": 20855,
+   "inputTokens": 1270596
+  },
+  {
+   "round": "Round 17: version 0.3 with its containers",
+   "agent": "Review: On real Docker",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:52:04.085Z",
+   "end": "2026-12-27T09:00:40.870Z",
+   "runtimeMs": 516785,
+   "thinkingMs": 156437,
+   "answers": 11,
+   "toolCalls": 36,
+   "thinkingTokens": 17673,
+   "outputTokens": 28079,
+   "inputTokens": 1822731
+  },
+  {
+   "round": "Round 17: version 0.3 with its containers",
+   "agent": "Review: Workflows",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:52:04.089Z",
+   "end": "2026-12-27T08:57:28.176Z",
+   "runtimeMs": 324087,
+   "thinkingMs": 112742,
+   "answers": 10,
+   "toolCalls": 47,
+   "thinkingTokens": 12561,
+   "outputTokens": 24041,
+   "inputTokens": 1096569
+  },
+  {
+   "round": "Round 17: version 0.3 with its containers",
+   "agent": "verify:workflows",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:57:28.224Z",
+   "end": "2026-12-27T08:59:20.133Z",
+   "runtimeMs": 111909,
+   "thinkingMs": 25210,
+   "answers": 4,
+   "toolCalls": 11,
+   "thinkingTokens": 2867,
+   "outputTokens": 8771,
+   "inputTokens": 351179
+  },
+  {
+   "round": "Round 17: version 0.3 with its containers",
+   "agent": "verify:program",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T08:57:32.015Z",
+   "end": "2026-12-27T08:59:08.498Z",
+   "runtimeMs": 96483,
+   "thinkingMs": 32019,
+   "answers": 4,
+   "toolCalls": 6,
+   "thinkingTokens": 3525,
+   "outputTokens": 8597,
+   "inputTokens": 382773
+  },
+  {
+   "round": "Round 17: version 0.3 with its containers",
+   "agent": "verify:docker",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T09:00:40.964Z",
+   "end": "2026-12-27T09:02:11.215Z",
+   "runtimeMs": 90251,
+   "thinkingMs": 32742,
+   "answers": 5,
+   "toolCalls": 13,
+   "thinkingTokens": 3565,
+   "outputTokens": 7758,
+   "inputTokens": 481172
+  },
+  {
+   "round": "Round 18: corrections from round 17",
+   "agent": "Review: Corrections",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T09:04:59.362Z",
+   "end": "2026-12-27T09:09:26.667Z",
+   "runtimeMs": 267305,
+   "thinkingMs": 126309,
+   "answers": 8,
+   "toolCalls": 28,
+   "thinkingTokens": 14085,
+   "outputTokens": 20129,
+   "inputTokens": 1098486
+  },
+  {
+   "round": "Round 18: corrections from round 17",
+   "agent": "Review: Release and documents",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T09:04:59.365Z",
+   "end": "2026-12-27T09:09:29.209Z",
+   "runtimeMs": 269844,
+   "thinkingMs": 101066,
+   "answers": 9,
+   "toolCalls": 35,
+   "thinkingTokens": 11656,
+   "outputTokens": 22636,
+   "inputTokens": 1562221
+  },
+  {
+   "round": "Round 18: corrections from round 17",
+   "agent": "verify:corrections",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T09:09:26.736Z",
+   "end": "2026-12-27T09:10:04.931Z",
+   "runtimeMs": 38195,
+   "thinkingMs": 12198,
+   "answers": 3,
+   "toolCalls": 3,
+   "thinkingTokens": 1309,
+   "outputTokens": 3034,
+   "inputTokens": 236622
+  },
+  {
+   "round": "Round 18: corrections from round 17",
+   "agent": "verify:release-docs",
+   "model": "claude-opus-5-6",
+   "level": "medium",
+   "start": "2026-12-27T09:09:29.502Z",
+   "end": "2026-12-27T09:10:30.750Z",
+   "runtimeMs": 61248,
+   "thinkingMs": 13206,
+   "answers": 4,
+   "toolCalls": 8,
+   "thinkingTokens": 1469,
+   "outputTokens": 5249,
+   "inputTokens": 358655
   },
   {
    "round": "Logo: four drafts and a verdict",

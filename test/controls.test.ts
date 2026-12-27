@@ -72,7 +72,7 @@ describe('on the page', async () => {
     await direct('settings.set', { ...DEFAULT_SETTINGS, perHour: 4 });
     page.find('Notstopp').click();
     await page.until(() => sign().startsWith('Notstopp aktiv'));
-    await Bun.sleep(100);
+    await page.settled();
     // But someone may be typing here, so the page itself stays as it is.
     expect(page.input('perDay').value).toBe('60');
     expect(page.focus).toBe(page.find('Fortsetzen'));
@@ -113,7 +113,7 @@ describe('on the page', async () => {
     // Nobody is thrown back to the first page while searches go on.
     const shown = page.content.querySelectorAll('li').length;
     page.happen('visibilitychange');
-    await Bun.sleep(100);
+    await page.settled();
     expect(page.content.querySelectorAll('li').length).toBe(shown);
     page.find('Wartezeiten neu beginnen').click();
     expect(page.dialog.textContent).toContain('sieben Tage');

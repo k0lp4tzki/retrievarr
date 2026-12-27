@@ -82,7 +82,11 @@ describe('foreign text', () => {
 
 describe('connections to the outside', () => {
   test('exist in three places only', () => {
-    expect(where(/\bfetch\(/).sort()).toEqual(['src/web/public/shared.js', 'src/web/worker-client.ts', 'src/worker/arr.ts']);
+    const local = ['src/container.ts', 'src/worker/server.ts'];
+    expect(where(/\bfetch\(/).sort()).toEqual([...local, 'src/web/public/shared.js', 'src/web/worker-client.ts', 'src/worker/arr.ts'].sort());
+    // Two more only ask whether the program itself still answers: at its own port, or at the socket.
+    const asked = code.filter(({ name }) => local.includes(name)).flatMap(({ text }) => [...text.matchAll(/\bfetch\(([^,]*),( \{ unix: \w+,)?/g)].map((match) => `${match[1]}${match[2] ?? ''}`));
+    expect(asked.sort()).toEqual(["'http://worker/' { unix: path,", "'http://worker/' { unix: socket,", '`http://127.0.0.1:${port}/health`']);
     expect(where(/node:(?:http|https|net|tls|dgram|child_process)'|WebSocket|Bun\.(?:connect|udpSocket|\$)|sendBeacon|EventSource|XMLHttpRequest/).sort()).toEqual([
       'src/shared/address.ts',
       'src/shared/config.ts',
@@ -125,7 +129,7 @@ describe('connections to the outside', () => {
 
   test('name no foreign server anywhere in the program', () => {
     const addresses = code.flatMap(({ text }) => [...text.matchAll(/https?:\/\/([a-z0-9][a-z0-9.-]*)/gi)].map((match) => match[1]));
-    expect([...new Set(addresses)].sort()).toEqual(['retrievarr.example.org', 'worker']);
+    expect([...new Set(addresses)].sort()).toEqual(['127.0.0.1', 'IP-ADDRESS-OF-THE-SERVER', 'retrievarr.example.org', 'worker']);
   });
 });
 
@@ -153,6 +157,7 @@ describe('separation', () => {
       'RETRIEVARR_TRUSTED_PROXIES',
     ]);
     expect(where(/process\.env/).sort()).toEqual([
+      'src/container.ts',
       'src/reset-login.ts',
       'src/shared/guard.ts',
       'src/start.ts',

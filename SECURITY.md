@@ -11,4 +11,4 @@ It helps to include the version, the steps to reproduce it and what an attacker 
 
 Valid reports are never deleted. They are published after the fix, with your name if you wish.
 
-Which weaknesses are already known is listed in the [security concept](SECURITY-CONCEPT.md#11-state-of-version-02) under "Known limits".
+Which weaknesses are already known is listed in the [security concept](SECURITY-CONCEPT.md#11-state-of-version-03) under "Known limits".
