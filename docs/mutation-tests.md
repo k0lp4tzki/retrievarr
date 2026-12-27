@@ -2,7 +2,7 @@
 
 [← Start page](../README.md) · [All tests](tests.md)
 
-**463 of 463 built-in mistakes were noticed.**
+**464 of 464 built-in mistakes were noticed.**
 
 Three more mistakes can only be built in and checked on Linux. All of them were noticed there, [on GitHub](ci.md#the-second-upload):
 
@@ -28,8 +28,8 @@ On the left is the mistake, on the right the test that noticed it, both word for
 |  | Built-in mistake | Noticed by |
 |---|---|---|
 | ✅ | all commands open to everyone | without a login &gt; only the agreed addresses are marked as open |
-| ✅ | every address containing "login" is open | without a login &gt; every other address answers 401 and gives nothing away |
 | ✅ | cookie alone is enough | without a login &gt; half a login is no login |
+| ✅ | every address containing "login" is open | without a login &gt; every other address answers 401 and gives nothing away |
 | ✅ | malformed requests fill the log | malformed requests are refused without an error in the log |
 | ✅ | commands are open until there is an account | without a login &gt; and before there is an account, no command works either |
 | ✅ | event list open to everyone | without a login &gt; only the agreed addresses are marked as open |
@@ -74,8 +74,8 @@ On the left is the mistake, on the right the test that noticed it, both word for
 |  | Built-in mistake | Noticed by |
 |---|---|---|
 | ✅ | a login before a reset still counts | a limit &gt; knows an address by a login or the setup only, and not forever |
-| ✅ | a crowd at the door uses up the attempts of the owner | a limit &gt; counts only what was checked &gt; so a crowd at the door does not use up the attempts of the owner |
 | ✅ | a clock set right locks for years | a limit &gt; lasts minutes, even if the clock was wrong and is set right |
+| ✅ | a crowd at the door uses up the attempts of the owner | a limit &gt; counts only what was checked &gt; so a crowd at the door does not use up the attempts of the owner |
 | ✅ | old attempts hold up the login after a reset | a limit &gt; does not hold up the login after a reset, however often the old password was tried |
 | ✅ | strangers can block a password change | a limit &gt; for all strangers together does not lock out who signed in from there before |
 | ✅ | a lock for all strangers goes unnoticed | a limit &gt; for all strangers together does not lock out who signed in from there before |
@@ -98,8 +98,8 @@ On the left is the mistake, on the right the test that noticed it, both word for
 |---|---|---|
 | ✅ | sessions are stored readably | sessions &gt; neither half of the login is stored readably |
 | ✅ | a new password leaves other sessions open | sessions &gt; changing the password needs the old one and ends all other sessions, a stolen copy of this one included |
-| ✅ | broken-off requests fill the log | events also go to the log, which nobody can fill or empty through the page |
 | ✅ | unused sessions stay open | sessions &gt; end after a day without use, and after a week in any case |
+| ✅ | broken-off requests fill the log | events also go to the log, which nobody can fill or empty through the page |
 | ✅ | events only stand in the list | events also go to the log, which nobody can fill or empty through the page |
 | ✅ | a flood pushes out other events | a flood of one kind of event does not push out the others |
 | ✅ | planted cookies lock the user out | sessions &gt; planted cookies from another program do not lock the user out |
@@ -150,18 +150,18 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | a variable of the system turns off the check of certificates | Radarr and Sonarr &gt; get the key only with a valid certificate, whatever a variable of the system says |
 | ✅ | one more readable path | Radarr and Sonarr &gt; are only read by a check, and only at the agreed addresses |
 | ✅ | a list may end early | a badly behaving app &gt; gets the same reading as from the standard parser, wherever its answer is cut |
-| ✅ | no size limit | a badly behaving app &gt; that sends without end is cut off |
 | ✅ | items are only looked at in the end | a badly behaving app &gt; that sends without end is cut off |
-| ✅ | a deleted connection is still being read | a check &gt; ends at once when the connection is deleted |
+| ✅ | no size limit | a badly behaving app &gt; that sends without end is cut off |
 | ✅ | an app that hangs holds up the check of the others | a badly behaving app &gt; does not hold up the page or the other app |
+| ✅ | a deleted connection is still being read | a check &gt; ends at once when the connection is deleted |
 | ✅ | a check may take forever | a check &gt; of an app that answers just quickly enough every time does not go on forever |
 | ✅ | names are not looked up | addresses &gt; cannot be disguised by another notation or by a name |
 | ✅ | writing to the apps | Radarr and Sonarr &gt; are only read by a check, and only at the agreed addresses |
 | ✅ | a bracket within a text cuts an item | Radarr and Sonarr &gt; are only read by a check, and only at the agreed addresses |
 | ✅ | compressed answers are unpacked | a badly behaving app &gt; that sends a tiny file which unpacks to 50 MB is not unpacked |
 | ✅ | the time for a check starts anew with every answer | a check &gt; of an app that answers just quickly enough every time does not go on forever |
-| ✅ | a failed check goes on in the background | a check &gt; asks for nothing more after the first failure |
 | ✅ | one endless item fills the memory | a badly behaving app &gt; that sends without end is cut off |
+| ✅ | a failed check goes on in the background | a check &gt; asks for nothing more after the first failure |
 | ✅ | a huge library breaks a page | absurd values from an app break no page |
 | ✅ | special addresses are allowed | addresses &gt; of cloud credential services and special ranges are never contacted |
 | ✅ | no time limit | a badly behaving app &gt; that never answers or never finishes is given up in time |
@@ -202,20 +202,20 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | a new address keeps the old key | a stolen login &gt; cannot redirect a stored key to another server |
 | ✅ | keys are stored readably | API keys &gt; do not appear in any answer, header, log line or file, whatever is called |
 | ✅ | paths from the library are passed on | API keys &gt; neither do paths and file names from the library |
-| ✅ | unlimited attempts to find open ports | a failed connection &gt; can only happen ten times in ten minutes, even if other attempts work |
 | ✅ | the secret is read by its name | the encryption &gt; judges and reads the file it has opened, even if someone exchanges it meanwhile |
+| ✅ | unlimited attempts to find open ports | a failed connection &gt; can only happen ten times in ten minutes, even if other attempts work |
 | ✅ | failed connections go unnoticed | a failed connection &gt; always gives the same answer, so it cannot be used to look around in the network |
 | ✅ | the own key is accepted as a name | API keys &gt; are refused in every other field, because names and addresses are stored as they are |
 | ✅ | a stored key can be found out bit by bit | a stolen login &gt; cannot find out a stored key bit by bit |
 | ✅ | other keys are accepted as a name | API keys &gt; are refused in every other field, because names and addresses are stored as they are |
 | ✅ | a blank hides a key in the address | API keys &gt; are refused in every other field, because names and addresses are stored as they are |
-| ✅ | a deleted connection stays in a side file | a deleted connection and a replaced key are gone from the files at once |
 | ✅ | a key stays because another program is reading the file | a key can be deleted while another program is reading the file |
+| ✅ | a deleted connection stays in a side file | a deleted connection and a replaced key are gone from the files at once |
 | ✅ | a folder is taken for the secret | the encryption &gt; refuses a weak secret, and a folder in place of the file |
 | ✅ | an answer contains a key | API keys &gt; do not appear in any answer, header, log line or file, whatever is called |
 | ✅ | redirects are followed | a stolen login &gt; an app that answers with a redirect does not get the key forwarded |
-| ✅ | failures reveal what runs at an address | a failed connection &gt; always gives the same answer, so it cannot be used to look around in the network |
 | ✅ | keys are not bound to the address | a stolen login &gt; changing the address in the database does not help either |
+| ✅ | failures reveal what runs at an address | a failed connection &gt; always gives the same answer, so it cannot be used to look around in the network |
 | ✅ | the secret is judged by its name | the encryption &gt; judges and reads the file it has opened, even if someone exchanges it meanwhile |
 | ✅ | own successes allow further attempts | a failed connection &gt; can only happen ten times in ten minutes, even if other attempts work |
 
@@ -228,8 +228,8 @@ On the left is the mistake, on the right the test that noticed it, both word for
 |---|---|---|
 | ✅ | locked profiles are searched | sorting by the rules of the profile &gt; without upgrades in the profile, only missing items count |
 | ✅ | two languages of one track count as two tracks | stored language and audio track &gt; a track that the app leaves out for lack of a language is noticed by the number of tracks |
-| ✅ | old versions with incomplete answers are accepted | the app behind an address &gt; must not be too old, because old versions leave out files without saying so |
 | ✅ | texts that nobody needs fill the memory | stored language and audio track &gt; a track that the app leaves out for lack of a language is noticed by the number of tracks |
+| ✅ | old versions with incomplete answers are accepted | the app behind an address &gt; must not be too old, because old versions leave out files without saying so |
 | ✅ | one unusual score hides the whole app | every score that fits into the apps is accepted, because some use the largest one as "never enough" |
 | ✅ | nobody notices that an episode of a season is not monitored | Sonarr &gt; a season with an episode that is not monitored is marked, because Sonarr turns down every pack of it |
 | ✅ | an episode whose file vanishes while reading is forgotten | Sonarr &gt; a season with an episode that is not monitored is marked, because Sonarr turns down every pack of it |
@@ -311,21 +311,21 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | a check in the middle of a loss splits it into two harmless ones | files that vanish &gt; are counted over a whole day, because an app notices a missing disk one title after the other |
 | ✅ | a movie that is no longer monitored is searched | right before a search, the item is read again &gt; and one that is no longer monitored is left out |
 | ✅ | after a day, a loss that nobody has looked at is forgotten | files that vanish &gt; are counted over a whole day, because an app notices a missing disk one title after the other |
-| ✅ | a library that was read long ago is good enough | an app that cannot take a search &gt; or was not read for a day is not searched |
-| ✅ | to start the waiting times anew means to search at once | the waiting times &gt; started anew do not mean that something is searched at once, even if the app has not noted its search |
 | ✅ | every search has the same reason | a search &gt; takes turns with those for other reasons, in the agreed shares and also over a restart |
-| ✅ | a download client that does not answer is overlooked | an app that cannot take a search &gt; all clients blocked: waits and says why |
+| ✅ | to start the waiting times anew means to search at once | the waiting times &gt; started anew do not mean that something is searched at once, even if the app has not noted its search |
+| ✅ | a library that was read long ago is good enough | an app that cannot take a search &gt; or was not read for a day is not searched |
 | ✅ | own downloads that are stuck do not count | an app that cannot take a search &gt; takes no more once the downloads started from here fill the queue, also if they are paused |
+| ✅ | a download client that does not answer is overlooked | an app that cannot take a search &gt; all clients blocked: waits and says why |
 | ✅ | it is overlooked that no indexer may be asked | an app that cannot take a search &gt; no indexer to search: waits and says why |
-| ✅ | disks are woken up although nobody wants that | an app that cannot take a search &gt; is asked about its folders only if the rest is fine, and never with the limit 0 |
-| ✅ | a check during a step counts as seen | an app that cannot take a search &gt; is looked at again soon if its library was read while it was just answering |
-| ✅ | the search of someone else is overlooked | an app that cannot take a search &gt; a search by someone else: waits and says why |
-| ✅ | an app that does not answer is asked again and again | an app that cannot take a search &gt; says why if it does not answer, and is tried again later |
-| ✅ | more vanished files are accepted than anyone has seen | files that vanish &gt; are accepted only as many as someone has seen |
 | ✅ | after a restart, nobody knows what was being loaded | what stands in the queue of the app &gt; is known again after a restart, even if the app has forgotten it |
-| ✅ | a full disk is overlooked | an app that cannot take a search &gt; a full disk: waits and says why |
+| ✅ | disks are woken up although nobody wants that | an app that cannot take a search &gt; is asked about its folders only if the rest is fine, and never with the limit 0 |
+| ✅ | an app that does not answer is asked again and again | an app that cannot take a search &gt; says why if it does not answer, and is tried again later |
+| ✅ | the search of someone else is overlooked | an app that cannot take a search &gt; a search by someone else: waits and says why |
+| ✅ | a check during a step counts as seen | an app that cannot take a search &gt; is looked at again soon if its library was read while it was just answering |
+| ✅ | more vanished files are accepted than anyone has seen | files that vanish &gt; are accepted only as many as someone has seen |
 | ✅ | vanished files go unnoticed in the dry run | files that vanish &gt; are noticed in the dry run as well |
 | ✅ | a missing disk makes everything load again | files that vanish &gt; all at once end the searches until they are back |
+| ✅ | a full disk is overlooked | an app that cannot take a search &gt; a full disk: waits and says why |
 | ✅ | a download that was just started takes no space | an app that cannot take a search &gt; has to look at its disks once an hour at most, and again after a download was started |
 | ✅ | unknown space counts as enough | an app that cannot take a search &gt; space of which nothing is known: waits and says why |
 | ✅ | without an indexer, the waiting time grows | a search &gt; that no indexer has seen is named as such, and makes nobody wait longer the next time |
@@ -349,31 +349,31 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | files that vanish between two checks are searched | files that vanish &gt; are noticed right before a search, even if the last check still knew them |
 | ✅ | files that vanish over weeks end the searches | files that vanish &gt; day by day are nothing special |
 | ✅ | a check that failed looks like no reason to wait | files that vanish &gt; are noticed right before a search, even if the last check still knew them |
-| ✅ | a restart in the middle of a loss forgets its first half | files that vanish &gt; are counted over a whole day, because an app notices a missing disk one title after the other |
 | ✅ | the log can hold up a search after the last look at the stop | the emergency stop &gt; has nothing between it and the request, not even a line in the log |
+| ✅ | a restart in the middle of a loss forgets its first half | files that vanish &gt; are counted over a whole day, because an app notices a missing disk one title after the other |
 | ✅ | nothing is read again before its search | right before a search, the item is read again &gt; and one that is no longer monitored is left out |
 | ✅ | a series that is no longer monitored is searched | right before a search, the item is read again &gt; and in Sonarr, series and episode both have to be monitored |
 | ✅ | to start the waiting times anew changes nothing | the waiting times &gt; can be started anew, and then a week is enough again |
-| ✅ | what is being loaded is searched | what stands in the queue of the app &gt; is left alone, and for a week after that |
 | ✅ | the queue has no limit | an app that cannot take a search &gt; a full queue: waits and says why |
+| ✅ | what is being loaded is searched | what stands in the queue of the app &gt; is left alone, and for a week after that |
 | ✅ | a download of unknown episodes is overlooked | what stands in the queue of the app &gt; can be any episode, if Sonarr does not know more than the series |
 | ✅ | forgotten downloads of others end all searches | an app that cannot take a search &gt; a hundred paused downloads of others: goes on |
 | ✅ | a missing download client is overlooked | an app that cannot take a search &gt; no download client: waits and says why |
-| ✅ | indexers that do not answer are overlooked | an app that cannot take a search &gt; all indexers down: waits and says why |
 | ✅ | one full disk ends the searches for all of them | an app that cannot take a search &gt; for one folder is still searched for the others, and says which one is left out |
-| ✅ | a finding that does not matter ends all searches | an app that cannot take a search &gt; no search by hand: goes on |
+| ✅ | indexers that do not answer are overlooked | an app that cannot take a search &gt; all indexers down: waits and says why |
 | ✅ | a new check does not end a break | an app that cannot take a search &gt; is looked at again as soon as its library was read again |
+| ✅ | a finding that does not matter ends all searches | an app that cannot take a search &gt; no search by hand: goes on |
 | ✅ | a change during a step is forgotten | an app that cannot take a search &gt; is looked at again soon if a setting was changed while it was just answering |
-| ✅ | a disk that is missing is overlooked | an app that cannot take a search &gt; a folder that is gone: waits and says why |
 | ✅ | disks are woken up before every search | an app that cannot take a search &gt; has to look at its disks once an hour at most, and again after a download was started |
 | ✅ | files that vanish at the last moment are overlooked | files that vanish &gt; may be the news of a check that has only just ended, so the next search waits for a look at it |
 | ✅ | files that have vanished just now are accepted unseen | files that vanish &gt; are accepted only as many as someone has seen |
-| ✅ | what is still to come needs no space | an app that cannot take a search &gt; a queue that will fill the disk: waits and says why |
+| ✅ | a disk that is missing is overlooked | an app that cannot take a search &gt; a folder that is gone: waits and says why |
 | ✅ | single files that vanish end all searches | files that vanish &gt; one by one are simply missing |
+| ✅ | what is still to come needs no space | an app that cannot take a search &gt; a queue that will fill the disk: waits and says why |
 | ✅ | a whole check is overwritten by a single item | a whole check that ends while an item is just being read again is not overwritten by that |
+| ✅ | vanished files are only noted | files that vanish &gt; all at once end the searches until they are back |
 | ✅ | nobody learns that no indexer was asked | a search &gt; that no indexer has seen is named as such, and makes nobody wait longer the next time |
 | ✅ | a search that never ends holds up all others | a search &gt; that fails, vanishes or never ends does not block the ones after it |
-| ✅ | vanished files are only noted | files that vanish &gt; all at once end the searches until they are back |
 | ✅ | a deleted connection leaves its titles behind | a connection &gt; is deleted even if there is no space to write the file anew |
 | ✅ | without space on the disk, no connection can be deleted | a connection &gt; is deleted even if there is no space to write the file anew |
 
@@ -395,7 +395,7 @@ On the left is the mistake, on the right the test that noticed it, both word for
 </details>
 
 <details>
-<summary><b>Page and worker in containers</b>: 47 mistakes</summary>
+<summary><b>Page and worker in containers</b>: 48 mistakes</summary>
 
 |  | Built-in mistake | Noticed by |
 |---|---|---|
@@ -412,16 +412,17 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | a side file that is gone ends the program | a container &gt; does not stumble over a side file that is gone a moment later |
 | ✅ | a failed check ends the program again and again | a container &gt; ends as soon as a check fails while it is running, and only once |
 | ✅ | a worker with a wrong group cannot be reached by the page | a container &gt; has the role of its user and of nobody else |
-| ✅ | the repair changes everything below the folder | a container &gt; names the command for a folder that Unraid or Docker has created |
 | ✅ | a worker goes on although the page cannot get to it | a container &gt; of the worker ends if the page and its emergency stop could no longer get through |
+| ✅ | the repair changes everything below the folder | a container &gt; names the command for a folder that Unraid or Docker has created |
 | ✅ | the wrong group on the way goes unnoticed | a container &gt; of the worker ends if the page and its emergency stop could no longer get through |
 | ✅ | the log names an address that leads nowhere | a container &gt; does not call its own address the one of the server |
 | ✅ | the page trusts a folder that others can change | page and worker as two users &gt; meet in the folder of the worker, and in no other |
 | ✅ | a page of another version can change something | page and worker as two users &gt; with different versions, only the emergency stop goes through, both ways round |
 | ✅ | another version looks like a worker that is gone | page and worker as two users &gt; with different versions, only the emergency stop goes through, both ways round |
 | ✅ | a worker that hangs counts as gone | two workers with one socket &gt; one that hangs or hangs up counts as well, one that has crashed does not |
+| ✅ | a worker cannot start again after a crash on Linux | two workers with one socket &gt; a socket left over from a crash is recognized on every system, and nothing else is taken for one |
+| ✅ | a system that says nothing ends the worker | two workers with one socket &gt; if it happens all the same, the one that nobody can stop any more ends itself |
 | ✅ | a stop during the start is lost | a container &gt; can be stopped while it is still starting |
-| ✅ | a worker that nobody can stop any more goes on | two workers with one socket &gt; if it happens all the same, the one that nobody can stop any more ends itself |
 | ✅ | a container runs as root | a container &gt; has the role of its user and of nobody else |
 | ✅ | page and worker are the same user | a container &gt; has the role of its user and of nobody else |
 | ✅ | an empty field in Unraid stops the start | a container &gt; has fixed places, and takes only the settings that belong to its role |
@@ -441,11 +442,11 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | a container starts with any word | a container &gt; refuses to start with anything but its few words |
 | ✅ | the worker starts in a folder of someone else | page and worker as two users &gt; the worker opens no socket in a folder of someone else, not even at the start |
 | ✅ | the emergency stop needs the same version | page and worker as two users &gt; with different versions, only the emergency stop goes through, both ways round |
+| ✅ | a program goes on after a failed check | a container &gt; ends as soon as a check fails while it is running, and only once |
 | ✅ | a second worker takes over the socket | two workers with one socket &gt; are impossible: the second one does not start, and the first one keeps its socket |
 | ✅ | a proxy makes the page look ill | a container &gt; is told apart from one that does not answer |
 | ✅ | a worker cannot start again after a crash | two workers with one socket &gt; one that hangs or hangs up counts as well, one that has crashed does not |
-| ✅ | a system that says nothing ends the worker | two workers with one socket &gt; if it happens all the same, the one that nobody can stop any more ends itself |
-| ✅ | a program goes on after a failed check | a container &gt; ends as soon as a check fails while it is running, and only once |
+| ✅ | a worker that nobody can stop any more goes on | two workers with one socket &gt; if it happens all the same, the one that nobody can stop any more ends itself |
 
 </details>
 
@@ -454,6 +455,13 @@ On the left is the mistake, on the right the test that noticed it, both word for
 
 |  | Built-in mistake | Noticed by |
 |---|---|---|
+| ✅ | the image contains whatever lies around | the image &gt; contains only the program, belongs to root and never runs as root |
+| ✅ | everyone can open the volume of the secret | the image &gt; prepares the two volumes for the worker |
+| ✅ | compose.yaml forgets a protection | the protections of a container &gt; are all in compose.yaml |
+| ✅ | a template forgets a protection | the protections of a container &gt; are all in the templates for Unraid |
+| ✅ | a failed check of the image does not block the merge | no check can fail without blocking the merge |
+| ✅ | any result counts as passed | no check can fail without blocking the merge |
+| ✅ | an image is published without a person | only one job may publish an image, and it waits for the checks and for a person |
 | ✅ | the image is built on any Bun | the image &gt; is built on a fixed Bun, the one that all tests use |
 | ✅ | the image starts as root | the image &gt; contains only the program, belongs to root and never runs as root |
 | ✅ | a typing error loads a package from the internet | the image &gt; loads no packages and no file with settings |
@@ -462,13 +470,6 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | after a failure, the last job is skipped | no check can fail without blocking the merge |
 | ✅ | a check may fail | no check can fail without blocking the merge |
 | ✅ | an image is published before the checks are through | only one job may publish an image, and it waits for the checks and for a person |
-| ✅ | the image contains whatever lies around | the image &gt; contains only the program, belongs to root and never runs as root |
-| ✅ | everyone can open the volume of the secret | the image &gt; prepares the two volumes for the worker |
-| ✅ | compose.yaml forgets a protection | the protections of a container &gt; are all in compose.yaml |
-| ✅ | a template forgets a protection | the protections of a container &gt; are all in the templates for Unraid |
-| ✅ | a failed check of the image does not block the merge | no check can fail without blocking the merge |
-| ✅ | any result counts as passed | no check can fail without blocking the merge |
-| ✅ | an image is published without a person | only one job may publish an image, and it waits for the checks and for a person |
 
 </details>
 
@@ -514,8 +515,8 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | a folder that was tidied away stays away | the way to the part that searches &gt; is opened again after someone has tidied up the folder for temporary files |
 | ✅ | with a full disk, whoever is using the page is signed out after a day | while nothing can be stored &gt; whoever is using the page stays signed in, but not for longer than a week |
 | ✅ | a new password is stored although the old sessions stay | while nothing can be stored &gt; neither signing out nor a new password looks as if it had worked, or works by half |
-| ✅ | with a full disk, a stop counts as failed | while nothing can be stored &gt; the emergency stop gets through, and stays |
 | ✅ | a full disk looks like a worker that is gone | while nothing can be stored &gt; whatever else fails says why, instead of blaming the part that searches |
+| ✅ | with a full disk, a stop counts as failed | while nothing can be stored &gt; the emergency stop gets through, and stays |
 | ✅ | new keys are sent through a folder of someone else | the way to the part that searches &gt; is never taken through a folder of someone else, who could read along there |
 | ✅ | a worker that is gone fills the log | the way to the part that searches &gt; is mentioned in the log when it is gone and when it is back, but not with every request |
 | ✅ | a socket that was tidied away stays away | the way to the part that searches &gt; is opened again after someone has tidied up the folder for temporary files |
@@ -540,10 +541,10 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | a cancelled connection is created | the program &gt; while something is being sent, its window stays, and closing it by force means cancel |
 | ✅ | a list goes on with entries of another check | the program &gt; the next part of a list always fits behind the ones before |
 | ✅ | a late refresh throws a longer list back | the program &gt; the next part of a list always fits behind the ones before |
-| ✅ | a late answer rewrites the address | the program &gt; a late answer changes nothing on the page that was opened in the meantime |
-| ✅ | a refresh throws the focus back to the top | the program &gt; a running check moves neither the focus nor anything else, unless something is new |
 | ✅ | settings can be saved only once | the program &gt; an old settings page does not undo what was changed elsewhere |
 | ✅ | the first connection does not show up | the program &gt; shows the first connection and its result without another click |
+| ✅ | a refresh throws the focus back to the top | the program &gt; a running check moves neither the focus nor anything else, unless something is new |
+| ✅ | a late answer rewrites the address | the program &gt; a late answer changes nothing on the page that was opened in the meantime |
 | ✅ | a changed form still says that it is saved | the program &gt; nothing looks saved that is not |
 | ✅ | a window closes while something is being sent | the program &gt; while something is being sent, its window stays, and closing it by force means cancel |
 | ✅ | a page stays on "no result yet" | the program &gt; claims no result before there is one, and shows it as soon as it is there |
@@ -584,9 +585,9 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | what went wrong stays on every page | what went wrong stays beside its button, although the page looks again by itself |
 | ✅ | a list that fails late freezes the page that is open by now | a list that fails late changes nothing on the page that is open by now |
 | ✅ | the sign that a stop did not get through vanishes with the next look | beside the menu &gt; the stop is there even if nobody knows what is going on, and says whether it got through |
+| ✅ | a server that hangs keeps the stop grey | no request waits for ever, or the button for the stop would stay grey as well |
 | ✅ | a list that had to start again never looks again | a list that had to start again says so for a while, and then looks again by itself |
 | ✅ | a list that could not be made longer stays as it is after another tab | a list that could not be made longer still looks again by itself |
-| ✅ | a server that hangs keeps the stop grey | no request waits for ever, or the button for the stop would stay grey as well |
 | ✅ | a stop that is not on the disk looks like any other | beside the menu &gt; a stop that is not on the disk is shown as such |
 | ✅ | a slow answer to a longer list ends all further looks | a list that could not be made longer still looks again by itself |
 | ✅ | nobody sees what is left out | the card also says what is left out, what counts and what it has brought |
@@ -595,21 +596,21 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | whoever has to sign in does not learn that the stop failed | beside the menu &gt; whoever is sent to the login by the stop learns there that it did not get through |
 | ✅ | after the login, nobody remembers the failed stop | what went wrong stays beside its button, although the page looks again by itself |
 | ✅ | a look that fails takes away what went wrong | what went wrong stays beside its button, although the page looks again by itself |
-| ✅ | a stop that did not get through looks as if it had | beside the menu &gt; the stop is there even if nobody knows what is going on, and says whether it got through |
-| ✅ | a page of a proxy counts as an answer | beside the menu &gt; a logout that did not work does not look like one |
 | ✅ | a late part of a list with another filter starts the new one again | a late part of a list with another filter does not start the new one again |
 | ✅ | the focus moves to the link of another app with the same name | the same goes for the links between the apps above a list |
 | ✅ | the note about a list that had to start again vanishes at once | a list that had to start again says so for a while, and then looks again by itself |
 | ✅ | what went wrong is lost if its button is gone at that moment | what went wrong is not lost if its button is gone at that moment, or if someone tries to load the page again |
-| ✅ | a list that did not get longer never looks again | a list that could not be made longer still looks again by itself |
-| ✅ | an error of a proxy is shown as undefined | beside the menu &gt; an error of a proxy is put into words as well |
 | ✅ | the focus moves to another app of the same name | the focus stays with the right app, even if two have the same name |
-| ✅ | a late part of an old list keeps the new one from looking again | a part of the old list that arrives while the new one is loading changes nothing any more |
+| ✅ | a stop that did not get through looks as if it had | beside the menu &gt; the stop is there even if nobody knows what is going on, and says whether it got through |
+| ✅ | a page of a proxy counts as an answer | beside the menu &gt; a logout that did not work does not look like one |
+| ✅ | an error of a proxy is shown as undefined | beside the menu &gt; an error of a proxy is put into words as well |
+| ✅ | a list that did not get longer never looks again | a list that could not be made longer still looks again by itself |
 | ✅ | a slow answer hides a stop | beside the menu &gt; a slow answer from before does not hide a stop |
 | ✅ | an app that was never read promises a search | an app that was never read says so, instead of promising a search |
-| ✅ | a failed logout looks like a logout | beside the menu &gt; a logout that did not work does not look like one |
-| ✅ | what went wrong is lost if the page was filled in the meantime | what went wrong stays beside its button, although the page looks again by itself |
+| ✅ | a late part of an old list keeps the new one from looking again | a part of the old list that arrives while the new one is loading changes nothing any more |
 | ✅ | a break has no words | each state is one sentence that says what goes on, or why nothing does |
+| ✅ | what went wrong is lost if the page was filled in the meantime | what went wrong stays beside its button, although the page looks again by itself |
+| ✅ | a failed logout looks like a logout | beside the menu &gt; a logout that did not work does not look like one |
 | ✅ | an overview that could not be loaded gives up | the overview looks again by itself, whatever it shows |
 
 </details>
@@ -630,20 +631,20 @@ On the left is the mistake, on the right the test that noticed it, both word for
 |  | Built-in mistake | Noticed by |
 |---|---|---|
 | ✅ | the web process prints what was typed | both processes together &gt; start with one command, answer only with a login and never write an API key readably |
-| ✅ | open files count as fine | the start &gt; judges the rights of files |
 | ✅ | a setting in small letters is ignored | the start &gt; stops at an unknown setting, so there is no hidden switch and no silent typo |
+| ✅ | open files count as fine | the start &gt; judges the rights of files |
 | ✅ | a link leads the secret into the data folder | the start &gt; is not fooled by links or unusual names when it looks where the secret lies |
 | ✅ | others can open the login data | the start &gt; looks after the rights of its files &gt; and closes every folder, both databases and the secret to others |
 | ✅ | the secret may lie next to the keys | the start &gt; keeps the secret that opens the keys out of the data folder |
 | ✅ | others can read the secret | the start &gt; looks after the rights of its files &gt; and closes every folder, both databases and the secret to others |
 | ✅ | a proxy of the system sees every key | the start &gt; forgets settings of the system that would show every key to a proxy or on the screen |
-| ✅ | open files are only reported | the start &gt; looks after the rights of its files &gt; and does not start if that is impossible |
 | ✅ | a locked folder stays behind with its secrets | the end waits until a folder can be deleted, instead of leaving secrets behind |
+| ✅ | open files are only reported | the start &gt; looks after the rights of its files &gt; and does not start if that is impossible |
 | ✅ | own certificates that are missing go unnoticed | the start &gt; stops if the file with own certificates is missing or holds none, because Bun would go on without a word |
 | ✅ | keys from variables reach the program | the start &gt; gives each process only what it needs, and API keys from variables to none |
 | ✅ | the log does not hide secrets | the log &gt; hides known secrets and keeps every event on one line |
-| ✅ | a demo leaves the files of older ones behind | both processes together &gt; of the demo need nothing but the command, and an old demo that was cut off disappears |
 | ✅ | two programs share one port | both processes together &gt; start with one command, answer only with a login and never write an API key readably |
+| ✅ | a demo leaves the files of older ones behind | both processes together &gt; of the demo need nothing but the command, and an old demo that was cut off disappears |
 | ✅ | marking text in the window holds up both processes | the start &gt; is the only one that writes to the window, because marking text there holds up everyone who does |
 | ✅ | lines that nobody takes use up the memory | the start &gt; goes on to take the lines of the others while the window takes none, and leaves some out in the end |
 | ✅ | the log looks complete until the next line | the start &gt; says that lines are missing even if there is no further one |
@@ -663,8 +664,8 @@ On the left is the mistake, on the right the test that noticed it, both word for
 | ✅ | half a secret stays in the log | the log &gt; hides a secret that is cut off at the end of a long text |
 | ✅ | a typed key can blank out the log | the log &gt; always names the event, even if someone calls that a secret |
 | ✅ | a demo deletes the files of another one that is still running | both processes together &gt; of the demo need nothing but the command, and an old demo that was cut off disappears |
-| ✅ | every missing line is mentioned | the start &gt; says that lines are missing even if there is no further one |
 | ✅ | nobody learns that lines are missing | the start &gt; goes on to take the lines of the others while the window takes none, and leaves some out in the end |
+| ✅ | every missing line is mentioned | the start &gt; says that lines are missing even if there is no further one |
 | ✅ | a full window holds up both processes after a while | the start &gt; goes on to take the lines of the others while the window takes none, and leaves some out in the end |
 
 </details>

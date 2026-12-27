@@ -32,12 +32,12 @@ Radarr and Sonarr search thoroughly for a title once and after that only watch f
 
 | Topic | State |
 |---|---|
-| **Automatic tests** | 493, of which 490 passed, 0 failed and 3 cannot run on Windows. On Linux, all 455 of the last upload passed [on GitHub](docs/ci.md#the-third-upload) · [Overview](docs/tests.md) |
-| **Mutation tests** | 463 of 463 mistakes built in on purpose were noticed · [List](docs/mutation-tests.md) |
+| **Automatic tests** | 494, of which 491 passed, 0 failed and 3 cannot run on Windows. On Linux, 492 of 493 passed in the [last upload](docs/ci.md#the-first-run-of-the-image), and the other one had found a real error, which is corrected now · [Overview](docs/tests.md) |
+| **Mutation tests** | 464 of 464 mistakes built in on purpose were noticed · [List](docs/mutation-tests.md) |
 | **Review by AI agents** | 18 rounds with 100 agents, 371 findings, of which 357 were justified · [Review rounds](docs/review-rounds.md) |
 | **Security** | 18 of the 20 single Huntarr findings dealt with, 2 partly · [Security review](docs/security-review.md) |
-| **Working time of the AI** | 14:32 h main session and 25:38 h agents · [Development](docs/development.md) |
-| **Size** | 8,678 lines of program, 9,145 lines of tests, no runtime dependencies |
+| **Working time of the AI** | 14:38 h main session and 25:38 h agents · [Development](docs/development.md) |
+| **Size** | 8,681 lines of program, 9,153 lines of tests, no runtime dependencies |
 
 ## Trying it out
 
@@ -53,7 +53,7 @@ With your own apps, use `bun run start`. Radarr 5.10.4 or later and Sonarr 4.0.1
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-growth-dark.svg">
-  <img alt="The number of tests grew from 127 to 493." src="docs/images/test-growth-light.svg" width="100%">
+  <img alt="The number of tests grew from 127 to 494." src="docs/images/test-growth-light.svg" width="100%">
 </picture>
 
 New tests came with every new feature and with errors that were found. In addition, the [mutation tests](docs/mutation-tests.md) check the tests themselves: they build in typical mistakes and report each one that no test notices. On GitHub, [automatic checks](docs/ci.md) run for every pull request, and nothing is merged until all of them have passed.
@@ -62,10 +62,10 @@ New tests came with every new feature and with errors that were found. In additi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 10:44: main session and agents." src="docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 11:08: main session and agents." src="docs/images/timeline-light.svg" width="100%">
 </picture>
 
-Not a single prompt, and not one afternoon: 37:10 h lie between the first concept and this state, and the AI worked during 18:46 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
+Not a single prompt, and not one afternoon: 37:33 h lie between the first concept and this state, and the AI worked during 18:53 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
 
 ## What is still missing
 

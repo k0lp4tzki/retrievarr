@@ -94,6 +94,9 @@ export async function execute(handlers: Handlers, message: unknown, isSameVersio
   }
 }
 
+/** Whether a socket is left over from a crash. Bun has different names for that: the first one on Linux, the others on Windows. */
+export const nobodyListens = (error: unknown): boolean => /\b(ECONNREFUSED|ConnectionRefused|FailedToOpenSocket)\b/.test(`${(error as { code?: unknown } | null)?.code} ${error}`);
+
 /**
  * Two workers with one socket would both search, and the emergency stop would reach only the later one. So
  * whoever finds that someone still answers there does not even start.
@@ -103,8 +106,8 @@ export async function requireFreeSocket(path: string, patience = 3000): Promise<
   try {
     await fetch('http://worker/', { unix: path, signal: AbortSignal.timeout(patience) });
   } catch (error) {
-    // Nobody listens there any more. Any other error means that someone took the call.
-    if ((error as { code?: unknown }).code === 'FailedToOpenSocket' || (error as { code?: unknown }).code === 'ConnectionRefused') return;
+    // Any other error means that someone took the call.
+    if (nobodyListens(error)) return;
   }
   throw new StartError(`Another worker is running already, with the same socket ${path}. End that one first. Two installations need two sockets.`);
 }

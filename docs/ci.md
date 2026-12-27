@@ -57,6 +57,10 @@ With the English version, everything passed except one job: [run of December 26,
 
 On Windows, everything passed now. But the long-term simulation, which tries other random values with every run, found a new case for Sonarr: [run of December 26, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52012129183). An episode was searched again after five days instead of seven, because the simulated clock had been set back and later forward. That is a [known limit](../SECURITY-CONCEPT.md) of the program. The simulation allowed it only if the clock had not been set back before. A review of that correction then found a real error next to it. [What was corrected](tests.md#long-term-simulation). With the correction, all 15 jobs passed for the first time: [run of December 27, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52025255985).
 
+## The first run of the image
+
+With version 0.3, the image was built and started for the first time: [run of December 27, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52091091083). Both containers started, had every protection, searched and stopped, and a page that someone has taken over could reach neither the secret nor the socket. Then the check killed the worker, **and it did not start again**. On Linux, Bun has another name for the error that a socket without a program behind it causes. The worker took the remains of the crash for a second worker and refused to start. Only a test that runs on Linux could notice that, and it did, too. So two of the four parts of the mutation tests, which need working tests, stopped as well. The worker knows both names now, and a new test checks them on every system. The check of the workflows also objected to a file that had the same name as the one it was made from.
+
 The "Actions" tab shows what has run since then.
 
 ## What is checked

@@ -18,8 +18,8 @@ The security holes in Huntarr were the reason for this project. That is why the 
 ## Five levels of review
 
 1. **Rules in the source code.** Tests search the program itself: no runtime dependencies, no foreign server, only three search commands, no code for decrypting in the web process.
-2. **Attacks as tests.** Many of the [493 tests](tests.md) play an attacker. On GitHub, they run with every change.
-3. **The test of the tests.** The [mutation tests](mutation-tests.md) build in 463 mistakes, among them many security holes, and expect every one to be noticed.
+2. **Attacks as tests.** Many of the [494 tests](tests.md) play an attacker. On GitHub, they run with every change.
+3. **The test of the tests.** The [mutation tests](mutation-tests.md) build in 464 mistakes, among them many security holes, and expect every one to be noticed.
 4. **Review by other agents.** In [18 rounds](review-rounds.md), agents that had not written the program looked for errors and attacked it while it was running. From round 2 on, others tried to refute almost every finding.
 5. **CI/CD.** The [checks on GitHub](ci.md) search for credentials, analyze the program with CodeQL and check the workflows themselves.
 

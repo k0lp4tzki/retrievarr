@@ -516,7 +516,8 @@ const MISTAKES: Mistake[] = [
   m('another version looks like a worker that is gone', 'container: with different versions', CLIENT, '    if (status === OTHER_VERSION) throw new OtherWorkerVersion();\n', ''),
   m('a second worker takes over the socket', 'container: are impossible', 'src/worker/main.ts', '  await requireFreeSocket(config.socket);\n', ''),
   m('a worker that hangs counts as gone', 'container: one that hangs', SOCKET, "  throw new StartError(`Another worker", "  if (patience > 0) return;\n  throw new StartError(`Another worker"),
-  m('a worker cannot start again after a crash', 'container: one that hangs', SOCKET, "=== 'FailedToOpenSocket' || (error as { code?: unknown }).code === 'ConnectionRefused') return;", "=== 'nothing') return;"),
+  m('a worker cannot start again after a crash', 'container: one that hangs', SOCKET, '    if (nobodyListens(error)) return;\n', ''),
+  m('a worker cannot start again after a crash on Linux', 'container: a socket left over', SOCKET, '(ECONNREFUSED|', '('),
   m('a worker that nobody can stop any more goes on', 'container: if it happens all the same', SOCKET, '        leave();\n', ''),
   m('a system that says nothing ends the worker', 'container: if it happens all the same', SOCKET, 'if (own === null || found === null || found === own) return;', 'if (found === own) return;'),
   // The image

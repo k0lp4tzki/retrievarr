@@ -76,9 +76,9 @@ jobs:
           name: image
       - name: Is it the one that was tested?
         run: |
-          tar --extract --to-stdout --file image.tar manifest.json > manifest.json
+          tar --extract --to-stdout --file image.tar manifest.json > tested.json
           jq --exit-status --arg tested "$TESTED" --arg name "$IMAGE:${TAG#v}" \
-            'length == 1 and "sha256:" + (.[0].Config | split("/") | last) == $tested and .[0].RepoTags == [$name]' manifest.json
+            'length == 1 and "sha256:" + (.[0].Config | split("/") | last) == $tested and .[0].RepoTags == [$name]' tested.json
           docker load --input image.tar
         env:
           TAG: ${{ github.ref_name }}

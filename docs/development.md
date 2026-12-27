@@ -2,26 +2,26 @@
 
 [← Start page](../README.md)
 
-Retrievarr was made between Dec 25, 21:34 and Dec 27, 10:44 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 136 other agents reviewed, researched, translated and drew.
+Retrievarr was made between Dec 25, 21:34 and Dec 27, 11:08 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 136 other agents reviewed, researched, translated and drew.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 10:44." src="../docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 11:08." src="../docs/images/timeline-light.svg" width="100%">
 </picture>
 
 ## Totals
 
 |  | Main session | 136 agents | Together |
 |---|--:|--:|--:|
-| Runtime | 14:32 h | 25:38 h | **40:09 h** |
+| Runtime | 14:38 h | 25:38 h | **40:16 h** |
 | of which thinking time (reasoning) | 3:15 h | 9:10 h | **12:25 h** |
-| Answers of the model | 1,436 | 2,529 | 3,965 |
-| Tool calls | 2,277 | 5,984 | 8,261 |
-| Tokens for thinking | 1.35 million | 3.92 million | 5.28 million |
-| Output tokens, including thinking | 3.16 million | 6.96 million | 10 million |
-| Input tokens, including the cache | 395 million | 509 million | 904 million |
+| Answers of the model | 1,458 | 2,529 | 3,987 |
+| Tool calls | 2,304 | 5,984 | 8,288 |
+| Tokens for thinking | 1.36 million | 3.92 million | 5.28 million |
+| Output tokens, including thinking | 3.17 million | 6.96 million | 10 million |
+| Input tokens, including the cache | 401 million | 509 million | 910 million |
 
-**By the clock**, 37:10 h passed. Without the breaks in which nobody worked, 18:46 h remain. The runtimes above are longer, because several agents ran at the same time.
+**By the clock**, 37:33 h passed. Without the breaks in which nobody worked, 18:53 h remain. The runtimes above are longer, because several agents ran at the same time.
 
 ## Model and reasoning level
 
@@ -33,7 +33,7 @@ Everything was made with a single model, **Claude Opus 5.6** (`claude-opus-5-6`)
 | Dec 25, 21:54 to Dec 26, 11:43 | `max` | 616 | Version 0.1, its five review rounds, research, design and building of version 0.2 |
 | Dec 26, 11:43 to Dec 26, 21:26 | `xhigh` | 515 | Review rounds 6 to 13, corrections, tests, documentation, upload to GitHub, start of logo and translation |
 | Dec 26, 21:26 to Dec 27, 00:04 | `high` | 125 | Rest of the translation into English, review round 14 and its corrections |
-| Dec 27, 00:10 to Dec 27, 10:44 | `medium` | 160 | Rounds 15 to 18, the later uploads, logo, and version 0.3 with its containers |
+| Dec 27, 00:10 to Dec 27, 11:08 | `medium` | 182 | Rounds 15 to 18, the later uploads, logo, and version 0.3 with its containers |
 
 Agents took over the level that was set in the session. It is given for each one. At two points the records overlap. The first four agents of round 6 already ran with `xhigh` from 11:38, while the main session still reports `max` until 11:43. The verdict on the logo and the six agents for the translation already ran with `high` from 21:23, while the main session still reports `xhigh` until 21:26. The change probably did not apply yet to the answer it was working on.
 
@@ -389,7 +389,7 @@ A click on the name opens the complete prompt.
 3. **Research and design for 0.2.** How do Radarr and Sonarr really carry out search commands? 146 statements from their source code, each checked by a second agent: 85 were right, 53 incomplete, 8 wrong. The corrections are in the [report](reports/research.md). After that, 36 objections to the design before a single line was written.
 4. **Version 0.2, searches** (1:52 h thinking time of the main session, including the work since the upload). Search commands, limits, waiting times, emergency stop. 11 more review rounds and the long-term simulation.
 5. **On GitHub.** First upload and [first run of the checks](ci.md#the-first-run), then the logo, the translation of the whole repository into English and [two more uploads](ci.md#the-second-upload).
-6. **Version 0.3, containers** (0:06 h thinking time of the main session). First 167 statements about Docker, Bun images and Unraid, then a design with 33 objections to it, then the program, the image and 2 review rounds. The image itself could not be built during the development, because there was no Docker on the computer.
+6. **Version 0.3, containers** (0:07 h thinking time of the main session). First 167 statements about Docker, Bun images and Unraid, then a design with 33 objections to it, then the program, the image and 2 review rounds. The image itself could not be built during the development, because there was no Docker on the computer.
 
 ## What the human decided
 

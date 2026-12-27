@@ -25,7 +25,7 @@ import { reachableAt } from '../src/web/net.ts';
 import { OtherWorkerVersion, WorkerClient, WorkerGone } from '../src/web/worker-client.ts';
 import type { Handlers } from '../src/worker/handlers.ts';
 import { runWorker } from '../src/worker/main.ts';
-import { requireFreeSocket, serveCommands } from '../src/worker/server.ts';
+import { nobodyListens, requireFreeSocket, serveCommands } from '../src/worker/server.ts';
 import { signedIn, tempDir } from './app.ts';
 
 const real = { ...system };
@@ -396,6 +396,14 @@ describe('two workers with one socket', () => {
     await expect(runWorker(config('two'))).rejects.toThrow('Another worker is running already');
     expect(await new WorkerClient(socket).run('search.stop', {})).toEqual({ changed: true });
     expect(existsSync(join(dir, 'two'))).toBe(false);
+  });
+
+  test('a socket left over from a crash is recognized on every system, and nothing else is taken for one', () => {
+    // As Bun reports it on Linux and on Windows.
+    expect(nobodyListens(new TypeError('ECONNREFUSED: Was there a typo in the url or port?'))).toBe(true);
+    for (const code of ['ECONNREFUSED', 'ConnectionRefused', 'FailedToOpenSocket']) expect(nobodyListens(Object.assign(new Error('no'), { code }))).toBe(true);
+    for (const code of ['ConnectionClosed', 'ECONNRESET', 'EACCES', 'TimeoutError']) expect(nobodyListens(Object.assign(new Error('no'), { code }))).toBe(false);
+    for (const other of [new DOMException('The operation timed out.', 'TimeoutError'), null, undefined]) expect(nobodyListens(other)).toBe(false);
   });
 
   test('one that hangs or hangs up counts as well, one that has crashed does not', async () => {
