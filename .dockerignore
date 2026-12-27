@@ -1,0 +1,6 @@
+# Nothing gets into the image that is not named here.
+*
+!docker/bunfig.toml
+!package.json
+!LICENSE
+!src

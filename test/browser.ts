@@ -275,6 +275,7 @@ export function openPage(browser: Browser, name: 'app' | 'login' | 'setup', lang
   /** Answers that are being held back, by the name of the command. */
   const held = new Map<string, Promise<void>>();
   const asked: string[] = [];
+  let waiting = 0;
   const { fetch: realFetch, setTimeout: realTimeout } = globalThis;
   /** What the page still wanted to do. A closed page does nothing any more. */
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -288,7 +289,8 @@ export function openPage(browser: Browser, name: 'app' | 'login' | 'setup', lang
     if (typeof address !== 'string' || !address.startsWith('/api/')) return realFetch(address, options);
     const command = address.slice(5);
     asked.push(command);
-    const { status, headers, text } = await browser.send('POST', address, { body: options.body, headers: options.headers as Record<string, string> });
+    waiting++;
+    const { status, headers, text } = await browser.send('POST', address, { body: options.body, headers: options.headers as Record<string, string> }).finally(() => waiting--);
     const cookie = headers.get('set-cookie');
     if (cookie) browser.cookie = cookie.split(';', 1)[0] ?? null;
     await held.get(command);
@@ -387,6 +389,14 @@ export function openPage(browser: Browser, name: 'app' | 'login' | 'setup', lang
       throw new Error(`waited in vain for ${what}, the page says: ${opened.text.slice(0, 500)}`);
     },
     happen,
+    /** Until the page has every answer and has shown it. A fixed time would be too short on a busy computer. */
+    async settled(): Promise<void> {
+      for (let calm = 0, i = 0; calm < 5; i++) {
+        if (i > 1000) throw new Error('the page never stops asking');
+        await Bun.sleep(10);
+        calm = waiting ? 0 : calm + 1;
+      }
+    },
     /** Whether someone can see the page, or is looking at another tab. */
     look(isVisible: boolean): void {
       document.visibilityState = isVisible ? 'visible' : 'hidden';

@@ -1,0 +1,55 @@
+# Two containers from one image: the page, and the worker that holds the keys and searches.
+#
+# Before the first start, in the folder of this file:
+#   mkdir -p data/web data/worker
+#   sudo chown 47381:47380 data/web
+#   sudo chown 47382:47380 data/worker
+#   sudo chmod 700 data/web data/worker
+name: retrievarr
+
+services:
+  web:
+    container_name: retrievarr
+    image: ghcr.io/k0lp4tzki/retrievarr:0.3.0
+    command: ["web"]
+    user: "47381:47380"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m"]
+    restart: unless-stopped
+    ports:
+      # Reachable in the home network. Only for this computer: "127.0.0.1:7387:7387".
+      - "7387:7387"
+    volumes:
+      - ./data/web:/data
+      - run:/run/retrievarr:ro
+    # Only with HTTPS through a reverse proxy. Then only this address works, no longer the IP address.
+    # environment:
+    #   RETRIEVARR_PUBLIC_URL: https://retrievarr.example.org
+    #   RETRIEVARR_TRUSTED_PROXIES: 10.0.0.2
+
+  worker:
+    # To stop all searches, stop this one. Stopping only the page does not stop them.
+    container_name: retrievarr-worker
+    image: ghcr.io/k0lp4tzki/retrievarr:0.3.0
+    command: ["worker"]
+    user: "47382:47380"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m"]
+    restart: unless-stopped
+    volumes:
+      - ./data/worker:/data
+      # Opens the stored API keys. Never keep it in the same backup as the folder above.
+      - secret:/secret
+      - run:/run/retrievarr
+
+volumes:
+  secret:
+    name: retrievarr-secret
+  run:
+    name: retrievarr-run

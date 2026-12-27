@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>retrievarr-worker</Name>
+  <Repository>ghcr.io/k0lp4tzki/retrievarr:latest</Repository>
+  <Registry>https://github.com/k0lp4tzki/retrievarr/pkgs/container/retrievarr</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/k0lp4tzki/retrievarr/issues</Support>
+  <Project>https://github.com/k0lp4tzki/retrievarr</Project>
+  <Overview>The worker of Retrievarr. It holds the API keys and starts the searches in Radarr and Sonarr. To stop all searches at once, stop this container.
+
+Retrievarr needs two containers: "retrievarr" (the page) and "retrievarr-worker" (the searches). Install both.
+
+Before the first start, run this once in the terminal of Unraid. If your appdata lies somewhere else, change the paths:
+
+mkdir -p /mnt/user/appdata/retrievarr/web /mnt/user/appdata/retrievarr/worker &amp;&amp; chown root:root /mnt/user/appdata/retrievarr &amp;&amp; chmod 755 /mnt/user/appdata/retrievarr &amp;&amp; chown 47381:47380 /mnt/user/appdata/retrievarr/web &amp;&amp; chown 47382:47380 /mnt/user/appdata/retrievarr/worker &amp;&amp; chmod 700 /mnt/user/appdata/retrievarr/web /mnt/user/appdata/retrievarr/worker
+
+Never run "New Permissions" on appdata. "Docker Safe New Perms" is fine.</Overview>
+  <Category>MediaApp:Video Downloaders:</Category>
+  <Icon>https://raw.githubusercontent.com/k0lp4tzki/retrievarr/main/unraid/icon.png</Icon>
+  <ExtraParams>--user=47382:47380 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --pids-limit 256 --tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m</ExtraParams>
+  <PostArgs>worker</PostArgs>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/retrievarr/worker" Mode="rw" Description="Connections, history and limits. The API keys in it are encrypted. A folder of its own, not the one of the page." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/retrievarr/worker</Config>
+  <Config Name="Secret" Target="/secret" Default="retrievarr-secret" Mode="rw" Description="A Docker volume, not a folder. It opens the stored API keys and is kept out of the appdata backup on purpose. If it is lost, enter the API keys again." Type="Path" Display="advanced" Required="true" Mask="false">retrievarr-secret</Config>
+  <Config Name="Connection to the page" Target="/run/retrievarr" Default="retrievarr-run" Mode="rw" Description="A Docker volume, not a folder. Must have the same name in both containers." Type="Path" Display="advanced" Required="true" Mask="false">retrievarr-run</Config>
+</Container>

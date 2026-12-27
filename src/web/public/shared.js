@@ -144,6 +144,10 @@ const problem = translator({
     'Der Teil, der mit Radarr und Sonarr spricht, antwortet nicht. Näheres steht im Log.',
     'The part that talks to Radarr and Sonarr does not answer. The log says more.',
   ],
+  other_version: [
+    'Die beiden Container haben verschiedene Versionen. Bitte aktualisiere beide. Eingeschaltete Suchen laufen bis dahin weiter, und der Notstopp funktioniert. Alles andere geht erst danach wieder.',
+    'The two containers have different versions. Please update both. Searches that are switched on continue until then, and the emergency stop works. Everything else works again after that.',
+  ],
   login_required: ['Bitte melde dich neu an.', 'Please sign in again.'],
   wrong_credentials: ['Name oder Passwort stimmt nicht.', 'Name or password is wrong.'],
   too_many_attempts: [
@@ -181,8 +185,8 @@ const problem = translator({
     'This connection was changed or deleted in the meantime. Please reload the page.',
   ],
   stop_failed: [
-    'Der Notstopp ist nicht angekommen. Um sicherzugehen, beende Retrievarr ganz. Dann sucht es nichts mehr.',
-    'The emergency stop did not get through. To be safe, end Retrievarr completely. Then it searches nothing any more.',
+    'Der Notstopp ist nicht angekommen. Um sicherzugehen, beende Retrievarr ganz. Dann sucht es nichts mehr. In Docker ist das der Container „retrievarr-worker“. Nur die Seite zu beenden reicht nicht.',
+    'The emergency stop did not get through. To be safe, end Retrievarr completely. Then it searches nothing any more. In Docker, that is the container “retrievarr-worker”. To end only the page is not enough.',
   ],
   settings_changed: [
     'Die Einstellungen wurden inzwischen an anderer Stelle geändert. Bitte öffne diese Seite neu.',
@@ -193,8 +197,8 @@ const problem = translator({
     'Retrievarr cannot store anything at the moment. The disk may be full. The emergency stop works all the same.',
   ],
   login_not_stored: [
-    'Anmelden geht gerade nicht, weil Retrievarr nichts speichern kann. Vielleicht ist die Festplatte voll. Soll nichts mehr gesucht werden, beende Retrievarr ganz.',
-    'Signing in does not work at the moment, because Retrievarr cannot store anything. The disk may be full. If nothing should be searched any more, end Retrievarr completely.',
+    'Anmelden geht gerade nicht, weil Retrievarr nichts speichern kann. Vielleicht ist die Festplatte voll. Soll nichts mehr gesucht werden, beende Retrievarr ganz, in Docker den Container „retrievarr-worker“.',
+    'Signing in does not work at the moment, because Retrievarr cannot store anything. The disk may be full. If nothing should be searched any more, end Retrievarr completely, in Docker the container “retrievarr-worker”.',
   ],
   more_lost: [
     'Inzwischen fehlen noch mehr Dateien. Bitte brich ab und sieh dir die neue Zahl an.',

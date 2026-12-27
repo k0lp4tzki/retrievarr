@@ -2,11 +2,11 @@
 
 [← Start page](../README.md)
 
-16 rounds, 90 agents, **347 findings**. 333 of them were justified: 5 high, 64 medium, 264 low. The second opinion rejected 14. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
+18 rounds, 100 agents, **371 findings**. 357 of them were justified: 5 high, 71 medium, 281 low. The second opinion rejected 14. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/findings-dark.svg">
-  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings, Round 15: 12 findings, Round 16: 6 findings" src="../docs/images/findings-light.svg" width="100%">
+  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings, Round 15: 12 findings, Round 16: 6 findings, Round 17: 17 findings, Round 18: 7 findings" src="../docs/images/findings-light.svg" width="100%">
 </picture>
 
 ## How a round went
@@ -15,9 +15,9 @@
 2. **Proving instead of claiming.** It has to back up every suspicion, if possible with the running program, otherwise with the source code, and note what else it tried without a result.
 3. **Doubting.** From round 2 on, a second agent tries to refute almost every finding.
 4. **Fixing.** The main session fixes what is justified. For errors in the program, a test and an entry in the [mutation tests](mutation-tests.md) are usually added.
-5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 16, which only the tests and the main session have checked.
+5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 18, which only the tests and the main session have checked.
 
-Every justified finding was fixed or, where that is not possible, documented as a [known limit](../SECURITY-CONCEPT.md#11-state-of-version-02).
+Every justified finding was fixed or, where that is not possible, documented as a [known limit](../SECURITY-CONCEPT.md#11-state-of-version-03).
 
 ## The rounds
 
@@ -41,14 +41,19 @@ Every justified finding was fixed or, where that is not possible, documented as 
 | **14** English version | 0.2 | 6 | 19 | 19 | 21 min | [read](reports/round-14.md) |
 | **15** Loosened simulation | 0.2 | 4 | 12 | 12 | 52 min | [read](reports/round-15.md) |
 | **16** Withdrawn correction | 0.2 | 3 | 6 | 6 | 6 min | [read](reports/round-16.md) |
+| *Research on Docker* | 0.3 | 6 | 126 statements | – | 5 min | [read](reports/research-docker.md) |
+| *Research on Unraid* | 0.3 | 2 | 41 statements | – | 7 min | [read](reports/research-unraid.md) |
+| *Criticism of the containers* | 0.3 | 6 | 33 objections | – | 6 min | [read](reports/design-containers.md) |
+| **17** Version 0.3, containers | 0.3 | 6 | 17 | 17 | 10 min | [read](reports/round-17.md) |
+| **18** Corrections from round 17 | 0.3 | 4 | 7 | 7 | 6 min | [read](reports/round-18.md) |
 | *Logo* | 0.2 | 5 | – | – | 6 min | [prompts](../prompts/README.md) |
 | *Translation into English* | 0.2 | 6 | – | – | 5 min | [prompts](../prompts/README.md) |
 
-Research, design, logo and translation are not review rounds in the strict sense: the research clarified how Radarr and Sonarr carry out search commands, the design was criticized before anything was programmed, and the other two concern this repository.
+Research, design, logo and translation are not review rounds in the strict sense: the research clarified how Radarr and Sonarr carry out search commands and how Docker and Unraid treat containers, the designs were criticized before anything was programmed, and the other two concern this repository.
 
 ## What was found
 
-All 69 findings of high and medium severity in short. The 264 low ones are in the reports.
+All 76 findings of high and medium severity in short. The 281 low ones are in the reports.
 
 ### Round 1
 
@@ -188,6 +193,23 @@ All 69 findings of high and medium severity in short. The 264 low ones are in th
 | medium | The new way could take a restart of the computer for a changed clock. | Withdrawn. |
 | medium | With the new way, time switched off could have been added to all waiting times. | Withdrawn. |
 | medium | The new way did not cover every change of the clock, although the documents said so. | Withdrawn, and the known limits are described. |
+
+### Round 17
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | If the rights of the folder between the two containers changed, the worker went on searching although the emergency stop could no longer reach it. | The worker checks this folder every minute and ends if the page could not get through. |
+| medium | A worker started without its group searched, but could not be reached by the page and its emergency stop. | User and group have to be right, otherwise it does not start. |
+| medium | If someone had entered the wrong folder, such as the whole appdata, the suggested command would have taken it away from all other containers. | A folder with foreign things in it is recognized as the wrong one. The command touches only the folder itself and the own files. |
+| medium | A check of the finished image looked at an old state of health and could not fail. | It asks the worker itself. |
+| medium | A check of the finished image was content with a message, without looking whether the worker really ended. | It counts whether Docker had to start it again. |
+| medium | Docker names a missing version differently than expected. Every release after the first one would have stopped. | The workflow asks the registry itself and decides by its answer. |
+
+### Round 18
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | The guide named an address for the reverse proxy that is never right in a container. All visitors would have counted as one, and wrong passwords from anyone could have held up the owner. | The guide says how to find the right address. |
 
 ## What was rejected
 

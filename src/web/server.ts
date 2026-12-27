@@ -9,9 +9,9 @@ import type { Log } from '../shared/log.ts';
 import { COMMANDS, Refused, VERSION, type Command } from '../shared/protocol.ts';
 import { bool, Invalid, matching, optional, pick, strict, text, type Check } from '../shared/schema.ts';
 import { Auth, MIN_PASSWORD, SESSION_LIFETIME, type Failure, type Opened } from './auth.ts';
-import { clientAddress, cookiesNamed, isKnownHost, isOwnPage, originOf } from './net.ts';
+import { clientAddress, cookiesNamed, isKnownHost, isOwnPage, reachableAt } from './net.ts';
 import { WebStore, type EventName, type Session } from './store.ts';
-import { WorkerClient, WorkerGone } from './worker-client.ts';
+import { OtherWorkerVersion, WorkerClient, WorkerGone } from './worker-client.ts';
 
 /**
  * open:  everyone
@@ -335,6 +335,7 @@ function explain(error: unknown, log: Log): Response {
   if (error instanceof Invalid) return problem(400, 'invalid_input', { field: error.at.replace(/^input\.?/, '') });
   if (error instanceof Refused) return problem(409, error.code);
   if (error instanceof WorkerGone) return problem(503, 'worker_gone');
+  if (error instanceof OtherWorkerVersion) return problem(503, 'other_version');
   log('request_crashed', { error: String(error) });
   // A full disk, or another program that has locked the data. The one who asks can do something about that.
   return error instanceof SQLiteError ? problem(409, 'not_stored') : problem(500, 'internal');
@@ -365,7 +366,7 @@ function nameIn(value: unknown): string | null {
 export function startWeb(config: WebConfig, log: Log, print: (line: string) => void = console.log) {
   const store = new WebStore(config.dataDir, log);
   const auth = new Auth(store);
-  const web = createWeb({ auth, store, worker: new WorkerClient(config.socket, log), config, log });
+  const web = createWeb({ auth, store, worker: new WorkerClient(config.socket, log, config.workerUser), config, log });
   const server = Bun.serve({
     hostname: config.host,
     port: config.port,
@@ -380,7 +381,7 @@ export function startWeb(config: WebConfig, log: Log, print: (line: string) => v
   const port = server.port ?? config.port;
   log('started', { host: config.host, port });
   if (auth.needsSetup()) {
-    log('setup_needed', { page: config.publicUrl?.origin ?? originOf(config.host, port) });
+    log('setup_needed', { page: config.publicUrl?.origin ?? reachableAt(config.host, port) });
     // The one deliberate secret in the log: whoever can read it controls the server anyway.
     print(`\n  Einrichtungscode / setup code:  ${auth.newSetupCode()}\n`);
   }

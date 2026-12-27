@@ -3,12 +3,12 @@
   <img alt="Retrievarr: has Radarr and Sonarr search again where they stopped long ago." src="docs/images/banner-light.svg" width="100%">
 </picture>
 
-**Version 0.2** · pre-release version · license [AGPL-3.0](LICENSE) · runs with [Bun](https://bun.sh), without further packages
+**Version 0.3** · pre-release version · license [AGPL-3.0](LICENSE) · runs with [Bun](https://bun.sh), without further packages
 
 Radarr and Sonarr search thoroughly for a title once and after that only watch for new releases. Older gaps stay open. Retrievarr finds them and has the apps search again: for everything that is missing, and for replacements of files that do not match your profile.
 
 > [!IMPORTANT]
-> This program was written by an AI (Claude Opus 5.6), on behalf of a human and according to their requirements. It was checked by tests and by other AI agents, **but not yet by an independent human**. Until then, it does not belong on the internet. So that you can judge for yourself, everything is open here: every test, every error found, every hour of work and every prompt for the 112 agents. Not published are the conversation with the main session, because it contains private details, and some working papers of the agents, such as the design of version 0.2. One helper that only looked something up in public help pages is not counted.
+> This program was written by an AI (Claude Opus 5.6), on behalf of a human and according to their requirements. It was checked by tests and by other AI agents, **but not yet by an independent human**. Until then, it does not belong on the internet. So that you can judge for yourself, everything is open here: every test, every error found, every hour of work and every prompt for the 136 agents. Not published are the conversation with the main session, because it contains private details, and some working papers of the agents, such as the design of version 0.2. One helper that only looked something up in public help pages is not counted.
 
 ## What it does
 
@@ -32,12 +32,12 @@ Radarr and Sonarr search thoroughly for a title once and after that only watch f
 
 | Topic | State |
 |---|---|
-| **Automatic tests** | 457, of which 454 passed, 0 failed and 3 cannot run on Windows. On Linux, all 455 of the last upload passed [on GitHub](docs/ci.md#the-third-upload) · [Overview](docs/tests.md) |
-| **Mutation tests** | 401 of 401 mistakes built in on purpose were noticed · [List](docs/mutation-tests.md) |
-| **Review by AI agents** | 16 rounds with 90 agents, 347 findings, of which 333 were justified · [Review rounds](docs/review-rounds.md) |
-| **Security** | 16 of the 20 single Huntarr findings dealt with, 2 partly, 2 follow with the Docker image · [Security review](docs/security-review.md) |
-| **Working time of the AI** | 13:10 h main session and 24:25 h agents · [Development](docs/development.md) |
-| **Size** | 8,302 lines of program, 8,545 lines of tests, no runtime dependencies |
+| **Automatic tests** | 493, of which 490 passed, 0 failed and 3 cannot run on Windows. On Linux, all 455 of the last upload passed [on GitHub](docs/ci.md#the-third-upload) · [Overview](docs/tests.md) |
+| **Mutation tests** | 463 of 463 mistakes built in on purpose were noticed · [List](docs/mutation-tests.md) |
+| **Review by AI agents** | 18 rounds with 100 agents, 371 findings, of which 357 were justified · [Review rounds](docs/review-rounds.md) |
+| **Security** | 18 of the 20 single Huntarr findings dealt with, 2 partly · [Security review](docs/security-review.md) |
+| **Working time of the AI** | 14:32 h main session and 25:38 h agents · [Development](docs/development.md) |
+| **Size** | 8,678 lines of program, 9,145 lines of tests, no runtime dependencies |
 
 ## Trying it out
 
@@ -53,25 +53,26 @@ With your own apps, use `bun run start`. Radarr 5.10.4 or later and Sonarr 4.0.1
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-growth-dark.svg">
-  <img alt="The number of tests grew from 127 to 457." src="docs/images/test-growth-light.svg" width="100%">
+  <img alt="The number of tests grew from 127 to 493." src="docs/images/test-growth-light.svg" width="100%">
 </picture>
 
-New tests came with every new feature and with errors that were found. In addition, the [mutation tests](docs/mutation-tests.md) check the tests themselves: they build in typical mistakes and report each one that no test notices. On GitHub, [automatic checks](docs/ci.md) run for every pull request. They only block merging after the merge protection has been set up.
+New tests came with every new feature and with errors that were found. In addition, the [mutation tests](docs/mutation-tests.md) check the tests themselves: they build in typical mistakes and report each one that no test notices. On GitHub, [automatic checks](docs/ci.md) run for every pull request, and nothing is merged until all of them have passed.
 
 ## How it was made
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 00:29: main session and agents." src="docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 10:44: main session and agents." src="docs/images/timeline-light.svg" width="100%">
 </picture>
 
-Not a single prompt, and not one afternoon: 26:55 h lie between the first concept and this state, and the AI worked during 17:21 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
+Not a single prompt, and not one afternoon: 37:10 h lie between the first concept and this state, and the AI worked during 18:46 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
 
 ## What is still missing
 
 - A review by an independent human.
-- Experience with real apps: so far, searches were triggered only in stand-in apps. Reading was also tried with real ones.
-- A Docker image, everyday use on Linux, a login with a second factor.
+- More experience with real apps. The first searches in a real Sonarr have only just begun.
+- Everyday use of the containers on a real server. There was no Docker during the development, so only the checks on GitHub build and start the image.
+- A login with a second factor.
 - Quiet hours, a check whether a download was imported, and protection against endless replacing.
 
 "Retrievarr" is a working title. The project is independent and not affiliated with Radarr, Sonarr, Huntarr or Newtarr.
@@ -88,6 +89,12 @@ Not a single prompt, and not one afternoon: 26:55 h lie between the first concep
 | [Mutation tests](docs/mutation-tests.md) | The test of the tests |
 | [Review rounds](docs/review-rounds.md) | All findings of the agents, with complete reports |
 | [Development](docs/development.md) | Course, runtimes, model and reasoning |
-| [Prompts](prompts/README.md) | The prompts of all 112 agents |
+| [Prompts](prompts/README.md) | The prompts of all 136 agents |
 | [CI/CD](docs/ci.md) | What is checked for every pull request |
 | [Reporting a vulnerability](SECURITY.md) | Privately please, not as an issue |
+
+## Support
+
+1,000 ideas and never enough time: Retrievarr is one of those that became real, because something annoyed me and I was sure there was a better way. It is free and open source.
+
+If it saves you some time, you can [buy me a coffee](https://buymeacoffee.com/k0lp4tzki) ☕. It won't make me financially independent (yet 😄), but it helps me keep Retrievarr running and turn the next idea into something finished. Bug reports and ideas help just as much.

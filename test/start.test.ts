@@ -145,7 +145,7 @@ describe('the start', () => {
         rights: (place) => ({ mode: modes.get(nameOf(place)) ?? (statSync(nameOf(place)).isDirectory() ? 0o755 : 0o644), uid: 1000 }),
         owner: () => 1000,
         close: (place, mode) => void modes.set(nameOf(place), mode),
-      } satisfies typeof system);
+      } satisfies Partial<typeof system>);
       new App({ dir }).stop();
       const closed = Object.fromEntries([...modes].map(([path, mode]) => [relative(dir, path), mode.toString(8)]));
       expect(closed).toEqual(Object.fromEntries(places.map((place) => [place, extname(place) ? '600' : '700'])));
@@ -159,7 +159,7 @@ describe('the start', () => {
           rights: (asked) => ({ mode: relative(dir, pathIn(dir)(asked)) === place ? 0o777 : 0o700, uid: 1000 }),
           owner: () => 1000,
           close: () => {},
-        } satisfies typeof system);
+        } satisfies Partial<typeof system>);
         expect(() => new App({ dir }).stop()).toThrow('Other users can');
       }
     });

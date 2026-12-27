@@ -461,8 +461,8 @@ export const t = translator({
   name: ['Name', 'Name'],
   address: ['Adresse', 'Address'],
   addressHint: [
-    'Mit Port, so wie du die App im Browser öffnest. Läuft sie auf einem anderen Gerät, ist der API-Key ohne https:// bei jeder Anfrage an die App im Netzwerk lesbar.',
-    'With the port, the way you open the app in your browser. If it runs on another device, the API key can be read in the network with every request to the app unless you use https://.',
+    'Mit Port, so wie du die App im Browser öffnest. Läuft Retrievarr in Docker, nimm die IP-Adresse des Servers, nicht localhost und keinen Containernamen. Läuft sie auf einem anderen Gerät, ist der API-Key ohne https:// bei jeder Anfrage an die App im Netzwerk lesbar.',
+    'With the port, the way you open the app in your browser. If Retrievarr runs in Docker, use the IP address of the server, not localhost and not the name of a container. If it runs on another device, the API key can be read in the network with every request to the app unless you use https://.',
   ],
   key: ['API-Key', 'API key'],
   keyHint: ['Steht in der App unter Einstellungen, Allgemein, Sicherheit. Er wird verschlüsselt gespeichert und nie wieder angezeigt.', 'You find it in the app under Settings, General, Security. It is stored encrypted and never shown again.'],

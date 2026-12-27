@@ -2,7 +2,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { startFakeArr, type FakeArr } from '../dev/fake-arr.ts';
 import { addMovie, demoData, emptyData } from '../dev/sample.ts';
-import { DEFAULT_SETTINGS } from '../src/shared/protocol.ts';
+import { DEFAULT_SETTINGS, VERSION } from '../src/shared/protocol.ts';
 import { App, Browser, NAME, PASSWORD, signedIn } from './app.ts';
 
 let app: App;
@@ -203,6 +203,6 @@ test('without the worker, the page still answers and says so', async () => {
   const reply = await visitor.post('/api/overview');
   expect(reply.status).toBe(503);
   expect(reply.json).toEqual({ error: 'worker_gone' });
-  expect((await visitor.post('/api/session')).json).toEqual({ name: NAME, version: '0.2.0' });
+  expect((await visitor.post('/api/session')).json).toEqual({ name: NAME, version: VERSION });
   alone.stop();
 });

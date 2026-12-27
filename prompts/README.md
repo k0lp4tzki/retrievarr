@@ -2,7 +2,7 @@
 
 [← Start page](../README.md)
 
-This folder holds the complete prompt of each of the 112 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
+This folder holds the complete prompt of each of the 136 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
 
 - **The original words.** Only lines are wrapped. Replaced are paths, keys, the versions of the owner's apps, details about the real library and a few details about the computer, always visibly, for example as `<workspace>` or `<number>`.
 - **Language:** as the agents got them, mostly English. The documents were in German until December 26, 2026, so many prompts quote German text and [old file names](../docs/development.md#old-file-names).
@@ -234,6 +234,65 @@ Two reviewers looked at a new way to follow a changed clock. The owner ended the
 | [Review: Core](round-16/01-review-core.md) | `medium` | 5 min | 2 min | 15 |
 | [Review: Tests](round-16/02-review-tests.md) | `medium` | 6 min | 1 min | 11 |
 | [verify:core](round-16/03-verify-core.md) | `medium` | 1 min | 1 min | 5 |
+
+## Research: images, containers and publishing
+
+Three agents read documentation and source code about the Bun images, about Docker at runtime and about publishing safely. Three others check every statement.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [research:image](research-docker/01-research-image.md) | `medium` | 3 min | 1 min | 71 |
+| [research:runtime](research-docker/02-research-runtime.md) | `medium` | 3 min | 1 min | 76 |
+| [research:supply](research-docker/03-research-supply.md) | `medium` | 3 min | 1 min | 68 |
+| [Verify: Supply chain](research-docker/04-verify-supply-chain.md) | `medium` | 2 min | 1 min | 58 |
+| [Verify: Containers at runtime](research-docker/05-verify-containers-at-runtime.md) | `medium` | 2 min | 1 min | 50 |
+| [Verify: The image](research-docker/06-verify-the-image.md) | `medium` | 2 min | 1 min | 52 |
+
+## Research: containers on Unraid
+
+One agent reads how Unraid turns a template into a container, another checks every statement.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [research:unraid](research-unraid/01-research-unraid.md) | `medium` | 4 min | 1 min | 90 |
+| [Verify: Unraid](research-unraid/02-verify-unraid.md) | `medium` | 3 min | 1 min | 66 |
+
+## Criticism of the design of the containers
+
+Before a line of code is written, three critics look for errors in the design: separation, operation, supply chain. Three others check their findings.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Separation](design-containers/01-review-separation.md) | `medium` | 3 min | 2 min | 17 |
+| [Review: Operation](design-containers/02-review-operation.md) | `medium` | 3 min | 1 min | 26 |
+| [Review: Supply chain](design-containers/03-review-supply-chain.md) | `medium` | 3 min | 1 min | 25 |
+| [verify:supply](design-containers/04-verify-supply.md) | `medium` | 2 min | 1 min | 17 |
+| [verify:operation](design-containers/05-verify-operation.md) | `medium` | 2 min | 1 min | 14 |
+| [verify:separation](design-containers/06-verify-separation.md) | `medium` | 1 min | 1 min | 10 |
+
+## Round 17: version 0.3 with its containers
+
+Three reviewers, three second opinions: the program in a container, whether it would run on real Docker, and the workflows on GitHub.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Program and checks](round-17/01-review-program-and-checks.md) | `medium` | 6 min | 2 min | 24 |
+| [Review: On real Docker](round-17/02-review-on-real-docker.md) | `medium` | 9 min | 3 min | 36 |
+| [Review: Workflows](round-17/03-review-workflows.md) | `medium` | 5 min | 2 min | 47 |
+| [verify:workflows](round-17/04-verify-workflows.md) | `medium` | 2 min | 1 min | 11 |
+| [verify:program](round-17/05-verify-program.md) | `medium` | 2 min | 1 min | 6 |
+| [verify:docker](round-17/06-verify-docker.md) | `medium` | 2 min | 1 min | 13 |
+
+## Round 18: corrections from round 17
+
+Two reviewers, two second opinions: the corrections, and the release with the documents.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Corrections](round-18/01-review-corrections.md) | `medium` | 4 min | 2 min | 28 |
+| [Review: Release and documents](round-18/02-review-release-and-documents.md) | `medium` | 4 min | 2 min | 35 |
+| [verify:corrections](round-18/03-verify-corrections.md) | `medium` | 1 min | 1 min | 3 |
+| [verify:release-docs](round-18/04-verify-release-docs.md) | `medium` | 1 min | 1 min | 8 |
 
 ## Logo: four drafts and a verdict
 

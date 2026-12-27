@@ -64,7 +64,8 @@ export class WebStore {
     this.#db = new Database(file, { create: true, strict: true });
     privateFile(file);
     this.#db.run('PRAGMA busy_timeout = 3000');
-    this.#db.run('PRAGMA journal_mode = WAL');
+    // Not WAL: it needs memory that is shared through a file, and not every file system of a home server can do that.
+    this.#db.run('PRAGMA journal_mode = DELETE');
     this.#db.run('PRAGMA secure_delete = ON');
     // The fixed id allows one account and one setup code at most, even if two requests race.
     this.#db.run(`CREATE TABLE IF NOT EXISTS account (

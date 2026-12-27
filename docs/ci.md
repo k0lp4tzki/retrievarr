@@ -18,6 +18,7 @@ flowchart LR
     T2[All tests<br>Linux and Windows]
     T3[Mutation tests<br>in 4 parts]
     T4[Long-term simulation<br>new random values]
+    T5[Docker image<br>started and attacked]
   end
   subgraph S [Is it secure?]
     direction TB
@@ -25,6 +26,7 @@ flowchart LR
     S2[Known vulnerabilities<br>in dependencies]
     S3[Static analysis<br>CodeQL]
     S4[Check<br>of the workflows]
+    S5[Known vulnerabilities<br>in the image]
   end
   F & S --> G{All checks passed}
   G -->|everything passed| M[Merging possible]
@@ -68,12 +70,24 @@ The "Actions" tab shows what has run since then.
 | Mutation tests | Builds in all [known mistakes](mutation-tests.md). If one goes unnoticed, the tests have become worse. |
 | Long-term simulation | Four runs over 90 days each for Radarr and Sonarr, with different random values every time. The values are in the result, so that an error can be repeated. |
 
+### The image
+
+The image is built once. Then `dev/check-image.ts` starts both containers, first with `compose.yaml`, then with the options from the templates for Unraid, and checks among other things:
+
+- Has Docker really applied every restriction, from the user to the read-only file system?
+- Does everything work: creating the account, connecting a stand-in Radarr, searching, the emergency stop, a restart, the reset of the login?
+- Can code that runs within the page reach the secret, the data of the worker or the socket? And can it if someone has mounted everything by mistake?
+- Do wrong rights, a second worker and a missing folder stop the start, and does the command from the log really repair it?
+
+The tested image is kept with the run for 30 days.
+
 ### Security
 
 | Check | What it does |
 |---|---|
 | Credentials | Gitleaks searches every commit, old ones too. In addition, a test of the project forbids keys, tokens and passwords in the source code. |
 | Dependencies | `bun audit` compares the development packages with known vulnerabilities. There are no dependencies at runtime. |
+| Vulnerabilities in the image | Grype compares the finished image with known vulnerabilities. Only serious ones for which there is a correction block merging. The scanner runs in a job of its own, so that it cannot change the image. |
 | Static analysis | CodeQL searches the program and the workflows with extended security rules. |
 | Workflows | Actionlint and zizmor check the checks themselves, for example for too many rights or injected commands. |
 
@@ -95,7 +109,7 @@ A free GitHub account is enough. Steps 5 to 9 only work with it once the reposit
    git config user.name "NAME"
    git config user.email "NOREPLY-ADDRESS"
    git add .
-   git commit -m "Version 0.2"
+   git commit -m "Version 0.3"
    git log --format="%an %ae %cn %ce"
    git remote add origin ADDRESS-OF-THE-REPOSITORY
    git push -u origin main
@@ -119,18 +133,31 @@ Step 7 also works on the command line. `OWNER/NAME` is your repository:
 gh api repos/OWNER/NAME/rulesets --method POST --input .github/rulesets/main.json
 ```
 
+### Before the first release
+
+1. Settings → Environments → New environment, name `release`. Tick "Required reviewers" and enter yourself. Without this, the release ends before anything is published.
+2. Settings → Secrets and variables → Actions → Variables: create `FIRST_IMAGE` with the value `yes`. Delete it again after the first image was published.
+3. As soon as the image is there, check without being signed in whether it can be downloaded. If not, make the package public in its settings. **This cannot be undone.** Then create the variable `IMAGE_IS_PUBLIC` with the value `yes`, so that the published image is scanned every day.
+4. Only then publish the draft of the release.
+
+You can check the origin of an image yourself:
+
+```
+gh attestation verify oci://ghcr.io/k0lp4tzki/retrievarr:0.3.0 --repo k0lp4tzki/retrievarr
+```
+
 ## What else runs
 
 | When | What |
 |---|---|
 | Every day | The same checks once more, because vulnerabilities become known without any change to the code. If something fails, GitHub sends an e-mail. If nothing happens in the repository for 60 days, GitHub switches this check off. It can be switched on again under "Actions". |
-| Every week | Dependabot suggests new versions, no earlier than seven days after they appear. These pull requests have to pass, too. This covers the actions and the development packages. Bun, Gitleaks and Actionlint are fixed in the workflows with version and checksum and have to be updated by hand. |
-| For a tag such as `v0.2.0` | Check everything, build an archive with checksum and proof of origin, create a **draft** of a release. A human has to publish it. This has never run so far. |
+| Every week | Dependabot suggests new versions, no earlier than seven days after they appear. These pull requests have to pass, too. This covers the actions, the development packages and Bun in the image. The other Bun, Gitleaks, Actionlint and Grype are fixed in the workflows with version and checksum and have to be updated by hand. |
+| For a tag such as `v0.3.0` | Check everything, then wait for a human to approve it. After that, the image that was tested is published unchanged, with a proof of origin. An existing version is never overwritten. Last comes a **draft** of a release with archive and checksums. This has never run so far. |
 
 ## How the checks protect themselves
 
 - **Fixed versions.** Foreign actions are pinned to a commit. Bun, Gitleaks, Actionlint and zizmor are also compared with a checksum, so a release that was exchanged later is noticed. Only the analysis program of CodeQL is loaded by GitHub without this comparison.
-- **Hardly any rights.** Every job may only read. The exceptions are CodeQL, for its findings, and the creation of a release.
+- **Hardly any rights.** Every job may only read. The exceptions are CodeQL, for its findings, and the release.
 - **No secrets.** The checks need no credentials. A foreign pull request therefore cannot steal any.
 
 ## Limits

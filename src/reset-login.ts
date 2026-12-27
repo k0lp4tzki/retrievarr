@@ -9,10 +9,8 @@ import { readWebConfig } from './shared/config.ts';
 import { Auth } from './web/auth.ts';
 import { WebStore } from './web/store.ts';
 
-try {
-  refuseRoot();
-  closeUmask();
-  const { dataDir } = readWebConfig({ ...process.env, RETRIEVARR_SOCKET: 'unused' });
+/** Returns what to tell the person at the server. The hint is for the case that there is nothing to reset. */
+export function resetLogin(dataDir: string, hint: string): string {
   const store = existsSync(join(dataDir, 'web.db')) ? new WebStore(dataDir) : null;
   // Otherwise a forgotten setting would reset a folder that is empty or was only tried out, while the old
   // password still works. The event is still there after a reset, so a lost code can be replaced.
@@ -20,10 +18,19 @@ try {
   const code = store && hadLogin ? new Auth(store).newSetupCode(true) : null;
   store?.close();
   if (!code) {
-    throw new StartError(`Nothing was reset. There is no login in ${dataDir}. If Retrievarr runs with RETRIEVARR_DATA, set it here as well.`);
+    throw new StartError(`Nothing was reset. There is no login in ${dataDir}. ${hint}`);
   }
-  console.log(`Zurückgesetzt / reset:  ${dataDir}\nEinrichtungscode / setup code:  ${code}`);
-} catch (error) {
-  console.error(error instanceof StartError ? error.message : String(error));
-  process.exitCode = 1;
+  return `Zurückgesetzt / reset:  ${dataDir}\nEinrichtungscode / setup code:  ${code}`;
+}
+
+if (import.meta.main) {
+  try {
+    refuseRoot();
+    closeUmask();
+    const { dataDir } = readWebConfig({ ...process.env, RETRIEVARR_SOCKET: 'unused' });
+    console.log(resetLogin(dataDir, 'If Retrievarr runs with RETRIEVARR_DATA, set it here as well.'));
+  } catch (error) {
+    console.error(error instanceof StartError ? error.message : String(error));
+    process.exitCode = 1;
+  }
 }

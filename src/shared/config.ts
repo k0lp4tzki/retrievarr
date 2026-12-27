@@ -31,6 +31,8 @@ export interface WorkerConfig {
 export interface WebConfig {
   readonly dataDir: string;
   readonly socket: string;
+  /** The user of the worker, if it is another one. Then the folder of the socket has to belong to that user. */
+  readonly workerUser?: number;
   readonly host: string;
   readonly port: number;
   /** Set when a reverse proxy provides HTTPS. Then only this address is answered. */

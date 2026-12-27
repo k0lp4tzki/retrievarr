@@ -8,7 +8,7 @@ Radarr and Sonarr decide what gets downloaded, based on your profile. Retrievarr
 
 ## Getting started
 
-All you need is [Bun](https://bun.sh) 1.4 or later. The program needs no other packages. You can connect Radarr from 5.10.4 and Sonarr from 4.0.10. Older versions leave out details in their answers without saying so.
+To run it permanently on a server, take the [containers](#docker-and-unraid). To try it out or to work on it, all you need is [Bun](https://bun.sh) 1.4 or later. The program needs no other packages. You can connect Radarr from 5.10.4 and Sonarr from 4.0.10. Older versions leave out details in their answers without saying so.
 
 To try it out, there is a demo with invented movies and series, without a real Radarr or Sonarr. In it, the simulated Radarr has already been searching for a few days, while Sonarr is still in the dry run. When the demo ends, everything is deleted, including the account:
 
@@ -33,6 +33,54 @@ The program runs as long as the window is open. What appears in it is the log. T
 
 The demo and the real program use the same port. While one of them is running, the other one does not start. You can run both at once with a different `RETRIEVARR_PORT` and in two different browsers, because in the same browser one signs you out of the other.
 
+## Docker and Unraid
+
+> [!NOTE]
+> The image appears with the first release of version 0.3. Until then, there is nothing to download under these names, and you have to build it yourself: `docker build -t ghcr.io/k0lp4tzki/retrievarr:0.3.0 -t ghcr.io/k0lp4tzki/retrievarr:latest .`
+
+Retrievarr consists of two containers from the same image. Only this way are the stored keys out of reach for the page.
+
+| Container | Task |
+|---|---|
+| `retrievarr` | The page, on port 7387. Has no access to the stored keys |
+| `retrievarr-worker` | Asks Radarr and Sonarr and starts the searches. Holds the keys, has no port |
+
+**The searches run in the worker.** If you stop only `retrievarr`, they go on. To end them, stop `retrievarr-worker`.
+
+**Unraid**
+
+1. Run this once in the terminal. If your appdata is somewhere else, change the paths:
+
+   ```
+   mkdir -p /mnt/user/appdata/retrievarr/web /mnt/user/appdata/retrievarr/worker && chown root:root /mnt/user/appdata/retrievarr && chmod 755 /mnt/user/appdata/retrievarr && chown 47381:47380 /mnt/user/appdata/retrievarr/web && chown 47382:47380 /mnt/user/appdata/retrievarr/worker && chmod 700 /mnt/user/appdata/retrievarr/web /mnt/user/appdata/retrievarr/worker
+   ```
+2. Copy both files from the folder [unraid](unraid) to `/boot/config/plugins/dockerMan/templates-user` on the server. In that folder, their names have to begin with `my-`, for example `my-retrievarr.xml`.
+3. Under Docker, click "Add Container", choose the template, and do the same for the second one. The order does not matter.
+4. The log of `retrievarr` shows the setup code. Open the page at the IP address of the server, port 7387.
+
+Never run "New Permissions" over appdata, because it opens all files to everyone. Retrievarr then ends within a minute. "Docker Safe New Perms" is fine. The "Console" button does not work, because there is no shell in the image.
+
+**Other systems**
+
+[compose.yaml](compose.yaml) contains both containers. The commands for the folders are at its top. Then run `docker compose up -d`.
+
+**Addresses of Radarr and Sonarr**
+
+Enter the IP address of the server with the port, for example `http://IP-ADDRESS:7878`. From within a container, `localhost` means the container itself, and names such as `http://radarr:7878` work only in a network that you have created for that. If an app has an address of its own, take that one. On Unraid, "Host access to custom networks" has to be switched on for this.
+
+**Backups**
+
+- The secret that opens the keys is in the Docker volume `retrievarr-secret`, and therefore not in a backup of appdata. If the volume is lost, for example with a new `docker.img`, you enter the keys again. Everything else stays.
+- Protect a backup of appdata all the same. Radarr and Sonarr keep their own keys in there in plain text.
+- **To restore one:** stop both containers, restore, start them, press the emergency stop at once, and then check settings and switches. An older state may have forgotten an emergency stop, and the old password counts again.
+
+**Updates and moving**
+
+- Update both containers together. With `compose.yaml`, enter the new version in both image lines, then run `docker compose up -d`. As long as their versions differ, searches go on, but nothing can be changed. The emergency stop works all the same.
+- If Retrievarr was running on another computer, end it there first. On the server, you begin anew. What was searched during the last 7 days waits there as well, but the limits start from zero. So switch searching on only 24 hours after the last search of the old one.
+
+If a container does not start, its log gives the reason, and with wrong rights also the command that repairs them.
+
 ## Switching on searches
 
 If you are happy with the plan, click "Switch searching on" for an app in the overview and confirm it with your password. Two things matter before you do:
@@ -46,7 +94,7 @@ After that it continues on its own, one search after the other:
 - **Waiting times:** Something that was searched and is still open gets its next turn only after 7 days, then after 14, then after 30, and from then on every 90 days. Searches that do not come from Retrievarr count as well.
 - **Pauses:** Retrievarr waits if 20 downloads are already pending in an app, if less than 50 GB would stay free on its disk, if the app reports that no indexer or no download client is ready, or if someone else is searching there at the moment. The overview gives the reason.
 - **Vanished files:** If more than 20 files are suddenly missing in an app, perhaps only a disk is not connected. Retrievarr then searches nothing there until the app finds them again or you say that they are really gone.
-- **Emergency stop:** As soon as searching is switched on for an app, the button for it is on every page. It applies to all apps and stays in force after a restart. You can only lift it with your password. Retrievarr cannot call back a search that an app has already taken over, and its downloads continue as well. If the emergency stop does not get through, the page tells you. In that case, stop the program. That ends the searching too.
+- **Emergency stop:** As soon as searching is switched on for an app, the button for it is on every page. It applies to all apps and stays in force after a restart. You can only lift it with your password. Retrievarr cannot call back a search that an app has already taken over, and its downloads continue as well. If the emergency stop does not get through, the page tells you. In that case, stop the program, or the container `retrievarr-worker`. That ends the searching too.
 
 You can see what was searched, and whether a download started right away, under "History".
 
@@ -54,7 +102,7 @@ You can see what was searched, and whether a download started right away, under 
 
 You enter the key only on the page. **It is stored only in encrypted form** (AES-256-GCM), in the database `data/worker/worker.db`. There is deliberately no way to pass it in through variables or files, because it would be there in plain text.
 
-- A random secret is used to decrypt it. It is in your user folder under `.retrievarr/master.key`, so it is neither in the data folder nor in the project folder. A copy of these folders is therefore not enough to read the keys.
+- A random secret is used to decrypt it. With containers, it is in a Docker volume of its own. Otherwise, it is in your user folder under `.retrievarr/master.key`, so it is neither in the data folder nor in the project folder. A copy of these folders is therefore not enough to read the keys.
 - **Never back up the data folder and the secret together in one place.** Whoever has both can read the keys. This cannot be avoided, because the program is meant to start without you as well. Take care if you back up your whole user folder: if the project is in it, the backup contains both. In that case, exclude `.retrievarr`.
 - If the secret is lost, you simply enter the keys again.
 - The log, the event list, error messages and the page itself never contain the key. A test starts the whole program and looks for the key in every file and every output, even in disguised form.
@@ -63,7 +111,7 @@ You enter the key only on the page. **It is stored only in encrypted form** (AES
 
 ## Settings
 
-You set everything you need day to day on the page. When it starts, the program reads these environment variables. If it finds an unknown name that begins with `RETRIEVARR_`, it does not start, so that no typo goes unnoticed. Give the full path for folders and files. The program does not expand shortcuts such as `~`, and does not start with those either.
+You set everything you need day to day on the page. In the containers, everything is fixed except for `RETRIEVARR_PUBLIC_URL`, `RETRIEVARR_TRUSTED_PROXIES` and `NODE_EXTRA_CA_CERTS`. When it starts, the program reads these environment variables. If it finds an unknown name that begins with `RETRIEVARR_`, it does not start, so that no typo goes unnoticed. Give the full path for folders and files. The program does not expand shortcuts such as `~`, and does not start with those either.
 
 | Variable | Meaning | If not set |
 |---|---|---|
@@ -78,9 +126,9 @@ You set everything you need day to day on the page. When it starts, the program 
 
 ## Access from other devices
 
-By default, only this computer can reach the page. There are two ways to open it to other devices:
+Without containers, only this computer can reach the page by default. In a container, it is open to your home network, as described under "Without HTTPS". There are two ways to open it to other devices:
 
-- **With HTTPS (recommended):** A reverse proxy on the same computer accepts the connection. Set `RETRIEVARR_PUBLIC_URL` to the address you open in the browser, and `RETRIEVARR_TRUSTED_PROXIES` to `127.0.0.1`. The proxy has to pass on the `Host` header unchanged and set `X-Forwarded-For` itself. In nginx, you do it like this:
+- **With HTTPS (recommended):** A reverse proxy on the same computer accepts the connection. Set `RETRIEVARR_PUBLIC_URL` to the address you open in the browser, and `RETRIEVARR_TRUSTED_PROXIES` to `127.0.0.1`. With containers, that is another address, see below. The proxy has to pass on the `Host` header unchanged and set `X-Forwarded-For` itself. In nginx, you do it like this:
 
   ```
   proxy_set_header Host $http_host;
@@ -88,7 +136,9 @@ By default, only this computer can reach the page. There are two ways to open it
   ```
 
   If the proxy runs on another device, the connection between it and Retrievarr is not encrypted, although the browser shows HTTPS.
-- **Without HTTPS:** Set `RETRIEVARR_HOST` to the IP address of the server and open the page with that address. Under a name such as `http://nas:7387`, Retrievarr answers only if exactly that is in `RETRIEVARR_PUBLIC_URL`. Everything can then be read on your own network: the password and the API key when you enter them, and your session with every click. Someone who intercepts just one click can use the page as you do for up to seven days, unless you sign out before that. Only what asks for the password again stays closed to them, such as switching searching on. Someone who intercepts the password can sign in at any time. The only remedy is to set up HTTPS first and then choose a new password. Nobody gets to see stored keys this way.
+
+  **With containers**, the proxy never arrives from `127.0.0.1`, but from its own address in the network of Docker, or from the gateway of that network. Sign in once through the proxy: the event list shows the address that belongs into `RETRIEVARR_TRUSTED_PROXIES`. Without it, everyone counts as one address, and wrong passwords from anyone can block new sign-ins for you as well. Give a container with a proxy a fixed address, because it can change otherwise. If the proxy runs on the server itself, open the port only for it, as `127.0.0.1:7387:7387`. Otherwise others could pretend to be any address.
+- **Without HTTPS:** Set `RETRIEVARR_HOST` to the IP address of the server, which is not needed with containers, and open the page with that address. Under a name such as `http://nas:7387`, Retrievarr answers only if exactly that is in `RETRIEVARR_PUBLIC_URL`. Everything can then be read on your own network: the password and the API key when you enter them, and your session with every click. Someone who intercepts just one click can use the page as you do for up to seven days, unless you sign out before that. Only what asks for the password again stays closed to them, such as switching searching on. Someone who intercepts the password can sign in at any time. The only remedy is to set up HTTPS first and then choose a new password. Nobody gets to see stored keys this way.
 
 Never expose the port directly to the internet. There is no switch that turns the login off.
 
@@ -98,16 +148,23 @@ Never expose the port directly to the internet. There is no switch that turns th
 bun run reset-login
 ```
 
+With containers:
+
+```
+docker exec retrievarr bun src/container.ts reset-login
+```
+
 This removes the account and all sessions and gives you a new setup code. Connections and settings stay. This is deliberately not possible through the page. If Retrievarr runs with `RETRIEVARR_DATA`, set the variable here as well. The command names the folder in which it did the reset, and aborts if no account was ever created there.
 
-## Limits of version 0.2
+## Limits of version 0.3
 
-- **So far, this version has started searches only in simulated apps, never in a real Radarr or Sonarr.** So begin with one app and small limits, and look at the first results.
+- **Experience with real apps is only just beginning.** The first searches in a real Sonarr started downloads without errors. Whether everything was imported correctly has not been evaluated yet, and in a real Radarr nothing was searched so far. So begin with one app and small limits, and look at the first results.
+- The containers are tested on GitHub, but nobody has used them on a real server for longer yet.
 - Retrievarr does not check yet whether a download was also imported. Quiet hours are still missing too, and so is protection against an app replacing the same title again and again.
-- When started with `bun run start`, both processes run under your user account. **Any program that runs under your user account can therefore read the database and the secret, and with them the keys.** Only with separate containers is access limited to those who have root rights on the server. Then the process with the page cannot read the stored keys either, even if someone takes it over.
+- Without containers, that is with `bun run start`, both processes run under your user account. **Any program that runs under your user account can therefore read the database and the secret, and with them the keys.** Only with separate containers is access limited to those who have root rights on the server. Then the process with the page cannot read the stored keys either, even if someone takes it over.
 - On Windows, the program does not check file permissions. Put the folder of the program in your user profile, because the data is in there too.
 - On Linux, all tests passed in the [first run on GitHub](docs/ci.md#the-first-run), but nobody has used Retrievarr there for longer yet.
-- There is no Docker image and no login with a second factor yet.
+- The image is for x86 processors only (amd64). There is no login with a second factor yet.
 - An independent review by a human is still to come. Until then, Retrievarr does not belong on the internet.
 
 ## Development
@@ -118,13 +175,14 @@ bun run check
 bun dev/prove-tests.ts
 ```
 
-`check` checks types, the links in the documents, all tests and known vulnerabilities in the two development packages. The tests start the whole program and also operate the page, though in a tiny simulated browser. Whether it looks good is something a person has to judge. `prove-tests` checks the tests themselves: it builds typical mistakes into copies of its own, several at the same time, and reports every one that the tests do not notice.
+`check` checks types, the links in the documents, all tests and known vulnerabilities in the two development packages. The tests start the whole program and also operate the page, though in a tiny simulated browser. Whether it looks good is something a person has to judge. `dev/check-image.ts` tests the finished image and needs Linux with Docker. `prove-tests` checks the tests themselves: it builds typical mistakes into copies of its own, several at the same time, and reports every one that the tests do not notice.
 
 | Folder | Content |
 |---|---|
 | `src/web` | Page, account and sessions. Cannot open stored keys, a key that is entered passes through once |
 | `src/worker` | Connections, encryption, access to Radarr and Sonarr, plan and searches. No network port |
 | `src/shared` | List of commands between the two, and shared checks |
+| `src/container.ts`, `docker`, `unraid` | Start in a container, settings and templates for it |
 | `test`, `dev` | Tests, demo with invented data, check of the tests |
 
 What Retrievarr is meant to do is described in [CONCEPT.md](CONCEPT.md), the security rules in [SECURITY-CONCEPT.md](SECURITY-CONCEPT.md). License: [AGPL-3.0](LICENSE).

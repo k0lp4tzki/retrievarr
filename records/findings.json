@@ -3121,5 +3121,221 @@
   "severity": "low",
   "severityAfterSecondOpinion": null,
   "justified": null
+ },
+ {
+  "round": "17",
+  "area": "program",
+  "no": 1,
+  "title": "When the rights of the socket folder change, the worker goes on searching, cannot be reached by the emergency stop, and counts as healthy",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "program",
+  "no": 2,
+  "title": "The group is never checked: a worker started with --user=47382 runs and searches, but the page cannot reach it",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "program",
+  "no": 3,
+  "title": "The repair command recursively takes over whatever folder was mounted, for example the whole appdata",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "program",
+  "no": 4,
+  "title": "After 'chown -R' to another user, the message claims a first start and leaves out the warning",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "program",
+  "no": 5,
+  "title": "With a proxy set in Docker, the page is reported as unhealthy although it works",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "program",
+  "no": 6,
+  "title": "docker stop is ignored while the program is still starting",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "program",
+  "no": 7,
+  "title": "reset-login in the container advises a setting that is ignored there",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "docker",
+  "no": 1,
+  "title": "\"and the first one still answers\" reads an old health status, so it cannot fail",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "docker",
+  "no": 2,
+  "title": "\"a worker whose data was opened to everyone ends\" only looks for the message, not for the end",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "docker",
+  "no": 3,
+  "title": "\"has every protection\" does not compare read-only mounts, tmpfs options or the restart policy",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "docker",
+  "no": 4,
+  "title": "\"the key is in no file\" does not search the two volumes",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "workflows",
+  "no": 1,
+  "title": "Every release after the first one stops, because the text for a missing version is never 'manifest unknown'",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "workflows",
+  "no": 2,
+  "title": "A beta is prepared as a normal release and can become 'Latest'",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "workflows",
+  "no": 3,
+  "title": "The test 'no check can fail without blocking the merge' misses the two simplest ways",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "workflows",
+  "no": 4,
+  "title": "With the containerd image store the release breaks after the version was already pushed",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "workflows",
+  "no": 5,
+  "title": "Repeating an older release moves 'latest' back",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "17",
+  "area": "workflows",
+  "no": 6,
+  "title": "The two variables that the first publication needs are explained nowhere in this copy",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "18",
+  "area": "corrections",
+  "no": 1,
+  "title": "The new repair command cannot repair everything that checkRights complains about: a folder whose name begins like the database blocks the start again and again",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "18",
+  "area": "release-docs",
+  "no": 1,
+  "title": "The HTTPS instructions give a proxy address that never matches in a container",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "18",
+  "area": "release-docs",
+  "no": 2,
+  "title": "compose.yaml pins the version, but the update instructions do not say that it has to be changed",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "18",
+  "area": "release-docs",
+  "no": 3,
+  "title": "The image that the README tells you to build is not the one that the Unraid templates use",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "18",
+  "area": "release-docs",
+  "no": 4,
+  "title": "CONCEPT.md still promises quiet hours and loop protection for 0.3 and calls 0.2 the built version",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "18",
+  "area": "release-docs",
+  "no": 5,
+  "title": "Two sentences about the protections of the containers do not match the code",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "18",
+  "area": "release-docs",
+  "no": 6,
+  "title": "The steps around the first publication are still not in the guide that the workflow points to",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
  }
 ]

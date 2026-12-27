@@ -6,6 +6,7 @@ const t = translator({
   name: ['Name', 'Name'],
   password: ['Passwort', 'Password'],
   forgot: ['Passwort vergessen? Zurücksetzen geht nur auf dem Server selbst, mit dem Befehl', 'Forgot your password? It can only be reset on the server itself, with the command'],
+  forgotDocker: ['In Docker:', 'In Docker:'],
   setup: ['Retrievarr einrichten', 'Set up Retrievarr'],
   setupWhy: [
     'Lege dein Konto an. Es gibt genau eines, und ohne Anmeldung ist hier nichts zu sehen.',
@@ -58,6 +59,7 @@ function loginForm() {
       send: ({ name = '', password = '' }) => enter({ name, password }),
     }),
     el('p', { class: 'hint' }, `${t('forgot')} `, el('code', {}, 'bun run reset-login')),
+    el('p', { class: 'hint' }, `${t('forgotDocker')} `, el('code', {}, 'docker exec retrievarr bun src/container.ts reset-login')),
   ];
 }
 

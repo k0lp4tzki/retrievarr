@@ -195,7 +195,12 @@ describe('the way to the part that searches', () => {
     await until(() => log.includes('socket_lost'));
     expect(existsSync(socket)).toBe(false);
     expect(log).not.toContain('socket_renewed');
-    Object.assign(system, { owner: () => 1000 });
+    // It is the folder of the right user, but others may put something into it.
+    Object.assign(system, { rights: () => ({ mode: 0o40770, uid: 1000 }), owner: () => 1000 });
+    await expect(client.run('search.stop', {})).rejects.toBeInstanceOf(WorkerGone);
+    await Bun.sleep(100);
+    expect(existsSync(socket)).toBe(false);
+    Object.assign(system, { rights: () => ({ mode: 0o40750, uid: 1000 }) });
     await until(() => log.includes('socket_renewed'));
     expect(await client.run('search.stop', {})).toEqual({ changed: true });
   });

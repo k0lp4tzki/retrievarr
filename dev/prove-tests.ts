@@ -34,6 +34,10 @@ const MEMORY = 'src/worker/store.ts';
 const COMMANDS = 'src/worker/handlers.ts';
 const PAGE = 'src/web/public/app.js';
 const SHARED = 'src/web/public/shared.js';
+const BOX = 'src/container.ts';
+const SOCKET = 'src/worker/server.ts';
+const CLIENT = 'src/web/worker-client.ts';
+const GUARD = 'src/shared/guard.ts';
 
 /** Windows ends the two processes in any case, and no program can send these signals there. */
 const NOT_ON_WINDOWS: Mistake[] = [
@@ -256,11 +260,11 @@ const MISTAKES: Mistake[] = [
   m("a session that is over counts if it cannot be deleted", "unwritable: a session that is over", AUTH, "      if (!isOver) return session;\n", "      return session;\n"),
   m("a full disk looks like a worker that is gone", "unwritable: whatever else fails", 'src/worker/server.ts', "error instanceof SQLiteError ? refusal('not_stored') : ", ""),
   m("a login is reset although nobody will ever see that", "unwritable: a forgotten password", STORE, "this.#note('login_reset', null, null, Date.now());", "this.addEvent('login_reset', null);"),
-  m("a socket that was tidied away stays away", "unwritable: is opened again", 'src/worker/server.ts', "    if (existsSync(socket)) return;\n", "    return;\n"),
+  m("a socket that was tidied away stays away", "unwritable: is opened again", 'src/worker/server.ts', "      if (existsSync(socket)) {\n", "      if (!false) {\n"),
   m("a folder that was tidied away stays away", "unwritable: is opened again", 'src/worker/server.ts', "      if (!existsSync(folder)) privateDir(folder);\n", ""),
-  m("the worker opens its socket in a folder of someone else", "unwritable: is never taken", 'src/worker/server.ts', "      requireOwnFolder(folder);\n", ""),
-  m("the socket is used through a link of someone else", "unwritable: is never taken", 'src/shared/guard.ts', " && system.owner(path) === me", ""),
-  m("new keys are sent through a folder of someone else", "unwritable: is never taken", 'src/web/worker-client.ts', "      requireOwnFolder(dirname(this.socket));\n", ""),
+  m("the worker opens its socket in a folder of someone else", "unwritable: is never taken", 'src/worker/server.ts', "      requireFolderOf(folder);\n", ""),
+  m("the socket is used through a link of someone else", "unwritable: is never taken", 'src/shared/guard.ts', " || system.owner(path) !== owner", ""),
+  m("new keys are sent through a folder of someone else", "unwritable: is never taken", 'src/web/worker-client.ts', "      requireFolderOf(dirname(this.socket), this.workerUser);\n", ""),
   m("nobody notices that the worker is gone", "unwritable: is mentioned in the log", 'src/web/worker-client.ts', "      if (!this.#isGone) this.log('worker_gone', { error: String(error) });\n", ""),
   m("a worker that is gone fills the log", "unwritable: is mentioned in the log", 'src/web/worker-client.ts', "      this.#isGone = true;\n", ""),
   m("marking text in the window holds up both processes", "start: is the only one that writes", 'src/start.ts', "stdio: ['ignore', 'pipe', 'pipe'],", "stdio: ['ignore', 'inherit', 'inherit'],"),
@@ -467,6 +471,70 @@ const MISTAKES: Mistake[] = [
   m('the logout leaves the token behind', 'page: ends with the logout', PAGE, "  await call('logout');\n  dropToken();", "  await call('logout');"),
   m('a new password signs out this device as well', 'page: a new password signs this device in', PAGE, '      keepToken(token);\n', ''),
   m('a late refusal signs out a newer login', 'page: a late refusal', 'src/web/public/shared.js', 'if (localStorage.getItem(TOKEN_NAME) === token) dropToken();', 'dropToken();'),
+  // Containers
+  m('a container runs as root', 'container: has the role of its user', BOX, "export function ownRole(): Role {\n  refuseRoot();", 'export function ownRole(): Role {'),
+  m('any user may be the page', 'container: has the role of its user', BOX, '  if (role && group === GROUP) return role;', "  if (me !== 0 && group === GROUP) return role ?? 'web';"),
+  m('page and worker are the same user', 'container: has the role of its user', BOX, 'worker: 47382 };', 'worker: 47381 };'),
+  m('the places in the container can be moved', 'container: has fixed places', BOX, 'if (env[name]?.trim() && !FREE[role].includes(name))', 'if (false)'),
+  m('an empty field in Unraid stops the start', 'container: has fixed places', BOX, 'if (env[name]?.trim() && ', 'if (env[name] !== undefined && '),
+  m('the page in the container cannot be reached', 'container: has fixed places', BOX, "RETRIEVARR_HOST: '0.0.0.0'", "RETRIEVARR_HOST: '127.0.0.1'"),
+  m('the page may have the secret', 'container: does not start without its folders', BOX, "if (role === 'web' && has(places.secret))", 'if (false)'),
+  m('a single file of the secret goes unnoticed', 'container: does not start without its folders', BOX, "path === place || path.startsWith(`${place}/`)", 'path === place'),
+  m('data without a folder on the server is lost', 'container: does not start without its folders', BOX, 'if (!mounted.includes(place))', 'if (false)'),
+  m('the secret is lost with the next update', 'container: does not start without its folders', BOX, "...(role === 'worker' ? [places.secret] : [])]) {", ']) {'),
+  m('a file system that can be written counts as protected', 'container: says which of its protections', BOX, "root?.[5]?.split(',').includes('ro')", "root?.[5]?.includes('ro')"),
+  m('capabilities that are left go unnoticed', 'container: says which of its protections', BOX, "/^0+$/.test(valueOf('CapBnd') ?? '')", "/^0+$/.test(valueOf('CapEff') ?? '0')"),
+  m('a missing no-new-privileges goes unnoticed', 'container: says which of its protections', BOX, "valueOf('NoNewPrivs') === '1'", "valueOf('NoNewPrivs') !== ''"),
+  m('a new folder that is open stops the start', 'container: starts with a new folder', BOX, "(existing.length > 0 && judgeRights(folder, me) !== 'fine')", "judgeRights(folder, me) !== 'fine'"),
+  m('files of others stop the start', 'container: starts with a new folder', BOX, '.filter((name) => name.startsWith(file))', ''),
+  m('a folder of another user is used', 'container: names the command', BOX, 'if (folder.uid !== me || ', 'if ('),
+  m('the repair gives the folder to the wrong one', 'container: names the command', BOX, 'const owner = `${USERS[role]}:', 'const owner = `${USERS.web}:'),
+  m('the repair hands the folder of the worker to the page', 'container: never offers to take', BOX, 'if (folder.uid === USERS[other])', 'if (false)'),
+  m('a database that was open is used again', 'container: stops at every single file', BOX, "if (verdict !== 'fine') stop(path);", ''),
+  m('a secret that was open is used again', 'container: stops at every single file', BOX, "...(role === 'worker' ? [{ place: places.secret, file: FILES.secret as string }] : [])", ''),
+  m('nobody is told that others could read the data', 'container: stops at every single file', BOX, 'const isNew = names?.length === 0;', 'const isNew = true;'),
+  m('a side file that is gone ends the program', 'container: does not stumble', BOX, "if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue;", ''),
+  m('a program goes on after a failed check', 'container: ends as soon as a check fails', BOX, '      end();\n', ''),
+  m('a failed check ends the program again and again', 'container: ends as soon as a check fails', BOX, "      clearInterval(timer);\n      print(", '      print('),
+  m('a worker that is gone counts as healthy', 'container: is told apart', BOX, '  } catch {\n    return false;\n  }\n}\n\nconst HELP', '  } catch {\n    return true;\n  }\n}\n\nconst HELP'),
+  m('a worker with a wrong group cannot be reached by the page', 'container: has the role of its user', BOX, 'if (role && group === GROUP) return role;', 'if (role) return role;'),
+  m('the repair takes over a folder with foreign things', 'container: takes a folder with foreign things', BOX, 'if (names && names.length > 0 && existing.length === 0)', 'if (false)'),
+  m('the repair changes everything below the folder', 'container: names the command', BOX, ' -maxdepth 1 ! -type l', ''),
+  m('a folder that shows nothing counts as new', 'container: does not call a folder new', BOX, '  } catch {\n    return null;', '  } catch {\n    return [];'),
+  m('a worker goes on although the page cannot get to it', 'container: of the worker ends', BOX, "  if (role === 'worker') checkWay(places);\n", ''),
+  m('a way that is closed to the page counts as open', 'container: of the worker ends', BOX, '(mode & 0o777) === 0o710', '(mode & 0o022) === 0'),
+  m('the wrong group on the way goes unnoticed', 'container: of the worker ends', BOX, ' && gid === GROUP && (mode', ' && (mode'),
+  m('a proxy makes the page look ill', 'container: is told apart', BOX, '  keepRequestsPrivate();\n', ''),
+  m('a stop during the start is lost', 'container: can be stopped while', 'src/shared/boot.ts', "    for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.on(signal, stop);\n    running = await start();\n", "    running = await start();\n    for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.on(signal, stop);\n"),
+  m('a container starts with any word', 'container: refuses to start with anything', BOX, "if (more.length > 0 || !['web', 'worker', 'health', 'reset-login'].includes(word ?? ''))", "if (!['web', 'worker', 'health', 'reset-login'].includes(word ?? ''))"),
+  m('the log names an address that leads nowhere', 'container: does not call its own address', 'src/web/net.ts', "host === '0.0.0.0' || host === '::'", "host === '0.0.0.0'"),
+  m('the page trusts a folder of its own', 'container: meet in the folder', CLIENT, 'requireFolderOf(dirname(this.socket), this.workerUser);', 'requireFolderOf(dirname(this.socket));'),
+  m('the page trusts a folder that others can change', 'container: meet in the folder', GUARD, 'if ((mode & 0o022) !== 0)', 'if ((mode & 0o002) !== 0)'),
+  m('the worker starts in a folder of someone else', 'container: the worker opens no socket', SOCKET, '  requireFolderOf(dirname(socket));\n  clearOldSocket(socket);', '  clearOldSocket(socket);'),
+  m('a page of another version can change something', 'container: with different versions', SOCKET, 'if (!isSameVersion && command !== FOR_EVERY_VERSION) throw new OtherVersion();', ''),
+  m('the emergency stop needs the same version', 'container: with different versions', SOCKET, 'if (!isSameVersion && command !== FOR_EVERY_VERSION)', 'if (!isSameVersion)'),
+  m('another version looks like a worker that is gone', 'container: with different versions', CLIENT, '    if (status === OTHER_VERSION) throw new OtherWorkerVersion();\n', ''),
+  m('a second worker takes over the socket', 'container: are impossible', 'src/worker/main.ts', '  await requireFreeSocket(config.socket);\n', ''),
+  m('a worker that hangs counts as gone', 'container: one that hangs', SOCKET, "  throw new StartError(`Another worker", "  if (patience > 0) return;\n  throw new StartError(`Another worker"),
+  m('a worker cannot start again after a crash', 'container: one that hangs', SOCKET, "=== 'FailedToOpenSocket' || (error as { code?: unknown }).code === 'ConnectionRefused') return;", "=== 'nothing') return;"),
+  m('a worker that nobody can stop any more goes on', 'container: if it happens all the same', SOCKET, '        leave();\n', ''),
+  m('a system that says nothing ends the worker', 'container: if it happens all the same', SOCKET, 'if (own === null || found === null || found === own) return;', 'if (found === own) return;'),
+  // The image
+  m('the image is built on any Bun', 'image: is built on a fixed Bun', 'Dockerfile', '-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a', '-distroless'),
+  m('the image contains whatever lies around', 'image: contains only the program', '.dockerignore', '\n*\n', '\n'),
+  m('the image starts as root', 'image: contains only the program', 'Dockerfile', '\nUSER 47381:47380', ''),
+  m('everyone can open the volume of the secret', 'image: prepares the two volumes', 'Dockerfile', "['/secret', 0o700]", "['/secret', 0o755]"),
+  m('a typing error loads a package from the internet', 'image: loads no packages', 'docker/bunfig.toml', 'auto = "disable"', 'auto = "fallback"'),
+  m('compose.yaml forgets a protection', 'image: are all in compose.yaml', 'compose.yaml', '    user: "47382:47380"\n    read_only: true\n', '    user: "47382:47380"\n'),
+  m('compose.yaml gives the secret to the page', 'image: are all in compose.yaml', 'compose.yaml', '      - run:/run/retrievarr:ro\n', '      - run:/run/retrievarr:ro\n      - secret:/secret\n'),
+  m('a template forgets a protection', 'image: are all in the templates', 'unraid/retrievarr-worker.xml', ' --cap-drop=ALL', ''),
+  m('a template mounts both folders of the data', 'image: are all in the templates', 'unraid/retrievarr.xml', 'appdata/retrievarr/web</Config>', 'appdata/retrievarr</Config>'),
+  m('a failed check of the image does not block the merge', 'image: no check can fail', '.github/workflows/checks.yml', 'simulation, image, secrets', 'simulation, secrets'),
+  m('after a failure, the last job is skipped', 'image: no check can fail', '.github/workflows/checks.yml', '    if: always()\n', ''),
+  m('any result counts as passed', 'image: no check can fail', '.github/workflows/checks.yml', 'all(.[]; .result == "success")', 'true'),
+  m('a check may fail', 'image: no check can fail', '.github/workflows/checks.yml', '  image-scan:\n', '  image-scan:\n    continue-on-error: true\n'),
+  m('an image is published without a person', 'image: only one job may publish', '.github/workflows/release.yml', '    environment: release\n', ''),
+  m('an image is published before the checks are through', 'image: only one job may publish', '.github/workflows/release.yml', 'needs: [checks, ready]', 'needs: [ready]'),
 ];
 
 const work = mkdtempSync(join(tmpdir(), 'rtv-prove-'));
@@ -493,6 +561,18 @@ function copy(name: string): string {
   const dir = join(work, name);
   cpSync(PROJECT, dir, { recursive: true, filter: (path) => !/[\\/](node_modules|data|\.git)$/.test(path) });
   return dir;
+}
+
+/** Windows sometimes keeps a folder locked for a while. That says nothing about the tests, so it must not end the check. */
+async function tidy(dir: string): Promise<void> {
+  for (let i = 0; i < 60; i++) {
+    try {
+      return rmSync(dir, { recursive: true, force: true });
+    } catch {
+      await Bun.sleep(500);
+    }
+  }
+  console.log(`Could not be deleted: ${dir}`);
 }
 
 /** Several at once, but not so many that they get in each other's way. */
@@ -553,8 +633,8 @@ await forEach(chosen, async (mistake, index) => {
     // A program that does not even start proves nothing about the test.
     console.log(result === 'passed' ? `MISSED    ${what}  ->  ${test}, ${file}` : `BROKEN    ${what}  ->  ${test}, ${file}\n${result.broken}`);
   }
-  rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  await tidy(dir);
 });
-rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+await tidy(work);
 console.log(`\n${chosen.length - bad} of ${chosen.length} mistakes were noticed.`);
 process.exit(bad > 0 ? 1 : 0);

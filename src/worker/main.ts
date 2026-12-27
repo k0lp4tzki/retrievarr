@@ -6,7 +6,7 @@ import { createHandlers } from './handlers.ts';
 import { identify } from './library.ts';
 import { Scanner } from './scanner.ts';
 import { Searcher } from './searcher.ts';
-import { serveCommands } from './server.ts';
+import { requireFreeSocket, serveCommands } from './server.ts';
 import { WorkerStore } from './store.ts';
 import { Vault } from './vault.ts';
 
@@ -32,4 +32,10 @@ export function startWorker(config: WorkerConfig, log: Log = createLog('worker')
   };
 }
 
-if (import.meta.main) boot(() => startWorker(readWorkerConfig(process.env)));
+/** The way to start it as a program of its own. */
+export async function runWorker(config: WorkerConfig): Promise<{ stop(): void }> {
+  await requireFreeSocket(config.socket);
+  return startWorker(config);
+}
+
+if (import.meta.main) await boot(() => runWorker(readWorkerConfig(process.env)));

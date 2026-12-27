@@ -21,7 +21,17 @@ import {
   type Infer,
 } from './schema.ts';
 
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
+
+/**
+ * Page and worker are updated one after the other. Every request names the version of the page here, and the
+ * worker carries out a command only if it is its own, because the same name could mean something else.
+ */
+export const VERSION_HEADER = 'X-Retrievarr-Version';
+/** The answer to a page of another version. */
+export const OTHER_VERSION = 426;
+/** The emergency stop always works. That is why its request and its answer must stay as they are for good. */
+export const FOR_EVERY_VERSION: Command = 'search.stop';
 
 export const KINDS = ['radarr', 'sonarr'] as const;
 export type Kind = (typeof KINDS)[number];

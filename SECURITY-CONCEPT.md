@@ -1,6 +1,6 @@
 # Retrievarr: security concept
 
-As of December 26, 2026. "Retrievarr" is a working title. This document comes before every line of code: a feature that breaks a rule is not built.
+As of December 27, 2026. "Retrievarr" is a working title. This document comes before every line of code: a feature that breaks a rule is not built.
 
 ## 1. What we protect
 
@@ -13,7 +13,7 @@ As of December 26, 2026. "Retrievarr" is a working title. This document comes be
 
 **Attackers we expect:** unknown or infected devices on the home network, the open internet if port forwarding is set up wrongly, malicious websites in the user's browser, crafted release names from indexers, and compromised dependencies.
 
-**What we cannot protect against:** Whoever has root rights on the Docker host can also get at the keys. So far, Retrievarr runs without a container. In that case, any program that runs under the same user can do the same, because it can read the database and the secret.
+**What we cannot protect against:** Whoever has root rights on the Docker host, or may use Docker there, can also get at the keys. Without containers, any program that runs under the same user can do the same, because it can read the database and the secret.
 
 ## 2. Basic rules
 
@@ -97,13 +97,30 @@ This is based on the public report on Huntarr 9.4.2. It lists 20 findings one by
 - The default is the dry run. There can be another app behind a new address, so a connection with a new address starts in the dry run again as well.
 - If no recycling bin is set up in Radarr or Sonarr, searching can be switched on only if you confirm this separately.
 - **Upper limits** per hour and for 24 hours also apply after a restart, with a clock that is changed while the program is running, and for a connection that was deleted and created again. The exceptions are under "Known limits". Maximum values in the code prevent wrong settings from overloading indexers. The same app cannot be connected under two addresses.
-- **The emergency stop** takes effect before every single search, even if it is already prepared, and stays in place after a restart. It also works when the disk is full. Then the page says that it could not be stored. In that case, however, nobody can sign in any more. If you are not already signed in by then, end the program. That halts the searches just the same. The stop counts as having got through only if Retrievarr itself confirms it, not just any answer from a proxy in front of it.
+- **The emergency stop** takes effect before every single search, even if it is already prepared, and stays in place after a restart. It also works when the disk is full. Then the page says that it could not be stored. In that case, however, nobody can sign in any more. If you are not already signed in by then, end the program, or with containers the one called `retrievarr-worker`. That halts the searches just the same. Stopping only the container with the page does not. The stop counts as having got through only if Retrievarr itself confirms it, not just any answer from a proxy in front of it.
 - **If more than 20 files vanish** within 24 hours, Retrievarr searches nothing more in this app until the app finds the files again or someone confirms with the password that they are gone. Only as many are confirmed as the page has shown. If a file turns out to be missing only at the last look right before a search, Retrievarr first checks the whole library. Otherwise, after a drive has failed, it would bit by bit have everything downloaded again.
 - **When in doubt, do not search:** If an app does not answer properly, if the settings are unreadable, or if it is unclear whether a search arrived, nothing is repeated. The titles of that search then wait as if they had been searched.
 
 ## 8. Container
 
-No root, read-only file system, `cap_drop: ALL`, `no-new-privileges`, only a small data directory is writable. In the example configuration, the port is bound only locally. For access from outside, a VPN or a reverse proxy with HTTPS is intended.
+Two containers from the same image. They talk only through a socket file, not over the network.
+
+| | `retrievarr` (page) | `retrievarr-worker` (searches) |
+|---|---|---|
+| User | 47381:47380 | 47382:47380 |
+| Port | 7387 | none |
+| Own data | account, sessions, event list | connections with encrypted keys, history, limits |
+| Secret | **not mounted** | mounted |
+| Folder of the socket | may connect, but change nothing | owns it |
+
+- **Separated twice.** The page does not have the folders of the worker, and it would have no rights to them either. The numbers of the users belong to no one else. On Unraid, many containers run as 99:100, and each of them could otherwise read the data.
+- **No root, read-only file system, no capabilities, `no-new-privileges`, a limited number of processes.** Only its own volumes and a small `/tmp` in memory can be written. The page has the folder of the socket read-only. No media folders and no Docker socket. An image cannot demand these restrictions itself. They are in `compose.yaml` and in the templates, and a test compares each of them with one fixed list. As root it does not start. If the read-only file system, the dropped capabilities or `no-new-privileges` are missing, the log says so.
+- **No shell in the image,** and no package manager. The program belongs to root and cannot change itself. Bun loads no packages and no `.env` files.
+- **Rights are checked at every start and then every minute.** If the data or the secret belongs to someone else or is open to others, the container ends and names a command that repairs it. It also ends if its data folder is not mounted, or if the page has the secret.
+- **Only one worker.** If one already answers at the socket, a second does not start, because the emergency stop would reach only one of them. If its socket is replaced, a worker ends.
+- **Different versions** of page and worker change nothing about each other. Only the emergency stop works all the same.
+- **The secret is in a Docker volume of its own,** so that a backup of the data folders does not contain it.
+- **The port is open to the home network,** without encryption. This was a deliberate decision: on a server without a screen, an address that only the server itself can reach would be of no use. For access from outside, a VPN or a reverse proxy with HTTPS is intended.
 
 ## 9. Handling security reports
 
@@ -123,7 +140,7 @@ No root, read-only file system, `cap_drop: ALL`, `no-new-privileges`, only a sma
 
 Nobody can promise absolute security. These rules make sure that the known mistakes are noticed automatically and that a new mistake does as little damage as possible.
 
-## 11. State of version 0.2
+## 11. State of version 0.3
 
 | No. | Test in `test/` | What it shows |
 |---|---|---|
@@ -139,7 +156,7 @@ Nobody can promise absolute security. These rules make sure that the known mista
 | 14 | `login` | Argon2id with 64 MiB and three passes |
 | 16, 17 | `arr`, `robust` | Answers that hang, never end or are wrong are cut off. Huge or deliberately awkward lists make no page unusable and take up only a limited amount of memory |
 | 18 | `source` | No runtime dependencies, fixed versions. `bun run check` looks for known vulnerabilities when run by hand. CI on GitHub does so too, for every pull request and daily |
-| 19 | `.github/workflows` | Actions are pinned to commits, the workflows themselves are checked, and archives get a proof of origin (only with the first release, so this part has never run). Signed images and SBOM come with the Docker image |
+| 19 | `.github/workflows` | Actions are pinned to commits, the workflows themselves are checked, and images and archives get a proof of origin. The image is built once, tested, scanned, and published unchanged after a person has approved it. The publishing part has never run. There is no SBOM yet |
 
 **In addition for 0.2:**
 
@@ -151,9 +168,24 @@ Nobody can promise absolute security. These rules make sure that the known mista
 | Emergency stop | `searcher`, `switches`, `controls`, `states`, `unwritable` | It also stops a search that is just about to go out, works even with a full disk, and survives a restart as soon as it is stored. If it does not get through, the message about that stays, even beyond a session that has expired |
 | Consideration | `condition`, `searcher` | With a full queue, too little space, missing indexers or vanished files, nothing goes out |
 
+**In addition for 0.3:**
+
+| Rule | Test | What it shows |
+|---|---|---|
+| Roles and rights | `test/container` | Wrong users, folders that are missing, swapped or open, and a secret at the page stop the start. The same check runs every minute |
+| One worker, one version | `test/container` | A second worker does not start, a replaced socket ends the first one, and the emergency stop works across versions |
+| Restrictions | `test/image` | `compose.yaml` and both templates contain exactly the fixed list |
+| The real image | `dev/check-image.ts` | Runs on GitHub only. Starts both containers in both ways and tries, from within the page, to reach the secret, the data and the socket. Also with everything mounted by mistake |
+
 The tests themselves are checked with `dev/prove-tests.ts`: it builds typical mistakes into the program and reports every one that no test notices.
 
 **Known limits:**
+
+- Whoever has taken over the page cannot read stored keys. But they can read along what is typed in afterwards: passwords and new keys. They can also do everything the page can do, without a password: switch searching on up to the fixed maximum values, and lift the emergency stop.
+- An encrypted key in the backup of Retrievarr does not protect a backup that also contains Radarr and Sonarr. Both keep their own API key in plain text in their data folder.
+- "New Permissions" of Unraid opens all files to everyone. If it runs over the data folders, the worker notices within a minute and ends, but until then other containers may have read them. "Docker Safe New Perms" leaves them alone.
+- If an old backup is restored, an emergency stop that was pressed since then is gone, and the old password counts again.
+- The containers have not been used on a real Unraid server for longer yet.
 
 - On Windows, the file permissions that are checked do not exist; there, the user profile provides the protection. On Linux, all tests passed in the [first run on GitHub](docs/ci.md#the-first-run), but nobody has used the program there for longer yet.
 - Whoever sends wrong passwords can block new sign-ins for as long as they keep going. This affects only their own network address and addresses from which nobody has signed in during the last 30 days. Behind a proxy that is not listed, everyone has the same address. These limits never affect existing sessions or the setup code.
