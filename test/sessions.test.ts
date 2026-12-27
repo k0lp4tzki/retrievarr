@@ -113,13 +113,14 @@ describe('sessions', () => {
 test('a flood of one kind of event does not push out the others', () => {
   const store = new WebStore(tempDir());
   store.addEvent('login_ok', '10.0.0.66');
-  for (let i = 0; i < 1500; i++) store.addEvent(i % 2 ? 'login_failed' : 'settings_changed', '10.0.0.7');
+  for (let i = 0; i < 1100; i++) store.addEvent(i % 2 ? 'login_failed' : 'settings_changed', '10.0.0.7');
   const events = store.events(50);
   expect(events).toHaveLength(101);
   expect(events.at(-1)).toMatchObject({ event: 'login_ok', address: '10.0.0.66' });
   expect(store.events(10_000)).toHaveLength(1001);
   store.close();
-});
+  // Every event waits for the disk, and on GitHub that can take very long on Windows.
+}, 180_000);
 
 test('events also go to the log, which nobody can fill or empty through the page', async () => {
   const { app, browser } = await signedIn();

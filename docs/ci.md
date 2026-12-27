@@ -61,6 +61,11 @@ On Windows, everything passed now. But the long-term simulation, which tries oth
 
 With version 0.3, the image was built and started for the first time: [run of December 27, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52091091083). Both containers started, had every protection, searched and stopped, and a page that someone has taken over could reach neither the secret nor the socket. Then the check killed the worker, **and it did not start again**. On Linux, Bun has another name for the error that a socket without a program behind it causes. The worker took the remains of the crash for a second worker and refused to start. Only a test that runs on Linux could notice that, and it did, too. So two of the four parts of the mutation tests, which need working tests, stopped as well. The worker knows both names now, and a new test checks them on every system. The check of the workflows also objected to a file that had the same name as the one it was made from.
 
+With that correction, [the image passed its whole check](https://github.com/k0lp4tzki/retrievarr/actions/runs/52093041388), from the first start to the templates for Unraid, and all tests on Linux passed. Two other jobs failed:
+
+- **Vulnerabilities in the image.** The image of Bun contained an outdated system library, glibc, with four serious vulnerabilities that Debian had already corrected. Only Bun itself is taken from there now. Everything else comes from Google's distroless image, which is renewed more often.
+- **All tests on Windows.** A test that saves 1500 events took longer than the minute it had, because every one of them waits for the disk twice. The program now saves an event in one step, the test needs fewer of them and has more time.
+
 The "Actions" tab shows what has run since then.
 
 ## What is checked

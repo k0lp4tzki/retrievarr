@@ -184,14 +184,17 @@ export class WebStore {
     }
   }
 
+  /** In one step, so that the disk is only waited for once. */
   #note(event: EventName, address: string | null, detail: string | null, at: number): void {
-    this.#db.query('INSERT INTO events (at, event, address, detail) VALUES (?, ?, ?, ?)').run(at, event, address, detail);
-    this.#db
-      .query(
-        `DELETE FROM events WHERE event = $event
-         AND id <= (SELECT id FROM events WHERE event = $event ORDER BY id DESC LIMIT 1 OFFSET $keep)`,
-      )
-      .run({ event, keep: KEEP_EVENTS });
+    this.#db.transaction(() => {
+      this.#db.query('INSERT INTO events (at, event, address, detail) VALUES (?, ?, ?, ?)').run(at, event, address, detail);
+      this.#db
+        .query(
+          `DELETE FROM events WHERE event = $event
+           AND id <= (SELECT id FROM events WHERE event = $event ORDER BY id DESC LIMIT 1 OFFSET $keep)`,
+        )
+        .run({ event, keep: KEEP_EVENTS });
+    })();
   }
 
   /** The newest ones first, and of each kind only so many. */

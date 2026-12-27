@@ -4,8 +4,8 @@
   "passed": 491,
   "failed": 0,
   "skipped": 3,
-  "checks": 16489,
-  "seconds": 135.8647116
+  "checks": 16493,
+  "seconds": 130.3961628
  },
  "tests": [
   {
@@ -14,7 +14,7 @@
    "name": "are only read by a check, and only at the agreed addresses",
    "result": "passed",
    "checks": 88,
-   "seconds": 0.161019
+   "seconds": 0.244951
   },
   {
    "file": "arr",
@@ -22,7 +22,7 @@
    "name": "get the key only with a valid certificate, whatever a variable of the system says",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.142503
+   "seconds": 0.073839
   },
   {
    "file": "arr",
@@ -30,7 +30,7 @@
    "name": "a certificate of one's own counts only if someone names its file",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.431285
+   "seconds": 0.237817
   },
   {
    "file": "arr",
@@ -38,7 +38,7 @@
    "name": "that never answers or never finishes is given up in time",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.81297
+   "seconds": 0.86244
   },
   {
    "file": "arr",
@@ -46,7 +46,7 @@
    "name": "that sends without end is cut off",
    "result": "passed",
    "checks": 4,
-   "seconds": 2.910905
+   "seconds": 2.130528
   },
   {
    "file": "arr",
@@ -54,7 +54,7 @@
    "name": "that sends a tiny file which unpacks to 50 MB is not unpacked",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.196023
+   "seconds": 0.136491
   },
   {
    "file": "arr",
@@ -62,7 +62,7 @@
    "name": "that sends something else is refused, without its text reaching anyone",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.008927
+   "seconds": 0.01827
   },
   {
    "file": "arr",
@@ -70,7 +70,7 @@
    "name": "gets the same reading as from the standard parser, wherever its answer is cut",
    "result": "passed",
    "checks": 12002,
-   "seconds": 0.797669
+   "seconds": 1.167103
   },
   {
    "file": "arr",
@@ -78,7 +78,7 @@
    "name": "does not hold up the page or the other app",
    "result": "passed",
    "checks": 8,
-   "seconds": 2.892648
+   "seconds": 2.262683
   },
   {
    "file": "arr",
@@ -86,7 +86,7 @@
    "name": "ends at once when the connection is deleted",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.36776
+   "seconds": 0.368351
   },
   {
    "file": "arr",
@@ -94,7 +94,7 @@
    "name": "asks for nothing more after the first failure",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.481423
+   "seconds": 0.397774
   },
   {
    "file": "arr",
@@ -102,7 +102,7 @@
    "name": "of an app that answers just quickly enough every time does not go on forever",
    "result": "passed",
    "checks": 3,
-   "seconds": 1.405348
+   "seconds": 1.227675
   },
   {
    "file": "arr",
@@ -110,7 +110,7 @@
    "name": "absurd values from an app break no page",
    "result": "passed",
    "checks": 8,
-   "seconds": 4.867066
+   "seconds": 4.696196
   },
   {
    "file": "arr",
@@ -118,7 +118,7 @@
    "name": "of cloud credential services and special ranges are never contacted",
    "result": "passed",
    "checks": 27,
-   "seconds": 0.001631
+   "seconds": 0.002187
   },
   {
    "file": "arr",
@@ -126,7 +126,7 @@
    "name": "cannot be disguised by another notation or by a name",
    "result": "passed",
    "checks": 16,
-   "seconds": 0.001298
+   "seconds": 0.001056
   },
   {
    "file": "arr",
@@ -134,7 +134,7 @@
    "name": "are only accepted in a simple form",
    "result": "passed",
    "checks": 20,
-   "seconds": 0.000581
+   "seconds": 0.000632
   },
   {
    "file": "condition",
@@ -142,7 +142,7 @@
    "name": "counts a season in one download once, and its size as well",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.01222
+   "seconds": 0.009211
   },
   {
    "file": "condition",
@@ -150,7 +150,7 @@
    "name": "may be long, but not endless",
    "result": "passed",
    "checks": 2,
-   "seconds": 1.747114
+   "seconds": 2.019034
   },
   {
    "file": "condition",
@@ -158,7 +158,7 @@
    "name": "with absurd values is refused or understood as nothing, never as a number that breaks the sum",
    "result": "passed",
    "checks": 13,
-   "seconds": 0.011173
+   "seconds": 0.015967
   },
   {
    "file": "condition",
@@ -166,7 +166,7 @@
    "name": "one answer that is missing is enough to know nothing",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.005647
+   "seconds": 0.006026
   },
   {
    "file": "condition",
@@ -174,7 +174,7 @@
    "name": "a drive that says nonsense about its space does not make the other folders unreadable",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.001388
+   "seconds": 0.001503
   },
   {
    "file": "condition",
@@ -182,7 +182,7 @@
    "name": "a folder may name many things that the app does not know, but not without end",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.675305
+   "seconds": 0.669039
   },
   {
    "file": "condition",
@@ -190,7 +190,7 @@
    "name": "something lies in the innermost folder that contains it",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.001594
+   "seconds": 0.001683
   },
   {
    "file": "container",
@@ -198,7 +198,7 @@
    "name": "has the role of its user and of nobody else",
    "result": "passed",
    "checks": 14,
-   "seconds": 0.000931
+   "seconds": 0.001931
   },
   {
    "file": "container",
@@ -206,7 +206,7 @@
    "name": "has fixed places, and takes only the settings that belong to its role",
    "result": "passed",
    "checks": 20,
-   "seconds": 0.008197
+   "seconds": 0.00947
   },
   {
    "file": "container",
@@ -214,7 +214,7 @@
    "name": "does not start without its folders, and the page not with the secret",
    "result": "passed",
    "checks": 16,
-   "seconds": 0.001249
+   "seconds": 0.002243
   },
   {
    "file": "container",
@@ -222,7 +222,7 @@
    "name": "says which of its protections are missing",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.000654
+   "seconds": 0.001416
   },
   {
    "file": "container",
@@ -230,7 +230,7 @@
    "name": "starts with a new folder, whatever its rights, as long as it is its own",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.006952
+   "seconds": 0.006249
   },
   {
    "file": "container",
@@ -238,7 +238,7 @@
    "name": "names the command for a folder that Unraid or Docker has created",
    "result": "passed",
    "checks": 14,
-   "seconds": 0.009209
+   "seconds": 0.005428
   },
   {
    "file": "container",
@@ -246,7 +246,7 @@
    "name": "takes a folder with foreign things in it for the wrong one, and offers no command",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.004855
+   "seconds": 0.006443
   },
   {
    "file": "container",
@@ -254,7 +254,7 @@
    "name": "does not call a folder new if it cannot look into it",
    "result": "passed",
    "checks": 16,
-   "seconds": 0.004031
+   "seconds": 0.008616
   },
   {
    "file": "container",
@@ -262,7 +262,7 @@
    "name": "of the worker ends if the page and its emergency stop could no longer get through",
    "result": "passed",
    "checks": 12,
-   "seconds": 0.003724
+   "seconds": 0.005113
   },
   {
    "file": "container",
@@ -270,7 +270,7 @@
    "name": "never offers to take the folder of the other one",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.002871
+   "seconds": 0.00301
   },
   {
    "file": "container",
@@ -278,7 +278,7 @@
    "name": "stops at every single file and folder that others can open, and says what that may have meant",
    "result": "passed",
    "checks": 48,
-   "seconds": 0.019981
+   "seconds": 0.016646
   },
   {
    "file": "container",
@@ -286,7 +286,7 @@
    "name": "does not stumble over a side file that is gone a moment later",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.015723
+   "seconds": 0.009044
   },
   {
    "file": "container",
@@ -294,7 +294,7 @@
    "name": "ends as soon as a check fails while it is running, and only once",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.124359
+   "seconds": 0.103397
   },
   {
    "file": "container",
@@ -302,7 +302,7 @@
    "name": "is told apart from one that does not answer",
    "result": "passed",
    "checks": 6,
-   "seconds": 1.784574
+   "seconds": 1.696202
   },
   {
    "file": "container",
@@ -310,7 +310,7 @@
    "name": "refuses to start with anything but its few words",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.424195
+   "seconds": 0.483353
   },
   {
    "file": "container",
@@ -318,7 +318,7 @@
    "name": "of the page can reset a forgotten password",
    "result": "passed",
    "checks": 2,
-   "seconds": 1.642258
+   "seconds": 1.684133
   },
   {
    "file": "container",
@@ -326,7 +326,7 @@
    "name": "can be stopped while it is still starting",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.176009
+   "seconds": 0.185464
   },
   {
    "file": "container",
@@ -334,7 +334,7 @@
    "name": "does not call its own address the one of the server",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000179
+   "seconds": 0.000195
   },
   {
    "file": "container",
@@ -342,7 +342,7 @@
    "name": "meet in the folder of the worker, and in no other",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.007899
+   "seconds": 0.037342
   },
   {
    "file": "container",
@@ -350,7 +350,7 @@
    "name": "the worker opens no socket in a folder of someone else, not even at the start",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.00091
+   "seconds": 0.001217
   },
   {
    "file": "container",
@@ -358,7 +358,7 @@
    "name": "with different versions, only the emergency stop goes through, both ways round",
    "result": "passed",
    "checks": 12,
-   "seconds": 0.021833
+   "seconds": 0.041758
   },
   {
    "file": "container",
@@ -366,7 +366,7 @@
    "name": "the form of the emergency stop never changes, because an older page has to be able to press it",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.000155
+   "seconds": 0.000154
   },
   {
    "file": "container",
@@ -374,7 +374,7 @@
    "name": "are impossible: the second one does not start, and the first one keeps its socket",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.212795
+   "seconds": 0.105062
   },
   {
    "file": "container",
@@ -382,7 +382,7 @@
    "name": "a socket left over from a crash is recognized on every system, and nothing else is taken for one",
    "result": "passed",
    "checks": 11,
-   "seconds": 0.000609
+   "seconds": 0.000572
   },
   {
    "file": "container",
@@ -390,7 +390,7 @@
    "name": "one that hangs or hangs up counts as well, one that has crashed does not",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.293052
+   "seconds": 0.382515
   },
   {
    "file": "container",
@@ -398,7 +398,7 @@
    "name": "if it happens all the same, the one that nobody can stop any more ends itself",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.214389
+   "seconds": 0.208418
   },
   {
    "file": "container",
@@ -406,7 +406,7 @@
    "name": "the page of the login names a command that exists, and the one for Docker as well",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000698
+   "seconds": 0.000747
   },
   {
    "file": "controls",
@@ -414,7 +414,7 @@
    "name": "nobody switches the searches on without the password, or without knowing about the recycling bin",
    "result": "passed",
    "checks": 10,
-   "seconds": 4.538485
+   "seconds": 3.463693
   },
   {
    "file": "controls",
@@ -422,7 +422,7 @@
    "name": "the emergency stop works from every page, while its end needs the password",
    "result": "passed",
    "checks": 7,
-   "seconds": 3.066036
+   "seconds": 2.689667
   },
   {
    "file": "controls",
@@ -430,7 +430,7 @@
    "name": "the plan says why something waits, and offers a way to shorten that",
    "result": "passed",
    "checks": 5,
-   "seconds": 2.841579
+   "seconds": 2.219238
   },
   {
    "file": "controls",
@@ -438,7 +438,7 @@
    "name": "the history lists what was searched, on request only what has started a download",
    "result": "passed",
    "checks": 4,
-   "seconds": 1.1708
+   "seconds": 1.119107
   },
   {
    "file": "controls",
@@ -446,7 +446,7 @@
    "name": "nothing goes on after many files have vanished, until someone confirms that",
    "result": "passed",
    "checks": 2,
-   "seconds": 1.112633
+   "seconds": 1.202404
   },
   {
    "file": "controls",
@@ -454,7 +454,7 @@
    "name": "a new address switches the searches off, and nobody can overlook that",
    "result": "passed",
    "checks": 2,
-   "seconds": 1.312592
+   "seconds": 1.110037
   },
   {
    "file": "flow",
@@ -462,7 +462,7 @@
    "name": "the overview adds up",
    "result": "passed",
    "checks": 29,
-   "seconds": 0.016459
+   "seconds": 0.017372
   },
   {
    "file": "flow",
@@ -470,7 +470,7 @@
    "name": "findings can be filtered, searched and paged through without gaps",
    "result": "passed",
    "checks": 15,
-   "seconds": 0.038908
+   "seconds": 0.033332
   },
   {
    "file": "flow",
@@ -478,7 +478,7 @@
    "name": "the plan follows the settings",
    "result": "passed",
    "checks": 17,
-   "seconds": 0.111539
+   "seconds": 0.079392
   },
   {
    "file": "flow",
@@ -486,7 +486,7 @@
    "name": "all pages of a list have the same mark, until the list itself is another one",
    "result": "passed",
    "checks": 96,
-   "seconds": 0.84979
+   "seconds": 0.741171
   },
   {
    "file": "flow",
@@ -494,7 +494,7 @@
    "name": "a hostile title arrives as plain text and does not break anything",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.003256
+   "seconds": 0.002629
   },
   {
    "file": "flow",
@@ -502,7 +502,7 @@
    "name": "hints name what blocks upgrades",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.03073
+   "seconds": 0.054381
   },
   {
    "file": "flow",
@@ -510,7 +510,7 @@
    "name": "are not created twice, and unknown ones are reported",
    "result": "passed",
    "checks": 10,
-   "seconds": 1.323158
+   "seconds": 1.468254
   },
   {
    "file": "flow",
@@ -518,7 +518,7 @@
    "name": "disappear completely when deleted, even in the middle of a check",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.257726
+   "seconds": 0.170826
   },
   {
    "file": "flow",
@@ -526,7 +526,7 @@
    "name": "keep the last good result when an app is offline",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.06621
+   "seconds": 0.151631
   },
   {
    "file": "flow",
@@ -534,7 +534,7 @@
    "name": "the event list shows who did what, without secrets",
    "result": "passed",
    "checks": 9,
-   "seconds": 0.726664
+   "seconds": 0.768948
   },
   {
    "file": "flow",
@@ -542,7 +542,7 @@
    "name": "without the worker, the page still answers and says so",
    "result": "passed",
    "checks": 3,
-   "seconds": 1.670584
+   "seconds": 1.507363
   },
   {
    "file": "guessing",
@@ -550,7 +550,7 @@
    "name": "stops after five attempts per address, even with the right password and forged headers",
    "result": "passed",
    "checks": 8,
-   "seconds": 4.69311
+   "seconds": 4.650777
   },
   {
    "file": "guessing",
@@ -558,7 +558,7 @@
    "name": "a flood at the same moment gets no extra attempts",
    "result": "passed",
    "checks": 3,
-   "seconds": 4.670798
+   "seconds": 4.922972
   },
   {
    "file": "guessing",
@@ -566,7 +566,7 @@
    "name": "gets no extra attempts by breaking off before the answer",
    "result": "passed",
    "checks": 2,
-   "seconds": 4.932823
+   "seconds": 4.582726
   },
   {
    "file": "guessing",
@@ -574,7 +574,7 @@
    "name": "of the old password in a hijacked session stops after five attempts",
    "result": "passed",
    "checks": 7,
-   "seconds": 4.863365
+   "seconds": 4.663789
   },
   {
    "file": "guessing",
@@ -582,7 +582,7 @@
    "name": "cannot fill the memory with made-up addresses",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.055497
+   "seconds": 0.022361
   },
   {
    "file": "guessing",
@@ -590,7 +590,7 @@
    "name": "counts a whole IPv6 household as one sender",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.0016
+   "seconds": 0.001701
   },
   {
    "file": "guessing",
@@ -598,7 +598,7 @@
    "name": "is ignored unless the sender is an entered proxy",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000119
+   "seconds": 0.000121
   },
   {
    "file": "guessing",
@@ -606,7 +606,7 @@
    "name": "counts from the right, so that the client cannot choose its own address",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.000105
+   "seconds": 0.000163
   },
   {
    "file": "guessing",
@@ -614,7 +614,7 @@
    "name": "from a proxy separates the visitors, but still grants no access",
    "result": "passed",
    "checks": 3,
-   "seconds": 6.742449
+   "seconds": 5.470969
   },
   {
    "file": "half-year",
@@ -622,7 +622,7 @@
    "name": "30 days with radarr, number 1",
    "result": "passed",
    "checks": 4,
-   "seconds": 29.951484
+   "seconds": 28.988892
   },
   {
    "file": "half-year",
@@ -630,23 +630,23 @@
    "name": "30 days with sonarr, number 1",
    "result": "passed",
    "checks": 4,
-   "seconds": 34.501593
+   "seconds": 35.609157
   },
   {
    "file": "image",
    "group": "the image",
    "name": "is built on a fixed Bun, the one that all tests use",
    "result": "passed",
-   "checks": 2,
-   "seconds": 0.000864
+   "checks": 5,
+   "seconds": 0.000873
   },
   {
    "file": "image",
    "group": "the image",
    "name": "contains only the program, belongs to root and never runs as root",
    "result": "passed",
-   "checks": 7,
-   "seconds": 0.00123
+   "checks": 8,
+   "seconds": 0.001626
   },
   {
    "file": "image",
@@ -654,7 +654,7 @@
    "name": "prepares the two volumes for the worker",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.00009
+   "seconds": 0.000104
   },
   {
    "file": "image",
@@ -662,7 +662,7 @@
    "name": "loads no packages and no file with settings",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000474
+   "seconds": 0.000791
   },
   {
    "file": "image",
@@ -670,7 +670,7 @@
    "name": "has the version of the program everywhere",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000378
+   "seconds": 0.000676
   },
   {
    "file": "image",
@@ -678,7 +678,7 @@
    "name": "are all in compose.yaml",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.00028
+   "seconds": 0.002144
   },
   {
    "file": "image",
@@ -686,7 +686,7 @@
    "name": "are all in the templates for Unraid",
    "result": "passed",
    "checks": 18,
-   "seconds": 0.002439
+   "seconds": 0.004254
   },
   {
    "file": "image",
@@ -694,7 +694,7 @@
    "name": "come with one command for the folders, and with the hint which container searches",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.001303
+   "seconds": 0.00111
   },
   {
    "file": "image",
@@ -702,7 +702,7 @@
    "name": "no check can fail without blocking the merge",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.001969
+   "seconds": 0.003018
   },
   {
    "file": "image",
@@ -710,7 +710,7 @@
    "name": "only one job may publish an image, and it waits for the checks and for a person",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.003599
+   "seconds": 0.01102
   },
   {
    "file": "library",
@@ -718,7 +718,7 @@
    "name": "each case gets the right reason",
    "result": "passed",
    "checks": 9,
-   "seconds": 0.000692
+   "seconds": 0.000829
   },
   {
    "file": "library",
@@ -726,7 +726,7 @@
    "name": "without upgrades in the profile, only missing items count",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000113
+   "seconds": 0.000067
   },
   {
    "file": "library",
@@ -734,7 +734,7 @@
    "name": "a quality above the cutoff that the profile does not allow is never searched, because nothing can replace it",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.000269
+   "seconds": 0.000096
   },
   {
    "file": "library",
@@ -742,7 +742,7 @@
    "name": "what the app would never replace is not called finished",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.000334
+   "seconds": 0.000137
   },
   {
    "file": "library",
@@ -750,7 +750,7 @@
    "name": "nothing is searched that the app would turn down anyway",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000088
+   "seconds": 0.000071
   },
   {
    "file": "library",
@@ -758,7 +758,7 @@
    "name": "only monitored movies count, with name, cutoff group and score",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.025328
+   "seconds": 0.045173
   },
   {
    "file": "library",
@@ -766,7 +766,7 @@
    "name": "large libraries are read completely",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.099798
+   "seconds": 0.061446
   },
   {
    "file": "library",
@@ -774,7 +774,7 @@
    "name": "a file that vanishes while reading does not stop the check",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.020988
+   "seconds": 0.022808
   },
   {
    "file": "library",
@@ -782,7 +782,7 @@
    "name": "a movie of which Radarr does not know yet whether it has a file waits for the next check",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.015406
+   "seconds": 0.009021
   },
   {
    "file": "library",
@@ -790,7 +790,7 @@
    "name": "something is only missing once it has been released, whatever minimum availability is set",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.035418
+   "seconds": 0.016581
   },
   {
    "file": "library",
@@ -798,7 +798,7 @@
    "name": "allowed qualities are read from single entries and from groups",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.036058
+   "seconds": 0.00833
   },
   {
    "file": "library",
@@ -806,7 +806,7 @@
    "name": "a single quality as cutoff also gets its name",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.030949
+   "seconds": 0.014801
   },
   {
    "file": "library",
@@ -814,7 +814,7 @@
    "name": "counting begins anew with every change of a profile that can make another release fit, but not with its name",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.241453
+   "seconds": 0.096999
   },
   {
    "file": "library",
@@ -822,7 +822,7 @@
    "name": "every score that fits into the apps is accepted, because some use the largest one as \"never enough\"",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.079353
+   "seconds": 0.030397
   },
   {
    "file": "library",
@@ -830,7 +830,7 @@
    "name": "only monitored episodes of monitored series count, and only once they have aired",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.07494
+   "seconds": 0.017514
   },
   {
    "file": "library",
@@ -838,7 +838,7 @@
    "name": "a season with an episode that is not monitored is marked, because Sonarr turns down every pack of it",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.022421
+   "seconds": 0.009532
   },
   {
    "file": "library",
@@ -846,7 +846,7 @@
    "name": "specials and anime are marked, because Sonarr asks for each of their episodes anyway",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.008429
+   "seconds": 0.009471
   },
   {
    "file": "library",
@@ -854,7 +854,7 @@
    "name": "has to be the chosen one",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.00472
+   "seconds": 0.010043
   },
   {
    "file": "library",
@@ -862,7 +862,7 @@
    "name": "must not be too old, because old versions leave out files without saying so",
    "result": "passed",
    "checks": 16,
-   "seconds": 0.033835
+   "seconds": 0.030372
   },
   {
    "file": "library",
@@ -870,7 +870,7 @@
    "name": "a stored language without a track is noticed",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000209
+   "seconds": 0.00024
   },
   {
    "file": "library",
@@ -878,7 +878,7 @@
    "name": "both spellings of a code are the same language",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000086
+   "seconds": 0.000098
   },
   {
    "file": "library",
@@ -886,7 +886,7 @@
    "name": "additional tracks are fine",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.00004
+   "seconds": 0.000051
   },
   {
    "file": "library",
@@ -894,7 +894,7 @@
    "name": "nothing is claimed when a track has no language or nothing is known",
    "result": "passed",
    "checks": 9,
-   "seconds": 0.000167
+   "seconds": 0.00016
   },
   {
    "file": "library",
@@ -902,7 +902,7 @@
    "name": "a track in a regional variant counts for the language itself",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000049
+   "seconds": 0.0001
   },
   {
    "file": "library",
@@ -910,7 +910,7 @@
    "name": "rare codes that the apps translate themselves are known",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000076
+   "seconds": 0.000158
   },
   {
    "file": "library",
@@ -918,7 +918,7 @@
    "name": "codes are read from the text of the app",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.0001
+   "seconds": 0.000134
   },
   {
    "file": "library",
@@ -926,7 +926,7 @@
    "name": "a track that the app leaves out for lack of a language is noticed by the number of tracks",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.012804
+   "seconds": 0.010642
   },
   {
    "file": "library",
@@ -934,7 +934,7 @@
    "name": "names that every JavaScript object knows are no languages",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000087
+   "seconds": 0.000119
   },
   {
    "file": "lockout",
@@ -942,7 +942,7 @@
    "name": "for all strangers together does not lock out who signed in from there before",
    "result": "passed",
    "checks": 13,
-   "seconds": 28.218659
+   "seconds": 26.83263
   },
   {
    "file": "lockout",
@@ -950,7 +950,7 @@
    "name": "for setup codes never holds up the right one",
    "result": "passed",
    "checks": 37,
-   "seconds": 1.95557
+   "seconds": 1.818789
   },
   {
    "file": "lockout",
@@ -958,7 +958,7 @@
    "name": "so thousands of refused attempts from elsewhere do not wipe out a lock",
    "result": "passed",
    "checks": 6,
-   "seconds": 5.9273
+   "seconds": 6.153237
   },
   {
    "file": "lockout",
@@ -966,7 +966,7 @@
    "name": "so waiting as told is enough, however often someone tried in between",
    "result": "passed",
    "checks": 11,
-   "seconds": 2.220612
+   "seconds": 1.756101
   },
   {
    "file": "lockout",
@@ -974,7 +974,7 @@
    "name": "so a crowd at the door does not use up the attempts of the owner",
    "result": "passed",
    "checks": 11,
-   "seconds": 6.559564
+   "seconds": 6.192481
   },
   {
    "file": "lockout",
@@ -982,7 +982,7 @@
    "name": "lasts minutes, even if the clock was wrong and is set right",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.000298
+   "seconds": 0.000273
   },
   {
    "file": "lockout",
@@ -990,7 +990,7 @@
    "name": "does not hold up the login after a reset, however often the old password was tried",
    "result": "passed",
    "checks": 12,
-   "seconds": 20.388918
+   "seconds": 20.325959
   },
   {
    "file": "lockout",
@@ -998,7 +998,7 @@
    "name": "knows an address by a login or the setup only, and not forever",
    "result": "passed",
    "checks": 9,
-   "seconds": 0.150196
+   "seconds": 0.044075
   },
   {
    "file": "login",
@@ -1006,7 +1006,7 @@
    "name": "needs the code from the log, works once and cannot be repeated",
    "result": "passed",
    "checks": 10,
-   "seconds": 3.558079
+   "seconds": 3.629857
   },
   {
    "file": "login",
@@ -1014,7 +1014,7 @@
    "name": "two requests at the same moment create one account only",
    "result": "passed",
    "checks": 1,
-   "seconds": 2.163467
+   "seconds": 2.189499
   },
   {
    "file": "login",
@@ -1022,7 +1022,7 @@
    "name": "a client cannot claim that setup is still running",
    "result": "passed",
    "checks": 17,
-   "seconds": 2.368679
+   "seconds": 2.254675
   },
   {
    "file": "login",
@@ -1030,7 +1030,7 @@
    "name": "a restart makes the old code invalid, and none is printed once the account exists",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.789568
+   "seconds": 1.705727
   },
   {
    "file": "login",
@@ -1038,7 +1038,7 @@
    "name": "are stored as Argon2id with 64 MiB and three passes",
    "result": "passed",
    "checks": 10,
-   "seconds": 0.004178
+   "seconds": 0.003851
   },
   {
    "file": "login",
@@ -1046,7 +1046,7 @@
    "name": "never appear in the log",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000097
+   "seconds": 0.00007
   },
   {
    "file": "login",
@@ -1054,7 +1054,7 @@
    "name": "the answer does not reveal whether name or password was wrong",
    "result": "passed",
    "checks": 3,
-   "seconds": 1.225227
+   "seconds": 1.223771
   },
   {
    "file": "login",
@@ -1062,7 +1062,7 @@
    "name": "setup codes are really random",
    "result": "passed",
    "checks": 2,
-   "seconds": 2.826172
+   "seconds": 1.062417
   },
   {
    "file": "page",
@@ -1070,7 +1070,7 @@
    "name": "shows the first connection and its result without another click",
    "result": "passed",
    "checks": 3,
-   "seconds": 1.855638
+   "seconds": 1.849059
   },
   {
    "file": "page",
@@ -1078,7 +1078,7 @@
    "name": "claims no result before there is one, and shows it as soon as it is there",
    "result": "passed",
    "checks": 9,
-   "seconds": 5.140927
+   "seconds": 4.86433
   },
   {
    "file": "page",
@@ -1086,7 +1086,7 @@
    "name": "says why there is no result if the first check has failed",
    "result": "passed",
    "checks": 0,
-   "seconds": 0.124141
+   "seconds": 0.317885
   },
   {
    "file": "page",
@@ -1094,7 +1094,7 @@
    "name": "a running check moves neither the focus nor anything else, unless something is new",
    "result": "passed",
    "checks": 3,
-   "seconds": 4.988401
+   "seconds": 4.75623
   },
   {
    "file": "page",
@@ -1102,7 +1102,7 @@
    "name": "a late answer changes nothing on the page that was opened in the meantime",
    "result": "passed",
    "checks": 3,
-   "seconds": 4.075846
+   "seconds": 4.259498
   },
   {
    "file": "page",
@@ -1110,7 +1110,7 @@
    "name": "the next part of a list always fits behind the ones before",
    "result": "passed",
    "checks": 8,
-   "seconds": 0.850124
+   "seconds": 0.731256
   },
   {
    "file": "page",
@@ -1118,7 +1118,7 @@
    "name": "nothing looks saved that is not",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.185394
+   "seconds": 0.105828
   },
   {
    "file": "page",
@@ -1126,7 +1126,7 @@
    "name": "an old settings page does not undo what was changed elsewhere",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.231388
+   "seconds": 0.139436
   },
   {
    "file": "page",
@@ -1134,7 +1134,7 @@
    "name": "while something is being sent, its window stays, and closing it by force means cancel",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.25714
+   "seconds": 0.167022
   },
   {
    "file": "page",
@@ -1142,7 +1142,7 @@
    "name": "the entry of the open page loads it again and closes the menu",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.150671
+   "seconds": 0.193443
   },
   {
    "file": "page",
@@ -1150,7 +1150,7 @@
    "name": "explains every hint and every kind of open item in words",
    "result": "passed",
    "checks": 10,
-   "seconds": 0.182953
+   "seconds": 0.204989
   },
   {
    "file": "page",
@@ -1158,7 +1158,7 @@
    "name": "a new password signs this device in again and all copies of its login out",
    "result": "passed",
    "checks": 3,
-   "seconds": 2.229073
+   "seconds": 1.985761
   },
   {
    "file": "page",
@@ -1166,7 +1166,7 @@
    "name": "a late refusal does not sign out a newer login of another tab",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.042973
+   "seconds": 0.030412
   },
   {
    "file": "page",
@@ -1174,7 +1174,7 @@
    "name": "ends with the logout, on the server too",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.041513
+   "seconds": 0.024509
   },
   {
    "file": "page",
@@ -1182,7 +1182,7 @@
    "name": "the login says so if the emergency stop did not get through because the last one had expired",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.827412
+   "seconds": 0.745645
   },
   {
    "file": "page",
@@ -1190,7 +1190,7 @@
    "name": "the login does not praise the emergency stop if nobody can get to it",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.181697
+   "seconds": 0.21446
   },
   {
    "file": "page",
@@ -1198,7 +1198,7 @@
    "name": "half a login ends at the login form instead of going back and forth",
    "result": "passed",
    "checks": 8,
-   "seconds": 3.478491
+   "seconds": 3.351617
   },
   {
    "file": "page",
@@ -1206,7 +1206,7 @@
    "name": "the first page creates the account and signs in",
    "result": "passed",
    "checks": 2,
-   "seconds": 1.934406
+   "seconds": 2.121054
   },
   {
    "file": "plan",
@@ -1214,7 +1214,7 @@
    "name": "a thousand missing titles never push out the upgrades",
    "result": "passed",
    "checks": 21,
-   "seconds": 0.063228
+   "seconds": 0.347041
   },
   {
    "file": "plan",
@@ -1222,7 +1222,7 @@
    "name": "the share of an empty reason goes to the others",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000254
+   "seconds": 0.00025
   },
   {
    "file": "plan",
@@ -1230,7 +1230,7 @@
    "name": "never searched comes first, then what has waited longest",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000577
+   "seconds": 0.000528
   },
   {
    "file": "plan",
@@ -1238,7 +1238,7 @@
    "name": "weight 0 switches a reason off",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000406
+   "seconds": 0.000345
   },
   {
    "file": "plan",
@@ -1246,7 +1246,7 @@
    "name": "new releases are left to the apps for two weeks",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000289
+   "seconds": 0.000348
   },
   {
    "file": "plan",
@@ -1254,7 +1254,7 @@
    "name": "four or more gaps become one search, fewer stay single",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.001868
+   "seconds": 0.005343
   },
   {
    "file": "plan",
@@ -1262,7 +1262,7 @@
    "name": "of which nothing is there are searched as a whole from two episodes on, because Sonarr takes a pack only then",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.001042
+   "seconds": 0.010316
   },
   {
    "file": "plan",
@@ -1270,7 +1270,7 @@
    "name": "different reasons in one season still need one search only",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.00179
+   "seconds": 0.000792
   },
   {
    "file": "plan",
@@ -1278,7 +1278,7 @@
    "name": "different seasons and series are not mixed",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000753
+   "seconds": 0.000464
   },
   {
    "file": "plan",
@@ -1286,7 +1286,7 @@
    "name": "specials and anime stay single, because Sonarr asks for each of their episodes anyway",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000642
+   "seconds": 0.000508
   },
   {
    "file": "plan",
@@ -1294,7 +1294,7 @@
    "name": "a file with several episodes counts once",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000566
+   "seconds": 0.000514
   },
   {
    "file": "plan",
@@ -1302,7 +1302,7 @@
    "name": "two are enough only if Sonarr would take a pack of the whole season",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000582
+   "seconds": 0.000405
   },
   {
    "file": "plan",
@@ -1310,7 +1310,7 @@
    "name": "and not while one of them is being loaded",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.004109
+   "seconds": 0.00072
   },
   {
    "file": "plan",
@@ -1318,7 +1318,7 @@
    "name": "and not if one of them has a reason that is switched off",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.001095
+   "seconds": 0.000404
   },
   {
    "file": "plan",
@@ -1326,7 +1326,7 @@
    "name": "and not over a file if only missing ones are wanted",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000534
+   "seconds": 0.000439
   },
   {
    "file": "plan",
@@ -1334,7 +1334,7 @@
    "name": "every wanted episode is covered exactly once",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.063125
+   "seconds": 0.017111
   },
   {
    "file": "plan",
@@ -1342,7 +1342,7 @@
    "name": "grow from 7 days over 14 and 30 to 90",
    "result": "passed",
    "checks": 18,
-   "seconds": 0.00562
+   "seconds": 0.002497
   },
   {
    "file": "plan",
@@ -1350,7 +1350,7 @@
    "name": "also count for a search by the app or by hand, from the later one of both",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.001208
+   "seconds": 0.00038
   },
   {
    "file": "plan",
@@ -1358,7 +1358,7 @@
    "name": "start again with another profile or another problem, but never below 7 days",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.000272
+   "seconds": 0.000257
   },
   {
    "file": "plan",
@@ -1366,7 +1366,7 @@
    "name": "go on growing if a new file has the same problem again",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000901
+   "seconds": 0.000941
   },
   {
    "file": "plan",
@@ -1374,7 +1374,7 @@
    "name": "are as short as after the first search again if someone starts them anew",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000239
+   "seconds": 0.000212
   },
   {
    "file": "plan",
@@ -1382,7 +1382,7 @@
    "name": "a wrong clock locks nothing for years, and does not lift anything either",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.007038
+   "seconds": 0.000688
   },
   {
    "file": "plan",
@@ -1390,7 +1390,7 @@
    "name": "count as well from when something was last seen in the queue",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.001597
+   "seconds": 0.000726
   },
   {
    "file": "plan",
@@ -1398,7 +1398,7 @@
    "name": "a season is due with the first of its episodes, but waits until none was searched or loaded within a week",
    "result": "passed",
    "checks": 10,
-   "seconds": 0.003201
+   "seconds": 0.037054
   },
   {
    "file": "plan",
@@ -1406,7 +1406,7 @@
    "name": "what waits is sorted by the day it is due",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000615
+   "seconds": 0.000288
   },
   {
    "file": "plan",
@@ -1414,7 +1414,7 @@
    "name": "goes on where the last search has stopped",
    "result": "passed",
    "checks": 101,
-   "seconds": 0.504756
+   "seconds": 0.537998
   },
   {
    "file": "plan",
@@ -1422,7 +1422,7 @@
    "name": "leaves out what cannot be loaded at the moment, and names it",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.00042
+   "seconds": 0.003245
   },
   {
    "file": "plan",
@@ -1430,7 +1430,7 @@
    "name": "a reason without anything to search saves up no turns",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000126
+   "seconds": 0.00078
   },
   {
    "file": "plan",
@@ -1438,7 +1438,7 @@
    "name": "spread the searches over the hour",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000679
+   "seconds": 0.000645
   },
   {
    "file": "plan",
@@ -1446,7 +1446,7 @@
    "name": "hold for every hour and every day, wherever these begin",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.002422
+   "seconds": 0.000787
   },
   {
    "file": "plan",
@@ -1454,7 +1454,7 @@
    "name": "are not lifted by a clock that was set back, and not locked for years either",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.000574
+   "seconds": 0.00033
   },
   {
    "file": "plan",
@@ -1462,7 +1462,7 @@
    "name": "cannot be set higher than the fixed maximum",
    "result": "passed",
    "checks": 15,
-   "seconds": 0.001661
+   "seconds": 0.001197
   },
   {
    "file": "plan",
@@ -1470,7 +1470,7 @@
    "name": "the smaller limit decides",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000142
+   "seconds": 0.00009
   },
   {
    "file": "plan",
@@ -1478,7 +1478,7 @@
    "name": "a clean library has none",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000658
+   "seconds": 0.000703
   },
   {
    "file": "plan",
@@ -1486,7 +1486,7 @@
    "name": "each problem is named with its details",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000675
+   "seconds": 0.00119
   },
   {
    "file": "plan",
@@ -1494,7 +1494,7 @@
    "name": "a quality that the profile does not allow is named, unless the target is reached or a better one is due",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000316
+   "seconds": 0.000303
   },
   {
    "file": "plan",
@@ -1502,7 +1502,7 @@
    "name": "a PROPER that only another PROPER can replace is named, if the setting is to blame",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000336
+   "seconds": 0.000332
   },
   {
    "file": "plan",
@@ -1510,7 +1510,7 @@
    "name": "a file with two episodes is reported once",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000506
+   "seconds": 0.000197
   },
   {
    "file": "races",
@@ -1518,7 +1518,7 @@
    "name": "a request that is still arriving does not outlive \"sign out everywhere\"",
    "result": "passed",
    "checks": 3,
-   "seconds": 4.165197
+   "seconds": 4.107594
   },
   {
    "file": "races",
@@ -1526,7 +1526,7 @@
    "name": "a login does not outlive the old password",
    "result": "passed",
    "checks": 1,
-   "seconds": 1.886082
+   "seconds": 1.519336
   },
   {
    "file": "races",
@@ -1534,7 +1534,7 @@
    "name": "a login or a password change does not outlive a reset on the server",
    "result": "passed",
    "checks": 2,
-   "seconds": 3.025129
+   "seconds": 2.656837
   },
   {
    "file": "races",
@@ -1542,7 +1542,7 @@
    "name": "two password changes at once cannot both succeed",
    "result": "passed",
    "checks": 2,
-   "seconds": 3.717817
+   "seconds": 3.311091
   },
   {
    "file": "races",
@@ -1550,7 +1550,7 @@
    "name": "an outdated setup code creates no account",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.855075
+   "seconds": 0.922533
   },
   {
    "file": "races",
@@ -1558,7 +1558,7 @@
    "name": "a deleted connection does not come back",
    "result": "passed",
    "checks": 3,
-   "seconds": 2.100555
+   "seconds": 2.072176
   },
   {
    "file": "races",
@@ -1566,7 +1566,7 @@
    "name": "a slow change does not overwrite a newer one",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.203224
+   "seconds": 0.226488
   },
   {
    "file": "races",
@@ -1574,7 +1574,7 @@
    "name": "many at once cannot exceed the limit, and none is stored twice",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.690801
+   "seconds": 0.476473
   },
   {
    "file": "robust",
@@ -1582,7 +1582,7 @@
    "name": "every name and address that the input accepts also fits into the answers",
    "result": "passed",
    "checks": 79,
-   "seconds": 1.607076
+   "seconds": 0.900591
   },
   {
    "file": "robust",
@@ -1590,7 +1590,7 @@
    "name": "an answer that does not fit is a mistake in here: the log names the field, never the value",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.00077
+   "seconds": 0.000842
   },
   {
    "file": "robust",
@@ -1598,7 +1598,7 @@
    "name": "a library that cannot be evaluated hides neither the others nor itself",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.15884
+   "seconds": 0.11085
   },
   {
    "file": "robust",
@@ -1606,7 +1606,7 @@
    "name": "what an app sends too much of does not stay in memory",
    "result": "passed",
    "checks": 2,
-   "seconds": 5.091132
+   "seconds": 5.058409
   },
   {
    "file": "robust",
@@ -1614,7 +1614,7 @@
    "name": "does not fill the memory with what nobody needs",
    "result": "passed",
    "checks": 4,
-   "seconds": 1.900543
+   "seconds": 2.371614
   },
   {
    "file": "robust",
@@ -1622,7 +1622,7 @@
    "name": "is stopped by one limit for all of them",
    "result": "passed",
    "checks": 1,
-   "seconds": 2.685334
+   "seconds": 2.711132
   },
   {
    "file": "robust",
@@ -1630,7 +1630,7 @@
    "name": "a movie list of one answer has room for the largest collections",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.00014
+   "seconds": 0.000102
   },
   {
    "file": "robust",
@@ -1638,7 +1638,7 @@
    "name": "gets a plan in an acceptable time, even if everything is in one season",
    "result": "passed",
    "checks": 8,
-   "seconds": 9.051767
+   "seconds": 8.771244
   },
   {
    "file": "robust",
@@ -1646,7 +1646,7 @@
    "name": "may have titles that take very long to compare as in a dictionary",
    "result": "passed",
    "checks": 2,
-   "seconds": 4.088531
+   "seconds": 4.02096
   },
   {
    "file": "robust",
@@ -1654,7 +1654,7 @@
    "name": "the plan is another one as soon as one more episode joins a season, even with the same number of searches",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.184848
+   "seconds": 0.082683
   },
   {
    "file": "robust",
@@ -1662,7 +1662,7 @@
    "name": "no title grows while it is made ready for sorting",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.000274
+   "seconds": 0.000261
   },
   {
    "file": "robust",
@@ -1670,7 +1670,7 @@
    "name": "open items are in the order of a dictionary, and seasons stay together",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.173963
+   "seconds": 0.120921
   },
   {
    "file": "routes",
@@ -1678,7 +1678,7 @@
    "name": "only the agreed addresses are marked as open",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000449
+   "seconds": 0.000305
   },
   {
    "file": "routes",
@@ -1686,7 +1686,7 @@
    "name": "every other address answers 401 and gives nothing away",
    "result": "passed",
    "checks": 54,
-   "seconds": 0.010488
+   "seconds": 0.012352
   },
   {
    "file": "routes",
@@ -1694,7 +1694,7 @@
    "name": "and before there is an account, no command works either",
    "result": "passed",
    "checks": 25,
-   "seconds": 0.603965
+   "seconds": 0.229473
   },
   {
    "file": "routes",
@@ -1702,7 +1702,7 @@
    "name": "the cookie alone only opens the files of the page, which are the same for everyone",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.013064
+   "seconds": 0.024357
   },
   {
    "file": "routes",
@@ -1710,7 +1710,7 @@
    "name": "the start page shows the login instead of the program",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.001597
+   "seconds": 0.001649
   },
   {
    "file": "routes",
@@ -1718,7 +1718,7 @@
    "name": "half a login is no login",
    "result": "passed",
    "checks": 161,
-   "seconds": 0.082047
+   "seconds": 0.073797
   },
   {
    "file": "routes",
@@ -1726,7 +1726,7 @@
    "name": "forged headers do not open anything",
    "result": "passed",
    "checks": 23,
-   "seconds": 0.008006
+   "seconds": 0.006866
   },
   {
    "file": "routes",
@@ -1734,7 +1734,7 @@
    "name": "other methods do not slip through",
    "result": "passed",
    "checks": 30,
-   "seconds": 0.014783
+   "seconds": 0.007279
   },
   {
    "file": "routes",
@@ -1742,7 +1742,7 @@
    "name": "malformed requests are refused without an error in the log",
    "result": "passed",
    "checks": 13,
-   "seconds": 0.011242
+   "seconds": 0.010112
   },
   {
    "file": "routes",
@@ -1750,7 +1750,7 @@
    "name": "lead to 401 without a login",
    "result": "passed",
    "checks": 108,
-   "seconds": 0.051051
+   "seconds": 0.058977
   },
   {
    "file": "routes",
@@ -1758,7 +1758,7 @@
    "name": "cannot fetch files from the server",
    "result": "passed",
    "checks": 10,
-   "seconds": 0.014067
+   "seconds": 0.02387
   },
   {
    "file": "routes",
@@ -1766,7 +1766,7 @@
    "name": "no Plex, no recovery, no uploads, no second way in: not even with a login",
    "result": "passed",
    "checks": 60,
-   "seconds": 0.028785
+   "seconds": 0.025175
   },
   {
    "file": "searcher",
@@ -1774,7 +1774,7 @@
    "name": "is a search for one movie, one episode or one season",
    "result": "passed",
    "checks": 9,
-   "seconds": 0.042777
+   "seconds": 0.043978
   },
   {
    "file": "searcher",
@@ -1782,7 +1782,7 @@
    "name": "is never sent to the wrong app, for a wrong number or without permission",
    "result": "passed",
    "checks": 45,
-   "seconds": 0.013203
+   "seconds": 0.010288
   },
   {
    "file": "searcher",
@@ -1790,7 +1790,7 @@
    "name": "needs an app that still wants to talk: nothing is noted or sent once a request was ended",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.003395
+   "seconds": 0.006748
   },
   {
    "file": "searcher",
@@ -1798,7 +1798,7 @@
    "name": "never sends anything, however long it lasts",
    "result": "passed",
    "checks": 4,
-   "seconds": 1.68111
+   "seconds": 1.339944
   },
   {
    "file": "searcher",
@@ -1806,7 +1806,7 @@
    "name": "already remembers what was being loaded",
    "result": "passed",
    "checks": 2,
-   "seconds": 1.02477
+   "seconds": 1.264059
   },
   {
    "file": "searcher",
@@ -1814,7 +1814,7 @@
    "name": "is followed until it is over, and its result is kept",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.138918
+   "seconds": 0.121324
   },
   {
    "file": "searcher",
@@ -1822,7 +1822,7 @@
    "name": "has started as many downloads as the app says, unless that is nonsense",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.690862
+   "seconds": 0.48315
   },
   {
    "file": "searcher",
@@ -1830,7 +1830,7 @@
    "name": "that no indexer has seen is named as such, and makes nobody wait longer the next time",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.431632
+   "seconds": 0.176755
   },
   {
    "file": "searcher",
@@ -1838,7 +1838,7 @@
    "name": "that fails, vanishes or never ends does not block the ones after it",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.250997
+   "seconds": 0.642395
   },
   {
    "file": "searcher",
@@ -1846,7 +1846,7 @@
    "name": "that brings a new file every time, but never a good one, comes at longer and longer intervals",
    "result": "passed",
    "checks": 8,
-   "seconds": 10.435516
+   "seconds": 9.002463
   },
   {
    "file": "searcher",
@@ -1854,7 +1854,7 @@
    "name": "of a file with two episodes asks for the first one only, and both have to wait",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.186433
+   "seconds": 0.08259
   },
   {
    "file": "searcher",
@@ -1862,7 +1862,7 @@
    "name": "of a season covers all of its open episodes",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.117582
+   "seconds": 0.135625
   },
   {
    "file": "searcher",
@@ -1870,7 +1870,7 @@
    "name": "takes turns with those for other reasons, in the agreed shares and also over a restart",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.758641
+   "seconds": 0.785538
   },
   {
    "file": "searcher",
@@ -1878,7 +1878,7 @@
    "name": "does not end with the first one: everything gets its turn, and nothing gets it twice",
    "result": "passed",
    "checks": 1,
-   "seconds": 5.854016
+   "seconds": 5.933694
   },
   {
    "file": "searcher",
@@ -1886,7 +1886,7 @@
    "name": "and one that is no longer monitored is left out",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.153225
+   "seconds": 0.121485
   },
   {
    "file": "searcher",
@@ -1894,7 +1894,7 @@
    "name": "and one that is no longer available is left out",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.133423
+   "seconds": 0.066675
   },
   {
    "file": "searcher",
@@ -1902,7 +1902,7 @@
    "name": "and one that was deleted is left out",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.09536
+   "seconds": 0.136505
   },
   {
    "file": "searcher",
@@ -1910,7 +1910,7 @@
    "name": "and one that has a good file by now is left out",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.063074
+   "seconds": 0.112627
   },
   {
    "file": "searcher",
@@ -1918,7 +1918,7 @@
    "name": "and one that was searched by someone else is left out",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.066971
+   "seconds": 0.18051
   },
   {
    "file": "searcher",
@@ -1926,7 +1926,7 @@
    "name": "and in Sonarr, series and episode both have to be monitored",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.148186
+   "seconds": 0.215934
   },
   {
    "file": "searcher",
@@ -1934,7 +1934,7 @@
    "name": "and it is judged by its file, whatever the movie itself says about the score",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.121573
+   "seconds": 0.067778
   },
   {
    "file": "searcher",
@@ -1942,7 +1942,7 @@
    "name": "a whole check that ends while an item is just being read again is not overwritten by that",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.078317
+   "seconds": 0.077425
   },
   {
    "file": "searcher",
@@ -1950,7 +1950,7 @@
    "name": "is left alone, and for a week after that",
    "result": "passed",
    "checks": 4,
-   "seconds": 5.351261
+   "seconds": 5.215204
   },
   {
    "file": "searcher",
@@ -1958,7 +1958,7 @@
    "name": "is known again after a restart, even if the app has forgotten it",
    "result": "passed",
    "checks": 2,
-   "seconds": 5.275244
+   "seconds": 5.451912
   },
   {
    "file": "searcher",
@@ -1966,7 +1966,7 @@
    "name": "can be any episode, if Sonarr does not know more than the series",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.730678
+   "seconds": 0.829944
   },
   {
    "file": "searcher",
@@ -1974,7 +1974,7 @@
    "name": "keeps a season from being searched as a whole",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.437892
+   "seconds": 0.304081
   },
   {
    "file": "searcher",
@@ -1982,7 +1982,7 @@
    "name": "a full queue: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.31258
+   "seconds": 0.241842
   },
   {
    "file": "searcher",
@@ -1990,7 +1990,7 @@
    "name": "a queue full of what still waits for its turn: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.309889
+   "seconds": 0.254138
   },
   {
    "file": "searcher",
@@ -1998,7 +1998,7 @@
    "name": "19 downloads: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.156366
+   "seconds": 0.066991
   },
   {
    "file": "searcher",
@@ -2006,7 +2006,7 @@
    "name": "a season of 30 episodes in one download: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.079377
+   "seconds": 0.082688
   },
   {
    "file": "searcher",
@@ -2014,7 +2014,7 @@
    "name": "a hundred paused downloads of others: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.125604
+   "seconds": 0.062588
   },
   {
    "file": "searcher",
@@ -2022,7 +2022,7 @@
    "name": "a hundred downloads that nobody imports: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.073071
+   "seconds": 0.060315
   },
   {
    "file": "searcher",
@@ -2030,7 +2030,7 @@
    "name": "no download client: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.221935
+   "seconds": 0.225147
   },
   {
    "file": "searcher",
@@ -2038,7 +2038,7 @@
    "name": "one client of several that does not answer: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.071356
+   "seconds": 0.087776
   },
   {
    "file": "searcher",
@@ -2046,7 +2046,7 @@
    "name": "all clients blocked: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.233627
+   "seconds": 0.218959
   },
   {
    "file": "searcher",
@@ -2054,7 +2054,7 @@
    "name": "one client of several blocked: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.058251
+   "seconds": 0.089121
   },
   {
    "file": "searcher",
@@ -2062,7 +2062,7 @@
    "name": "no indexer to search: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.230826
+   "seconds": 0.346852
   },
   {
    "file": "searcher",
@@ -2070,7 +2070,7 @@
    "name": "no indexer that answers: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.300001
+   "seconds": 0.20118
   },
   {
    "file": "searcher",
@@ -2078,7 +2078,7 @@
    "name": "all indexers down: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.328196
+   "seconds": 0.205242
   },
   {
    "file": "searcher",
@@ -2086,7 +2086,7 @@
    "name": "all indexers down for long: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.273033
+   "seconds": 0.203882
   },
   {
    "file": "searcher",
@@ -2094,7 +2094,7 @@
    "name": "one indexer down: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.147316
+   "seconds": 0.121948
   },
   {
    "file": "searcher",
@@ -2102,7 +2102,7 @@
    "name": "no search by hand: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.110589
+   "seconds": 0.177999
   },
   {
    "file": "searcher",
@@ -2110,7 +2110,7 @@
    "name": "other findings: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.123074
+   "seconds": 0.209733
   },
   {
    "file": "searcher",
@@ -2118,7 +2118,7 @@
    "name": "a search by someone else: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.220058
+   "seconds": 0.253608
   },
   {
    "file": "searcher",
@@ -2126,7 +2126,7 @@
    "name": "a search by someone else that waits for its turn: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.261155
+   "seconds": 0.240453
   },
   {
    "file": "searcher",
@@ -2134,7 +2134,7 @@
    "name": "a search that is over: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.131106
+   "seconds": 0.133252
   },
   {
    "file": "searcher",
@@ -2142,7 +2142,7 @@
    "name": "another task: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.156804
+   "seconds": 0.099927
   },
   {
    "file": "searcher",
@@ -2150,7 +2150,7 @@
    "name": "a folder that is gone: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.240179
+   "seconds": 0.345071
   },
   {
    "file": "searcher",
@@ -2158,7 +2158,7 @@
    "name": "a full disk: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.322481
+   "seconds": 0.354635
   },
   {
    "file": "searcher",
@@ -2166,7 +2166,7 @@
    "name": "just enough space: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.128562
+   "seconds": 0.173928
   },
   {
    "file": "searcher",
@@ -2174,7 +2174,7 @@
    "name": "a queue that will fill the disk: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.373836
+   "seconds": 0.271123
   },
   {
    "file": "searcher",
@@ -2182,7 +2182,7 @@
    "name": "a queue that will fill the disk, with the new name of the field: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.322901
+   "seconds": 0.337937
   },
   {
    "file": "searcher",
@@ -2190,7 +2190,7 @@
    "name": "a folder of which nothing is known: goes on",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.073038
+   "seconds": 0.145951
   },
   {
    "file": "searcher",
@@ -2198,7 +2198,7 @@
    "name": "space of which nothing is known: waits and says why",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.220557
+   "seconds": 0.361954
   },
   {
    "file": "searcher",
@@ -2206,7 +2206,7 @@
    "name": "for one folder is still searched for the others, and says which one is left out",
    "result": "passed",
    "checks": 5,
-   "seconds": 2.100773
+   "seconds": 1.948877
   },
   {
    "file": "searcher",
@@ -2214,7 +2214,7 @@
    "name": "is asked about its folders only if the rest is fine, and never with the limit 0",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.217098
+   "seconds": 0.389533
   },
   {
    "file": "searcher",
@@ -2222,7 +2222,7 @@
    "name": "has to look at its disks once an hour at most, and again after a download was started",
    "result": "passed",
    "checks": 2,
-   "seconds": 1.807211
+   "seconds": 1.72836
   },
   {
    "file": "searcher",
@@ -2230,7 +2230,7 @@
    "name": "takes no more once the downloads started from here fill the queue, also if they are paused",
    "result": "passed",
    "checks": 2,
-   "seconds": 3.857852
+   "seconds": 3.8968
   },
   {
    "file": "searcher",
@@ -2238,7 +2238,7 @@
    "name": "is looked at again at once when a setting was changed",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.069631
+   "seconds": 0.15383
   },
   {
    "file": "searcher",
@@ -2246,7 +2246,7 @@
    "name": "is looked at again soon if a setting was changed while it was just answering",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.075237
+   "seconds": 0.205232
   },
   {
    "file": "searcher",
@@ -2254,7 +2254,7 @@
    "name": "says why if it does not answer, and is tried again later",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.174924
+   "seconds": 0.280663
   },
   {
    "file": "searcher",
@@ -2262,7 +2262,7 @@
    "name": "is looked at again as soon as its library was read again",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.079496
+   "seconds": 0.174399
   },
   {
    "file": "searcher",
@@ -2270,7 +2270,7 @@
    "name": "is looked at again soon if its library was read while it was just answering",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.128516
+   "seconds": 0.238459
   },
   {
    "file": "searcher",
@@ -2278,7 +2278,7 @@
    "name": "or was not read for a day is not searched",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.09651
+   "seconds": 0.090231
   },
   {
    "file": "searcher",
@@ -2286,7 +2286,7 @@
    "name": "because it is just starting is tried again by itself",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.085533
+   "seconds": 0.118797
   },
   {
    "file": "searcher",
@@ -2294,7 +2294,7 @@
    "name": "all at once end the searches until they are back",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.200158
+   "seconds": 1.526953
   },
   {
    "file": "searcher",
@@ -2302,7 +2302,7 @@
    "name": "end them also after a restart, until someone says that this is right",
    "result": "passed",
    "checks": 4,
-   "seconds": 1.939807
+   "seconds": 1.642933
   },
   {
    "file": "searcher",
@@ -2310,7 +2310,7 @@
    "name": "while the next search is just being prepared let nothing out either",
    "result": "passed",
    "checks": 12,
-   "seconds": 1.871369
+   "seconds": 1.73369
   },
   {
    "file": "searcher",
@@ -2318,7 +2318,7 @@
    "name": "may be the news of a check that has only just ended, so the next search waits for a look at it",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.124003
+   "seconds": 0.076912
   },
   {
    "file": "searcher",
@@ -2326,7 +2326,7 @@
    "name": "are noticed right before a search, even if the last check still knew them",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.357009
+   "seconds": 0.398566
   },
   {
    "file": "searcher",
@@ -2334,7 +2334,7 @@
    "name": "one by one are searched, once a whole check has shown that it is only them",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.449409
+   "seconds": 0.466182
   },
   {
    "file": "searcher",
@@ -2342,7 +2342,7 @@
    "name": "are noticed for a season as well, together with what is finished in it",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.272433
+   "seconds": 0.302323
   },
   {
    "file": "searcher",
@@ -2350,7 +2350,7 @@
    "name": "are not forgotten if they vanish just while a check reads them",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.344066
+   "seconds": 0.218301
   },
   {
    "file": "searcher",
@@ -2358,7 +2358,7 @@
    "name": "are accepted only as many as someone has seen",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.653956
+   "seconds": 0.625174
   },
   {
    "file": "searcher",
@@ -2366,7 +2366,7 @@
    "name": "are counted over a whole day, because an app notices a missing disk one title after the other",
    "result": "passed",
    "checks": 3,
-   "seconds": 1.573084
+   "seconds": 1.611917
   },
   {
    "file": "searcher",
@@ -2374,7 +2374,7 @@
    "name": "day by day are nothing special",
    "result": "passed",
    "checks": 5,
-   "seconds": 3.490181
+   "seconds": 3.806686
   },
   {
    "file": "searcher",
@@ -2382,7 +2382,7 @@
    "name": "during the check that someone is asked about do not count as accepted",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.581136
+   "seconds": 0.625467
   },
   {
    "file": "searcher",
@@ -2390,7 +2390,7 @@
    "name": "still count if they are back for a moment, just while a check reads them",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.111414
+   "seconds": 0.220815
   },
   {
    "file": "searcher",
@@ -2398,7 +2398,7 @@
    "name": "are not forgotten by a click that comes too late",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.110704
+   "seconds": 0.168213
   },
   {
    "file": "searcher",
@@ -2406,7 +2406,7 @@
    "name": "count as well if they have only arrived or come back while a loss was open",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.34676
+   "seconds": 0.333362
   },
   {
    "file": "searcher",
@@ -2414,7 +2414,7 @@
    "name": "do not fill the disk while a loss is open, even if the app names other ones with every check",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.784092
+   "seconds": 0.529293
   },
   {
    "file": "searcher",
@@ -2422,7 +2422,7 @@
    "name": "since the last check do not count as accepted, even if a search has already come across them",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.516752
+   "seconds": 0.524853
   },
   {
    "file": "searcher",
@@ -2430,7 +2430,7 @@
    "name": "one by one are simply missing",
    "result": "passed",
    "checks": 2,
-   "seconds": 1.140389
+   "seconds": 0.890446
   },
   {
    "file": "searcher",
@@ -2438,7 +2438,7 @@
    "name": "are noticed in the dry run as well",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.200718
+   "seconds": 0.122945
   },
   {
    "file": "searcher",
@@ -2446,7 +2446,7 @@
    "name": "lets nothing through any more, not even what was already on its way to the app",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.854814
+   "seconds": 1.039493
   },
   {
    "file": "searcher",
@@ -2454,7 +2454,7 @@
    "name": "counts even if it cannot be written to the disk, and is written as soon as that works",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.36111
+   "seconds": 0.359813
   },
   {
    "file": "searcher",
@@ -2462,7 +2462,7 @@
    "name": "stays if its end cannot be written to the disk, also if the stop itself could not",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.80212
+   "seconds": 0.820075
   },
   {
    "file": "searcher",
@@ -2470,7 +2470,7 @@
    "name": "is asked about once more in the moment of sending",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.097116
+   "seconds": 0.089763
   },
   {
    "file": "searcher",
@@ -2478,7 +2478,7 @@
    "name": "has nothing between it and the request, not even a line in the log",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.079644
+   "seconds": 0.082649
   },
   {
    "file": "searcher",
@@ -2486,7 +2486,7 @@
    "name": "survives a restart and ends only when someone says so",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.433134
+   "seconds": 0.471462
   },
   {
    "file": "searcher",
@@ -2494,7 +2494,7 @@
    "name": "still lets the page see how the last search ended",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.090559
+   "seconds": 0.09262
   },
   {
    "file": "searcher",
@@ -2502,7 +2502,7 @@
    "name": "survive a restart",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.095882
+   "seconds": 0.156115
   },
   {
    "file": "searcher",
@@ -2510,7 +2510,7 @@
    "name": "hold for two programs with the same data together",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.065274
+   "seconds": 0.111461
   },
   {
    "file": "searcher",
@@ -2518,7 +2518,7 @@
    "name": "are asked about once more in the very step in which a search is noted, like everything else",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.075448
+   "seconds": 0.097364
   },
   {
    "file": "searcher",
@@ -2526,7 +2526,7 @@
    "name": "count separately for each app",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.124728
+   "seconds": 0.133399
   },
   {
    "file": "searcher",
@@ -2534,7 +2534,7 @@
    "name": "cannot be started anew by deleting a connection and adding it again",
    "result": "passed",
    "checks": 4,
-   "seconds": 5.001859
+   "seconds": 4.162754
   },
   {
    "file": "searcher",
@@ -2542,7 +2542,7 @@
    "name": "can be started anew, and then a week is enough again",
    "result": "passed",
    "checks": 3,
-   "seconds": 2.312406
+   "seconds": 1.857927
   },
   {
    "file": "searcher",
@@ -2550,7 +2550,7 @@
    "name": "started anew do not mean that something is searched at once, even if the app has not noted its search",
    "result": "passed",
    "checks": 3,
-   "seconds": 1.253536
+   "seconds": 1.256467
   },
   {
    "file": "searcher",
@@ -2558,7 +2558,7 @@
    "name": "that is deleted takes everything with it, also a search that is about to start",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.094501
+   "seconds": 0.104901
   },
   {
    "file": "searcher",
@@ -2566,7 +2566,7 @@
    "name": "that is deleted leaves nothing of a long history in the file, not even between its tables",
    "result": "passed",
    "checks": 1,
-   "seconds": 1.761156
+   "seconds": 2.380424
   },
   {
    "file": "searcher",
@@ -2574,7 +2574,7 @@
    "name": "is deleted even if there is no space to write the file anew",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.055982
+   "seconds": 0.072457
   },
   {
    "file": "searcher",
@@ -2582,7 +2582,7 @@
    "name": "that moves to another address goes back to the dry run, but its limits still count",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.079451
+   "seconds": 0.079194
   },
   {
    "file": "searcher",
@@ -2590,7 +2590,7 @@
    "name": "that only gets another name or key goes on as before",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.038745
+   "seconds": 0.059159
   },
   {
    "file": "searcher",
@@ -2598,7 +2598,7 @@
    "name": "to an app that is connected already is refused, also under another address",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.044855
+   "seconds": 0.067647
   },
   {
    "file": "secrets",
@@ -2606,7 +2606,7 @@
    "name": "do not appear in any answer, header, log line or file, whatever is called",
    "result": "passed",
    "checks": 58,
-   "seconds": 1.290581
+   "seconds": 1.214683
   },
   {
    "file": "secrets",
@@ -2614,7 +2614,7 @@
    "name": "are refused in every other field, because names and addresses are stored as they are",
    "result": "passed",
    "checks": 24,
-   "seconds": 0.124403
+   "seconds": 0.098507
   },
   {
    "file": "secrets",
@@ -2622,7 +2622,7 @@
    "name": "that are stored and look unusual are recognised as a whole",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.081047
+   "seconds": 0.070408
   },
   {
    "file": "secrets",
@@ -2630,7 +2630,7 @@
    "name": "neither do paths and file names from the library",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.006881
+   "seconds": 0.009258
   },
   {
    "file": "secrets",
@@ -2638,7 +2638,7 @@
    "name": "never reach the files of the web process, not even encrypted",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.004961
+   "seconds": 0.00468
   },
   {
    "file": "secrets",
@@ -2646,7 +2646,7 @@
    "name": "a deleted connection and a replaced key are gone from the files at once",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.90473
+   "seconds": 1.693041
   },
   {
    "file": "secrets",
@@ -2654,7 +2654,7 @@
    "name": "a key can be deleted while another program is reading the file",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.545604
+   "seconds": 0.52228
   },
   {
    "file": "secrets",
@@ -2662,7 +2662,7 @@
    "name": "cannot redirect a stored key to another server",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.062117
+   "seconds": 0.051553
   },
   {
    "file": "secrets",
@@ -2670,7 +2670,7 @@
    "name": "cannot find out a stored key bit by bit",
    "result": "passed",
    "checks": 56,
-   "seconds": 2.7848
+   "seconds": 1.95112
   },
   {
    "file": "secrets",
@@ -2678,7 +2678,7 @@
    "name": "can rename without the key, and the connection keeps working",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.069347
+   "seconds": 0.056037
   },
   {
    "file": "secrets",
@@ -2686,7 +2686,7 @@
    "name": "an app that answers with a redirect does not get the key forwarded",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.012006
+   "seconds": 0.011392
   },
   {
    "file": "secrets",
@@ -2694,7 +2694,7 @@
    "name": "changing the address in the database does not help either",
    "result": "passed",
    "checks": 4,
-   "seconds": 1.039206
+   "seconds": 0.859081
   },
   {
    "file": "secrets",
@@ -2702,7 +2702,7 @@
    "name": "opens only with the same secret, the same owner and unchanged content",
    "result": "passed",
    "checks": 12,
-   "seconds": 0.000829
+   "seconds": 0.000954
   },
   {
    "file": "secrets",
@@ -2710,7 +2710,7 @@
    "name": "gives a different result every time",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.002652
+   "seconds": 0.002134
   },
   {
    "file": "secrets",
@@ -2718,7 +2718,7 @@
    "name": "refuses a weak secret, and a folder in place of the file",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.054805
+   "seconds": 0.100413
   },
   {
    "file": "secrets",
@@ -2726,7 +2726,7 @@
    "name": "judges and reads the file it has opened, even if someone exchanges it meanwhile",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.03631
+   "seconds": 0.053699
   },
   {
    "file": "secrets",
@@ -2742,7 +2742,7 @@
    "name": "without the key file, a copied database is worthless, and the program says so",
    "result": "passed",
    "checks": 1,
-   "seconds": 2.437176
+   "seconds": 2.599545
   },
   {
    "file": "secrets",
@@ -2750,7 +2750,7 @@
    "name": "always gives the same answer, so it cannot be used to look around in the network",
    "result": "passed",
    "checks": 11,
-   "seconds": 1.880908
+   "seconds": 1.436648
   },
   {
    "file": "secrets",
@@ -2758,7 +2758,7 @@
    "name": "can only happen ten times in ten minutes, even if other attempts work",
    "result": "passed",
    "checks": 21,
-   "seconds": 0.592978
+   "seconds": 0.246196
   },
   {
    "file": "sessions",
@@ -2766,7 +2766,7 @@
    "name": "the cookie is closed to scripts and other websites",
    "result": "passed",
    "checks": 2,
-   "seconds": 2.684911
+   "seconds": 2.438354
   },
   {
    "file": "sessions",
@@ -2774,7 +2774,7 @@
    "name": "with HTTPS the cookie is limited to HTTPS and this host",
    "result": "passed",
    "checks": 2,
-   "seconds": 2.482701
+   "seconds": 2.679532
   },
   {
    "file": "sessions",
@@ -2782,7 +2782,7 @@
    "name": "neither half of the login is stored readably",
    "result": "passed",
    "checks": 18,
-   "seconds": 1.932046
+   "seconds": 2.024557
   },
   {
    "file": "sessions",
@@ -2790,7 +2790,7 @@
    "name": "planted cookies from another program do not lock the user out",
    "result": "passed",
    "checks": 3,
-   "seconds": 2.295261
+   "seconds": 2.291082
   },
   {
    "file": "sessions",
@@ -2798,7 +2798,7 @@
    "name": "logout and logout everywhere end sessions on the server",
    "result": "passed",
    "checks": 6,
-   "seconds": 3.198348
+   "seconds": 3.048068
   },
   {
    "file": "sessions",
@@ -2806,7 +2806,7 @@
    "name": "changing the password needs the old one and ends all other sessions, a stolen copy of this one included",
    "result": "passed",
    "checks": 9,
-   "seconds": 5.327127
+   "seconds": 5.178141
   },
   {
    "file": "sessions",
@@ -2814,7 +2814,7 @@
    "name": "end after a day without use, and after a week in any case",
    "result": "passed",
    "checks": 16,
-   "seconds": 2.212167
+   "seconds": 1.918388
   },
   {
    "file": "sessions",
@@ -2822,7 +2822,7 @@
    "name": "a flood of one kind of event does not push out the others",
    "result": "passed",
    "checks": 3,
-   "seconds": 14.864357
+   "seconds": 6.383536
   },
   {
    "file": "sessions",
@@ -2830,7 +2830,7 @@
    "name": "events also go to the log, which nobody can fill or empty through the page",
    "result": "passed",
    "checks": 7,
-   "seconds": 2.380162
+   "seconds": 2.361944
   },
   {
    "file": "sessions",
@@ -2838,7 +2838,7 @@
    "name": "can only be reset on the server itself, and that ends every session",
    "result": "passed",
    "checks": 7,
-   "seconds": 4.265514
+   "seconds": 4.364183
   },
   {
    "file": "sessions",
@@ -2846,7 +2846,7 @@
    "name": "a code that got lost can be replaced",
    "result": "passed",
    "checks": 2,
-   "seconds": 3.697705
+   "seconds": 3.576962
   },
   {
    "file": "sessions",
@@ -2854,7 +2854,7 @@
    "name": "a reset in the wrong folder says so instead of claiming success",
    "result": "passed",
    "checks": 9,
-   "seconds": 0.515995
+   "seconds": 0.422628
   },
   {
    "file": "source",
@@ -2862,7 +2862,7 @@
    "name": "the running program has none",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.003983
+   "seconds": 0.002564
   },
   {
    "file": "source",
@@ -2870,7 +2870,7 @@
    "name": "development tools have fixed versions and nothing runs on install",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.000693
+   "seconds": 0.001309
   },
   {
    "file": "source",
@@ -2878,7 +2878,7 @@
    "name": "Bun reads no stray .env file and reports nothing to its makers",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000425
+   "seconds": 0.000417
   },
   {
    "file": "source",
@@ -2886,7 +2886,7 @@
    "name": "the package cannot be published by accident",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000042
+   "seconds": 0.00005
   },
   {
    "file": "source",
@@ -2894,7 +2894,7 @@
    "name": "are not in the repository",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.019243
+   "seconds": 0.015252
   },
   {
    "file": "source",
@@ -2902,7 +2902,7 @@
    "name": "is never turned into markup or code",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.004977
+   "seconds": 0.004566
   },
   {
    "file": "source",
@@ -2910,7 +2910,7 @@
    "name": "never becomes part of a database command",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000981
+   "seconds": 0.000731
   },
   {
    "file": "source",
@@ -2918,7 +2918,7 @@
    "name": "exist in three places only",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.006432
+   "seconds": 0.003454
   },
   {
    "file": "source",
@@ -2926,7 +2926,7 @@
    "name": "to Radarr and Sonarr can only read, except for one address",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.001803
+   "seconds": 0.000812
   },
   {
    "file": "source",
@@ -2934,7 +2934,7 @@
    "name": "name three searches and no other task of the apps",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.005885
+   "seconds": 0.004052
   },
   {
    "file": "source",
@@ -2942,7 +2942,7 @@
    "name": "never go without a valid certificate",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.005333
+   "seconds": 0.001334
   },
   {
    "file": "source",
@@ -2950,7 +2950,7 @@
    "name": "name no foreign server anywhere in the program",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.00086
+   "seconds": 0.000948
   },
   {
    "file": "source",
@@ -2958,7 +2958,7 @@
    "name": "the web process contains no code that can open keys",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.001951
+   "seconds": 0.002061
   },
   {
    "file": "source",
@@ -2966,7 +2966,7 @@
    "name": "settings come from the known list only",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.001043
+   "seconds": 0.000878
   },
   {
    "file": "start",
@@ -2974,7 +2974,7 @@
    "name": "is the only one that writes to the window, because marking text there holds up everyone who does",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000399
+   "seconds": 0.000295
   },
   {
    "file": "start",
@@ -2982,7 +2982,7 @@
    "name": "goes on to take the lines of the others while the window takes none, and leaves some out in the end",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.057589
+   "seconds": 0.084137
   },
   {
    "file": "start",
@@ -2990,7 +2990,7 @@
    "name": "says that lines are missing even if there is no further one",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.034994
+   "seconds": 0.030575
   },
   {
    "file": "start",
@@ -2998,7 +2998,7 @@
    "name": "is refused for root",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.002807
+   "seconds": 0.001049
   },
   {
    "file": "start",
@@ -3006,7 +3006,7 @@
    "name": "judges the rights of files",
    "result": "passed",
    "checks": 8,
-   "seconds": 0.000348
+   "seconds": 0.000196
   },
   {
    "file": "start",
@@ -3014,7 +3014,7 @@
    "name": "and closes every folder, both databases and the secret to others",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.554997
+   "seconds": 0.447174
   },
   {
    "file": "start",
@@ -3022,7 +3022,7 @@
    "name": "and does not start if that is impossible",
    "result": "passed",
    "checks": 6,
-   "seconds": 1.032227
+   "seconds": 0.854645
   },
   {
    "file": "start",
@@ -3030,7 +3030,7 @@
    "name": "and uses no folder of another user",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.001074
+   "seconds": 0.001217
   },
   {
    "file": "start",
@@ -3046,7 +3046,7 @@
    "name": "stops at an unknown setting, so there is no hidden switch and no silent typo",
    "result": "passed",
    "checks": 8,
-   "seconds": 0.000717
+   "seconds": 0.000908
   },
   {
    "file": "start",
@@ -3054,7 +3054,7 @@
    "name": "stops at wrong values instead of guessing",
    "result": "passed",
    "checks": 8,
-   "seconds": 0.003016
+   "seconds": 0.003329
   },
   {
    "file": "start",
@@ -3062,7 +3062,7 @@
    "name": "takes complete paths only, because nobody replaces the short form of a home folder in them",
    "result": "passed",
    "checks": 13,
-   "seconds": 0.001344
+   "seconds": 0.000889
   },
   {
    "file": "start",
@@ -3070,7 +3070,7 @@
    "name": "stops if the file with own certificates is missing or holds none, because Bun would go on without a word",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.023323
+   "seconds": 0.02356
   },
   {
    "file": "start",
@@ -3078,7 +3078,7 @@
    "name": "keeps the secret that opens the keys out of the data folder",
    "result": "passed",
    "checks": 8,
-   "seconds": 0.013515
+   "seconds": 0.01386
   },
   {
    "file": "start",
@@ -3086,7 +3086,7 @@
    "name": "puts the secret into the project folder only if someone wants that",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.010427
+   "seconds": 0.002654
   },
   {
    "file": "start",
@@ -3094,7 +3094,7 @@
    "name": "is not fooled by links or unusual names when it looks where the secret lies",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.013283
+   "seconds": 0.009107
   },
   {
    "file": "start",
@@ -3102,7 +3102,7 @@
    "name": "names an address of the page that can be opened",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000154
+   "seconds": 0.000174
   },
   {
    "file": "start",
@@ -3110,7 +3110,7 @@
    "name": "listens on this computer only, unless told otherwise",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000122
+   "seconds": 0.000159
   },
   {
    "file": "start",
@@ -3118,7 +3118,7 @@
    "name": "gives each process only what it needs, and API keys from variables to none",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.00044
+   "seconds": 0.000586
   },
   {
    "file": "start",
@@ -3126,7 +3126,7 @@
    "name": "forgets settings of the system that would show every key to a proxy or on the screen",
    "result": "passed",
    "checks": 14,
-   "seconds": 0.508728
+   "seconds": 0.771807
   },
   {
    "file": "start",
@@ -3134,7 +3134,7 @@
    "name": "the end waits until a folder can be deleted, instead of leaving secrets behind",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.309255
+   "seconds": 0.304709
   },
   {
    "file": "start",
@@ -3142,7 +3142,7 @@
    "name": "hides known secrets and keeps every event on one line",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.000239
+   "seconds": 0.000289
   },
   {
    "file": "start",
@@ -3150,7 +3150,7 @@
    "name": "shows a crafted title as what it is, whatever it does to a terminal",
    "result": "passed",
    "checks": 43,
-   "seconds": 0.000796
+   "seconds": 0.000972
   },
   {
    "file": "start",
@@ -3158,7 +3158,7 @@
    "name": "always names the event, even if someone calls that a secret",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.000119
+   "seconds": 0.00014
   },
   {
    "file": "start",
@@ -3166,7 +3166,7 @@
    "name": "hides a secret that is cut off at the end of a long text",
    "result": "passed",
    "checks": 31,
-   "seconds": 0.000729
+   "seconds": 0.000873
   },
   {
    "file": "start",
@@ -3174,7 +3174,7 @@
    "name": "start with one command, answer only with a login and never write an API key readably",
    "result": "passed",
    "checks": 25,
-   "seconds": 4.561341
+   "seconds": 3.928196
   },
   {
    "file": "start",
@@ -3190,7 +3190,7 @@
    "name": "of the demo need nothing but the command, and an old demo that was cut off disappears",
    "result": "passed",
    "checks": 4,
-   "seconds": 6.388248
+   "seconds": 5.089926
   },
   {
    "file": "states",
@@ -3198,7 +3198,7 @@
    "name": "each state is one sentence that says what goes on, or why nothing does",
    "result": "passed",
    "checks": 37,
-   "seconds": 0.56166
+   "seconds": 0.445416
   },
   {
    "file": "states",
@@ -3206,7 +3206,7 @@
    "name": "the card also says what is left out, what counts and what it has brought",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.040478
+   "seconds": 0.022615
   },
   {
    "file": "states",
@@ -3214,7 +3214,7 @@
    "name": "everybody sees whether something is searched, and how to end that",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.036922
+   "seconds": 0.040596
   },
   {
    "file": "states",
@@ -3222,7 +3222,7 @@
    "name": "a stop that is not on the disk is shown as such",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.013896
+   "seconds": 0.027593
   },
   {
    "file": "states",
@@ -3230,7 +3230,7 @@
    "name": "the stop is there even if nobody knows what is going on, and says whether it got through",
    "result": "passed",
    "checks": 7,
-   "seconds": 0.123122
+   "seconds": 0.219074
   },
   {
    "file": "states",
@@ -3238,7 +3238,7 @@
    "name": "only Retrievarr itself can say that a stop has got through",
    "result": "passed",
    "checks": 12,
-   "seconds": 0.196958
+   "seconds": 0.286869
   },
   {
    "file": "states",
@@ -3246,7 +3246,7 @@
    "name": "a stop that another device has done in the meantime has not failed",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.048486
+   "seconds": 0.167807
   },
   {
    "file": "states",
@@ -3254,7 +3254,7 @@
    "name": "whoever is sent to the login by the stop learns there that it did not get through",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.064356
+   "seconds": 0.065522
   },
   {
    "file": "states",
@@ -3262,7 +3262,7 @@
    "name": "an error of a proxy is put into words as well",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.000935
+   "seconds": 0.000932
   },
   {
    "file": "states",
@@ -3270,7 +3270,7 @@
    "name": "a logout that did not work does not look like one",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.046337
+   "seconds": 0.030355
   },
   {
    "file": "states",
@@ -3278,7 +3278,7 @@
    "name": "a slow answer from before does not hide a stop",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.026831
+   "seconds": 0.035963
   },
   {
    "file": "states",
@@ -3286,7 +3286,7 @@
    "name": "no request waits for ever, or the button for the stop would stay grey as well",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.000687
+   "seconds": 0.000548
   },
   {
    "file": "states",
@@ -3294,7 +3294,7 @@
    "name": "an app that was never read says so, instead of promising a search",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.010113
+   "seconds": 0.014878
   },
   {
    "file": "states",
@@ -3302,7 +3302,7 @@
    "name": "the overview looks again by itself, whatever it shows",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.474993
+   "seconds": 0.456831
   },
   {
    "file": "states",
@@ -3310,7 +3310,7 @@
    "name": "what went wrong stays beside its button, although the page looks again by itself",
    "result": "passed",
    "checks": 10,
-   "seconds": 0.572164
+   "seconds": 0.497429
   },
   {
    "file": "states",
@@ -3318,7 +3318,7 @@
    "name": "what went wrong stays in the right card, even if two apps have the same name",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.296925
+   "seconds": 0.256647
   },
   {
    "file": "states",
@@ -3326,7 +3326,7 @@
    "name": "a list that could not be made longer still looks again by itself",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.341106
+   "seconds": 0.512354
   },
   {
    "file": "states",
@@ -3334,7 +3334,7 @@
    "name": "a list that had to start again says so for a while, and then looks again by itself",
    "result": "passed",
    "checks": 2,
-   "seconds": 2.981287
+   "seconds": 2.894162
   },
   {
    "file": "states",
@@ -3342,7 +3342,7 @@
    "name": "the note about that is there even if the new start takes long",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.688492
+   "seconds": 0.635544
   },
   {
    "file": "states",
@@ -3350,7 +3350,7 @@
    "name": "a part of the old list that arrives while the new one is loading changes nothing any more",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.906781
+   "seconds": 1.116396
   },
   {
    "file": "states",
@@ -3358,7 +3358,7 @@
    "name": "a part of the old list that arrives after the new one changes nothing any more",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.917451
+   "seconds": 1.10873
   },
   {
    "file": "states",
@@ -3366,7 +3366,7 @@
    "name": "a list that fails late changes nothing on the page that is open by now",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.319333
+   "seconds": 0.293
   },
   {
    "file": "states",
@@ -3374,7 +3374,7 @@
    "name": "what went wrong is not lost if its button is gone at that moment, or if someone tries to load the page again",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.399805
+   "seconds": 0.278081
   },
   {
    "file": "states",
@@ -3382,7 +3382,7 @@
    "name": "the focus stays with the right app, even if two have the same name",
    "result": "passed",
    "checks": 3,
-   "seconds": 1.806776
+   "seconds": 1.778201
   },
   {
    "file": "states",
@@ -3390,7 +3390,7 @@
    "name": "the same goes for the links between the apps above a list",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.226822
+   "seconds": 0.249547
   },
   {
    "file": "states",
@@ -3398,7 +3398,7 @@
    "name": "a late part of a list with another filter does not start the new one again",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.29133
+   "seconds": 0.281328
   },
   {
    "file": "states",
@@ -3406,7 +3406,7 @@
    "name": "every code has its own text in both languages",
    "result": "passed",
    "checks": 229,
-   "seconds": 0.223666
+   "seconds": 0.212719
   },
   {
    "file": "switches",
@@ -3414,7 +3414,7 @@
    "name": "nothing is searched until someone switches it on, with the password",
    "result": "passed",
    "checks": 17,
-   "seconds": 5.490693
+   "seconds": 4.908553
   },
   {
    "file": "switches",
@@ -3422,7 +3422,7 @@
    "name": "whoever has no recycle bin has to say that this is fine",
    "result": "passed",
    "checks": 3,
-   "seconds": 3.830352
+   "seconds": 3.512717
   },
   {
    "file": "switches",
@@ -3430,7 +3430,7 @@
    "name": "what was never read cannot be switched on",
    "result": "passed",
    "checks": 3,
-   "seconds": 3.836239
+   "seconds": 3.56775
   },
   {
    "file": "switches",
@@ -3438,7 +3438,7 @@
    "name": "works for all apps with one click, survives a restart and needs the password to end",
    "result": "passed",
    "checks": 10,
-   "seconds": 5.566759
+   "seconds": 5.520866
   },
   {
    "file": "switches",
@@ -3446,7 +3446,7 @@
    "name": "also works for someone who has used up the attempts for the password",
    "result": "passed",
    "checks": 13,
-   "seconds": 6.753073
+   "seconds": 6.836614
   },
   {
    "file": "switches",
@@ -3454,7 +3454,7 @@
    "name": "behind a new address, nothing is searched until someone switches it on again",
    "result": "passed",
    "checks": 4,
-   "seconds": 2.637593
+   "seconds": 2.335505
   },
   {
    "file": "switches",
@@ -3462,7 +3462,7 @@
    "name": "waiting times can be started anew, and vanished files can be accepted",
    "result": "passed",
    "checks": 7,
-   "seconds": 4.019667
+   "seconds": 3.873428
   },
   {
    "file": "switches",
@@ -3470,7 +3470,7 @@
    "name": "the limits hold, however often someone presses what makes the searches look again",
    "result": "passed",
    "checks": 1,
-   "seconds": 3.993138
+   "seconds": 2.981129
   },
   {
    "file": "trouble",
@@ -3478,7 +3478,7 @@
    "name": "wherever the program ends, no search is ever sent twice",
    "result": "passed",
    "checks": 119,
-   "seconds": 15.662299
+   "seconds": 15.385117
   },
   {
    "file": "trouble",
@@ -3486,7 +3486,7 @@
    "name": "the emergency stop holds, whatever the program is just waiting for",
    "result": "passed",
    "checks": 20,
-   "seconds": 9.273725
+   "seconds": 9.315359
   },
   {
    "file": "trouble",
@@ -3494,7 +3494,7 @@
    "name": "200 instead of 201: done",
    "result": "passed",
    "checks": 4,
-   "seconds": 1.462976
+   "seconds": 1.52952
   },
   {
    "file": "trouble",
@@ -3502,7 +3502,7 @@
    "name": "nothing at all: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.382395
+   "seconds": 1.470284
   },
   {
    "file": "trouble",
@@ -3510,7 +3510,7 @@
    "name": "a page: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.264766
+   "seconds": 1.191096
   },
   {
    "file": "trouble",
@@ -3518,7 +3518,7 @@
    "name": "half of it: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.348645
+   "seconds": 1.104786
   },
   {
    "file": "trouble",
@@ -3526,7 +3526,7 @@
    "name": "a number as a text: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.45313
+   "seconds": 1.47451
   },
   {
    "file": "trouble",
@@ -3534,7 +3534,7 @@
    "name": "a negative number: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.731537
+   "seconds": 1.551045
   },
   {
    "file": "trouble",
@@ -3542,7 +3542,7 @@
    "name": "a huge number: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.907041
+   "seconds": 1.380477
   },
   {
    "file": "trouble",
@@ -3550,7 +3550,7 @@
    "name": "a list: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.602722
+   "seconds": 1.595413
   },
   {
    "file": "trouble",
@@ -3558,7 +3558,7 @@
    "name": "somewhere else: refused",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.629944
+   "seconds": 1.48297
   },
   {
    "file": "trouble",
@@ -3566,7 +3566,7 @@
    "name": "400: refused",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.527269
+   "seconds": 1.296146
   },
   {
    "file": "trouble",
@@ -3574,7 +3574,7 @@
    "name": "401: refused",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.937077
+   "seconds": 1.510675
   },
   {
    "file": "trouble",
@@ -3582,7 +3582,7 @@
    "name": "403: refused",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.998994
+   "seconds": 1.438704
   },
   {
    "file": "trouble",
@@ -3590,7 +3590,7 @@
    "name": "404: refused",
    "result": "passed",
    "checks": 5,
-   "seconds": 2.008905
+   "seconds": 1.214929
   },
   {
    "file": "trouble",
@@ -3598,7 +3598,7 @@
    "name": "409: refused",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.540029
+   "seconds": 1.416643
   },
   {
    "file": "trouble",
@@ -3606,7 +3606,7 @@
    "name": "415: refused",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.435447
+   "seconds": 1.203822
   },
   {
    "file": "trouble",
@@ -3614,7 +3614,7 @@
    "name": "503: refused",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.41734
+   "seconds": 1.182451
   },
   {
    "file": "trouble",
@@ -3622,7 +3622,7 @@
    "name": "500: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.238863
+   "seconds": 1.243279
   },
   {
    "file": "trouble",
@@ -3630,7 +3630,7 @@
    "name": "502: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.345301
+   "seconds": 1.284526
   },
   {
    "file": "trouble",
@@ -3638,7 +3638,7 @@
    "name": "504: unknown",
    "result": "passed",
    "checks": 5,
-   "seconds": 1.247448
+   "seconds": 1.333732
   },
   {
    "file": "trouble",
@@ -3646,7 +3646,7 @@
    "name": "the order goes out only once, also if a connection that was in use before ends without any answer",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.202804
+   "seconds": 0.206293
   },
   {
    "file": "trouble",
@@ -3654,7 +3654,7 @@
    "name": "one that was turned down waits as long as before",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.102248
+   "seconds": 0.162056
   },
   {
    "file": "trouble",
@@ -3662,7 +3662,7 @@
    "name": "if its answer got lost, the next one waits until the app is done",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.132469
+   "seconds": 0.145796
   },
   {
    "file": "trouble",
@@ -3670,7 +3670,7 @@
    "name": "that jumps to and fro gives no more searches than the limits allow",
    "result": "passed",
    "checks": 3,
-   "seconds": 9.834094
+   "seconds": 10.383631
   },
   {
    "file": "trouble",
@@ -3678,7 +3678,7 @@
    "name": "that is set back does not end the searches for long, not even with a restart",
    "result": "passed",
    "checks": 96,
-   "seconds": 10.174269
+   "seconds": 9.844894
   },
   {
    "file": "trouble",
@@ -3686,7 +3686,7 @@
    "name": "that is wrong after every start still counts what was searched before",
    "result": "passed",
    "checks": 2,
-   "seconds": 3.992428
+   "seconds": 4.236147
   },
   {
    "file": "trouble",
@@ -3694,7 +3694,7 @@
    "name": "that is far behind after a start still counts what was searched before",
    "result": "passed",
    "checks": 3,
-   "seconds": 1.845468
+   "seconds": 1.782109
   },
   {
    "file": "trouble",
@@ -3702,7 +3702,7 @@
    "name": "that is years ahead for an hour does not make the program forget what it has done",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.282817
+   "seconds": 0.214567
   },
   {
    "file": "trouble",
@@ -3710,7 +3710,7 @@
    "name": "that was wrong for years and is set right again does not keep anything back",
    "result": "passed",
    "checks": 2,
-   "seconds": 2.548921
+   "seconds": 2.387374
   },
   {
    "file": "trouble",
@@ -3718,7 +3718,7 @@
    "name": "that was wrong once and is set back again later changes nothing about waiting times and limits",
    "result": "passed",
    "checks": 3,
-   "seconds": 4.55865
+   "seconds": 4.459403
   },
   {
    "file": "trouble",
@@ -3726,7 +3726,7 @@
    "name": "that is set back twice does not keep anything back",
    "result": "passed",
    "checks": 1,
-   "seconds": 3.077595
+   "seconds": 2.746298
   },
   {
    "file": "trouble",
@@ -3734,7 +3734,7 @@
    "name": "that stands still for a night counts as a night",
    "result": "passed",
    "checks": 1,
-   "seconds": 0.088662
+   "seconds": 0.106197
   },
   {
    "file": "trouble",
@@ -3742,7 +3742,7 @@
    "name": "from version 0.1 goes on working, and nothing is searched because of that",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.625763
+   "seconds": 0.495852
   },
   {
    "file": "trouble",
@@ -3750,7 +3750,7 @@
    "name": "that nobody understands any more searches nothing, until someone saves the settings again",
    "result": "passed",
    "checks": 9,
-   "seconds": 0.862769
+   "seconds": 0.654172
   },
   {
    "file": "trouble",
@@ -3758,7 +3758,7 @@
    "name": "what an app calls queued cannot fill the disk either",
    "result": "passed",
    "checks": 1,
-   "seconds": 3.345105
+   "seconds": 3.206163
   },
   {
    "file": "trouble",
@@ -3766,7 +3766,7 @@
    "name": "what is kept on disk does not grow without end",
    "result": "passed",
    "checks": 3,
-   "seconds": 4.010515
+   "seconds": 4.119307
   },
   {
    "file": "trouble",
@@ -3774,7 +3774,7 @@
    "name": "the program goes on if its data cannot be read for a moment",
    "result": "passed",
    "checks": 5,
-   "seconds": 0.074843
+   "seconds": 0.091173
   },
   {
    "file": "trouble",
@@ -3782,7 +3782,7 @@
    "name": "ends the searches before they are sent, and the app is not to blame",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.151993
+   "seconds": 0.169092
   },
   {
    "file": "unwritable",
@@ -3790,7 +3790,7 @@
    "name": "the emergency stop gets through, and stays",
    "result": "passed",
    "checks": 7,
-   "seconds": 3.341153
+   "seconds": 2.733789
   },
   {
    "file": "unwritable",
@@ -3798,7 +3798,7 @@
    "name": "whatever else fails says why, instead of blaming the part that searches",
    "result": "passed",
    "checks": 3,
-   "seconds": 2.90533
+   "seconds": 2.872687
   },
   {
    "file": "unwritable",
@@ -3806,7 +3806,7 @@
    "name": "a session that is over does not count, even if it cannot be deleted",
    "result": "passed",
    "checks": 1,
-   "seconds": 1.878612
+   "seconds": 1.565253
   },
   {
    "file": "unwritable",
@@ -3814,7 +3814,7 @@
    "name": "neither signing out nor a new password looks as if it had worked, or works by half",
    "result": "passed",
    "checks": 12,
-   "seconds": 6.901615
+   "seconds": 6.110177
   },
   {
    "file": "unwritable",
@@ -3822,7 +3822,7 @@
    "name": "whoever is using the page stays signed in, but not for longer than a week",
    "result": "passed",
    "checks": 9,
-   "seconds": 1.913061
+   "seconds": 1.498186
   },
   {
    "file": "unwritable",
@@ -3830,7 +3830,7 @@
    "name": "another program that has locked the data holds up one request a minute, not each of them",
    "result": "passed",
    "checks": 6,
-   "seconds": 5.526963
+   "seconds": 5.307537
   },
   {
    "file": "unwritable",
@@ -3838,7 +3838,7 @@
    "name": "a forgotten password is not reset by half",
    "result": "passed",
    "checks": 3,
-   "seconds": 0.202317
+   "seconds": 0.051772
   },
   {
    "file": "unwritable",
@@ -3846,7 +3846,7 @@
    "name": "is opened again after someone has tidied up the folder for temporary files",
    "result": "passed",
    "checks": 12,
-   "seconds": 0.550632
+   "seconds": 0.607439
   },
   {
    "file": "unwritable",
@@ -3854,7 +3854,7 @@
    "name": "is never taken through a folder of someone else, who could read along there",
    "result": "passed",
    "checks": 10,
-   "seconds": 0.25688
+   "seconds": 0.175327
   },
   {
    "file": "unwritable",
@@ -3862,7 +3862,7 @@
    "name": "is mentioned in the log when it is gone and when it is back, but not with every request",
    "result": "passed",
    "checks": 6,
-   "seconds": 0.02526
+   "seconds": 0.03367
   },
   {
    "file": "websites",
@@ -3870,7 +3870,7 @@
    "name": "cannot change anything, even with a stolen login",
    "result": "passed",
    "checks": 193,
-   "seconds": 0.118013
+   "seconds": 0.11786
   },
   {
    "file": "websites",
@@ -3878,7 +3878,7 @@
    "name": "is never allowed to read an answer",
    "result": "passed",
    "checks": 15,
-   "seconds": 0.011043
+   "seconds": 0.012288
   },
   {
    "file": "websites",
@@ -3886,7 +3886,7 @@
    "name": "cannot point its own domain at this server",
    "result": "passed",
    "checks": 16,
-   "seconds": 0.007261
+   "seconds": 0.006915
   },
   {
    "file": "websites",
@@ -3894,7 +3894,7 @@
    "name": "whoever just typed the name of the server learns what to do, but not which address is set",
    "result": "passed",
    "checks": 14,
-   "seconds": 0.580923
+   "seconds": 0.344246
   },
   {
    "file": "websites",
@@ -3902,7 +3902,7 @@
    "name": "accepted names are IP addresses and localhost, or only the configured address",
    "result": "passed",
    "checks": 21,
-   "seconds": 0.000347
+   "seconds": 0.000344
   },
   {
    "file": "websites",
@@ -3910,7 +3910,7 @@
    "name": "without a login the health check answers one word",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.002015
+   "seconds": 0.002107
   },
   {
    "file": "websites",
@@ -3918,7 +3918,7 @@
    "name": "are refused by every address",
    "result": "passed",
    "checks": 168,
-   "seconds": 0.141834
+   "seconds": 0.087792
   },
   {
    "file": "websites",
@@ -3926,7 +3926,7 @@
    "name": "every POST has a list of allowed fields and refuses others",
    "result": "passed",
    "checks": 192,
-   "seconds": 0.085635
+   "seconds": 0.094203
   },
   {
    "file": "websites",
@@ -3934,7 +3934,7 @@
    "name": "large requests are cut off",
    "result": "passed",
    "checks": 2,
-   "seconds": 0.002115
+   "seconds": 0.002218
   },
   {
    "file": "websites",
@@ -3942,7 +3942,7 @@
    "name": "every answer carries the protective headers",
    "result": "passed",
    "checks": 90,
-   "seconds": 0.01004
+   "seconds": 0.010195
   },
   {
    "file": "websites",
@@ -3950,7 +3950,7 @@
    "name": "allows no inline scripts, no foreign sources and no framing",
    "result": "passed",
    "checks": 4,
-   "seconds": 0.000213
+   "seconds": 0.000207
   },
   {
    "file": "websites",
@@ -3958,7 +3958,7 @@
    "name": "contains no inline code and no foreign addresses",
    "result": "passed",
    "checks": 12,
-   "seconds": 0.00091
+   "seconds": 0.000932
   }
  ]
 }

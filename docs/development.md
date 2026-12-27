@@ -2,26 +2,26 @@
 
 [← Start page](../README.md)
 
-Retrievarr was made between Dec 25, 21:34 and Dec 27, 11:08 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 136 other agents reviewed, researched, translated and drew.
+Retrievarr was made between Dec 25, 21:34 and Dec 27, 11:27 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 136 other agents reviewed, researched, translated and drew.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 11:08." src="../docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 11:27." src="../docs/images/timeline-light.svg" width="100%">
 </picture>
 
 ## Totals
 
 |  | Main session | 136 agents | Together |
 |---|--:|--:|--:|
-| Runtime | 14:38 h | 25:38 h | **40:16 h** |
-| of which thinking time (reasoning) | 3:15 h | 9:10 h | **12:25 h** |
-| Answers of the model | 1,458 | 2,529 | 3,987 |
-| Tool calls | 2,304 | 5,984 | 8,288 |
+| Runtime | 14:43 h | 25:38 h | **40:21 h** |
+| of which thinking time (reasoning) | 3:16 h | 9:10 h | **12:26 h** |
+| Answers of the model | 1,473 | 2,529 | 4,002 |
+| Tool calls | 2,321 | 5,984 | 8,305 |
 | Tokens for thinking | 1.36 million | 3.92 million | 5.28 million |
-| Output tokens, including thinking | 3.17 million | 6.96 million | 10 million |
-| Input tokens, including the cache | 401 million | 509 million | 910 million |
+| Output tokens, including thinking | 3.18 million | 6.96 million | 10 million |
+| Input tokens, including the cache | 405 million | 509 million | 914 million |
 
-**By the clock**, 37:33 h passed. Without the breaks in which nobody worked, 18:53 h remain. The runtimes above are longer, because several agents ran at the same time.
+**By the clock**, 37:53 h passed. Without the breaks in which nobody worked, 18:58 h remain. The runtimes above are longer, because several agents ran at the same time.
 
 ## Model and reasoning level
 
@@ -33,7 +33,7 @@ Everything was made with a single model, **Claude Opus 5.6** (`claude-opus-5-6`)
 | Dec 25, 21:54 to Dec 26, 11:43 | `max` | 616 | Version 0.1, its five review rounds, research, design and building of version 0.2 |
 | Dec 26, 11:43 to Dec 26, 21:26 | `xhigh` | 515 | Review rounds 6 to 13, corrections, tests, documentation, upload to GitHub, start of logo and translation |
 | Dec 26, 21:26 to Dec 27, 00:04 | `high` | 125 | Rest of the translation into English, review round 14 and its corrections |
-| Dec 27, 00:10 to Dec 27, 11:08 | `medium` | 182 | Rounds 15 to 18, the later uploads, logo, and version 0.3 with its containers |
+| Dec 27, 00:10 to Dec 27, 11:27 | `medium` | 197 | Rounds 15 to 18, the later uploads, logo, and version 0.3 with its containers |
 
 Agents took over the level that was set in the session. It is given for each one. At two points the records overlap. The first four agents of round 6 already ran with `xhigh` from 11:38, while the main session still reports `max` until 11:43. The verdict on the logo and the six agents for the translation already ran with `high` from 21:23, while the main session still reports `xhigh` until 21:26. The change probably did not apply yet to the answer it was working on.
 

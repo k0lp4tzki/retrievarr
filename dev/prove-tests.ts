@@ -522,6 +522,7 @@ const MISTAKES: Mistake[] = [
   m('a system that says nothing ends the worker', 'container: if it happens all the same', SOCKET, 'if (own === null || found === null || found === own) return;', 'if (found === own) return;'),
   // The image
   m('the image is built on any Bun', 'image: is built on a fixed Bun', 'Dockerfile', '-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a', '-distroless'),
+  m('the image keeps the old libraries of the system', 'image: is built on a fixed Bun', 'Dockerfile', 'FROM gcr.io/distroless/base-nossl-debian13@sha256:aab9cf53da97798026be648b5437aedac7ea65ef03cdc43b2a5f362e07f4f603', 'FROM bun'),
   m('the image contains whatever lies around', 'image: contains only the program', '.dockerignore', '\n*\n', '\n'),
   m('the image starts as root', 'image: contains only the program', 'Dockerfile', '\nUSER 47381:47380', ''),
   m('everyone can open the volume of the secret', 'image: prepares the two volumes', 'Dockerfile', "['/secret', 0o700]", "['/secret', 0o755]"),

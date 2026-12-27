@@ -1,6 +1,11 @@
 # One image for both containers. The first word after its name says which one it is: web or worker.
 # Bun only, without a shell and without a package manager. The version has to be the one in .github/actions/bun.
-FROM oven/bun:1.4.5-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a
+# The image of Bun stands on the second one, but is not renewed when the libraries of the system are corrected.
+# So only Bun itself comes from there.
+FROM oven/bun:1.4.5-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a AS bun
+FROM gcr.io/distroless/base-nossl-debian13@sha256:aab9cf53da97798026be648b5437aedac7ea65ef03cdc43b2a5f362e07f4f603
+
+COPY --chown=0:0 --chmod=755 --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
 LABEL org.opencontainers.image.title="Retrievarr" \
       org.opencontainers.image.description="Has Radarr and Sonarr search again for what they no longer look for." \

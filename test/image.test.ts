@@ -25,8 +25,13 @@ const IMAGE = 'ghcr.io/k0lp4tzki/retrievarr';
 
 describe('the image', () => {
   test('is built on a fixed Bun, the one that all tests use', () => {
-    const [, version] = /^FROM oven\/bun:(\d+\.\d+\.\d+)-distroless@sha256:[0-9a-f]{64}$/m.exec(dockerfile) ?? [];
-    expect(dockerfile.match(/^FROM /gm)).toHaveLength(1);
+    const [, version] = /^FROM oven\/bun:(\d+\.\d+\.\d+)-distroless@sha256:[0-9a-f]{64} AS bun$/m.exec(dockerfile) ?? [];
+    // The libraries of the system come from the base itself, because the image of Bun lags behind with corrections.
+    const [first, base, ...more] = dockerfile.match(/^FROM .*$/gm) ?? [];
+    expect(first).toEndWith(' AS bun');
+    expect(base).toMatch(/^FROM gcr\.io\/distroless\/base-nossl-debian13@sha256:[0-9a-f]{64}$/);
+    expect(more).toEqual([]);
+    expect(dockerfile.match(/--from=.*$/gm)).toEqual(['--from=bun /usr/local/bin/bun /usr/local/bin/bun']);
     expect(version).toBe(/VERSION: (\S+)/.exec(read('.github/actions/bun/action.yml'))?.[1] ?? 'none');
   });
 
