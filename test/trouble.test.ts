@@ -119,6 +119,8 @@ describe('whatever an app answers to a search', () => {
       // It counts for the limits in any case. Only what was turned down does not have to wait for a week.
       expect(searcher.view(id).used).toEqual({ hour: 1, day: 1 });
       expect(store.attempts(id).size).toBe(outcome === 'refused' ? 0 : 1);
+      // The calendar only shows what the app has at least begun.
+      expect(store.broughtSince(id, 0)).toHaveLength(outcome === 'refused' ? 0 : 1);
       if (outcome !== 'done') expect(searcher.view(id)).toMatchObject({ state: 'paused', pause: { code: outcome === 'refused' ? 'refused' : 'no_answer' } });
       arr.answersOrder = null;
       await pass(6 * DAY, 30 * MINUTE);

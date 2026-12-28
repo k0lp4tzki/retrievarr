@@ -1,6 +1,6 @@
-/* One file for all pages. Colours change with the light or dark setting of the system. */
+/* One file for all pages. Which colours count is decided in theme.js. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --page: #f3f5f8;
   --surface: #fff;
   --ink: #151a21;
@@ -22,33 +22,40 @@
   --upcoming: #aeb8c4;
   --settled: #dfe5ec;
 
+  --track: #e3e8ee;
+  --done: #56616f;
+  --todo: #8a95a3;
+
   --radius: 12px;
   font: 16px/1.5 system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #0f1318;
-    --surface: #171c23;
-    --ink: #e9edf2;
-    --soft: #a3aebb;
-    --line: #2b343f;
-    --field: #6b7785;
-    --hover: #222a33;
-    --brand: #14b8a6;
-    --focus: #7db4ff;
-    --danger: #ff9a90;
-    --notice: #2c2119;
-    --notice-line: #5e432c;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0f1318;
+  --surface: #171c23;
+  --ink: #e9edf2;
+  --soft: #a3aebb;
+  --line: #2b343f;
+  --field: #6b7785;
+  --hover: #222a33;
+  --brand: #14b8a6;
+  --focus: #7db4ff;
+  --danger: #ff9a90;
+  --notice: #2c2119;
+  --notice-line: #5e432c;
 
-    --violates: #e76624;
-    --missing: #338ced;
-    --quality: #d28e05;
-    --score: #00a888;
-    --locked: #9aa6b2;
-    --upcoming: #66727f;
-    --settled: #323c48;
-  }
+  --violates: #e76624;
+  --missing: #338ced;
+  --quality: #d28e05;
+  --score: #00a888;
+  --locked: #9aa6b2;
+  --upcoming: #66727f;
+  --settled: #323c48;
+
+  --track: #2b343f;
+  --done: #a3aebb;
+  --todo: #6b7785;
 }
 
 * {
@@ -353,6 +360,15 @@ code {
   color: var(--ink);
 }
 
+/* How much there is behind an entry. */
+#menu a[data-count]::after {
+  margin-left: auto;
+  content: attr(data-count);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 #menu a[aria-current] {
   background: var(--surface);
   box-shadow: inset 3px 0 0 var(--brand);
@@ -364,6 +380,35 @@ code {
   display: grid;
   gap: 8px;
   margin-top: auto;
+}
+
+.theme {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.side-end .theme button {
+  justify-self: stretch;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 0.8125rem;
+}
+
+.side-end .theme button:hover {
+  color: var(--ink);
+}
+
+.side-end .theme button[aria-pressed='true'] {
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--field);
+  color: var(--ink);
 }
 
 .side-end button {
@@ -402,17 +447,15 @@ code {
   content: '';
 }
 
-.on > .sign::before,
-.on > div > .sign::before {
+.on > .sign::before {
   background: var(--score);
 }
 
-.paused .sign::before,
 .unknown > .sign::before {
   background: var(--quality);
 }
 
-.stopped .sign::before {
+.stopped > .sign::before {
   background: var(--danger);
 }
 
@@ -484,41 +527,356 @@ main[aria-busy] {
   gap: 20px 32px;
 }
 
-/* Overview */
+/* Overview. Each card has one colour that says what the app is doing: --now. */
 
-.search {
+.checked {
   display: flex;
   flex-wrap: wrap;
-  align-items: start;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding: 16px 0;
-  border-block: 1px solid var(--line);
-}
-
-.search > div {
-  display: grid;
-  flex: 1 1 340px;
-  gap: 4px;
-}
-
-.search .soft {
-  padding-left: 18px;
+  align-items: center;
+  gap: 8px 16px;
   font-size: 0.875rem;
 }
 
-.figure {
-  margin-bottom: 14px;
-  font-size: 1.375rem;
+.checked button {
+  font-size: 1rem;
+}
+
+.is-searching,
+.is-waiting {
+  --now: var(--brand);
+}
+
+.is-paused {
+  --now: var(--quality);
+}
+
+.is-stopped {
+  --now: var(--danger);
+}
+
+.is-off {
+  --now: var(--locked);
+}
+
+.card[class*='is-'] {
+  gap: 22px;
+}
+
+.card[class*='is-'] > header {
+  align-items: center;
+  justify-content: start;
+  gap: 4px 12px;
+}
+
+.card > header .sign {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+.card > header .sign::before {
+  background: var(--now);
+}
+
+/* A failure of the switch gets a line of its own. */
+.card > header .status {
+  flex-basis: 100%;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.switch:hover {
+  background: none;
+  color: var(--ink);
+}
+
+.switch span {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--field);
+  transition: background 0.15s;
+}
+
+.switch span::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  content: '';
+  transition: left 0.15s;
+}
+
+.switch[aria-checked='true'] span {
+  background: var(--brand);
+}
+
+.switch[aria-checked='true'] span::after {
+  left: 21px;
+}
+
+/* Beside each other, or below each other where that gets too narrow. */
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 48px;
+}
+
+.situation {
+  display: flex;
+  flex: 1.25 1 340px;
+  min-width: 0;
+  align-items: center;
+  gap: 18px;
+}
+
+.situation > div {
+  min-width: 0;
+}
+
+.situation .soft,
+.situation details {
+  font-size: 0.875rem;
+}
+
+.situation summary {
+  color: var(--soft);
+}
+
+.situation details p {
+  max-width: 60ch;
+  margin-top: 4px;
+}
+
+.ring {
+  flex: none;
+  align-self: start;
+  width: 76px;
+  height: 76px;
+}
+
+.ring circle {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 7;
+}
+
+.ring .value {
+  stroke: var(--now);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.spinning {
+  animation: spin 1.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.big {
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Titles, and everything else that may take more than one line. */
+.long {
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
+}
+
+.limits {
+  display: grid;
+  flex: 1 1 280px;
+  gap: 12px;
+}
+
+.limit {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(56px, max-content);
+  align-items: center;
+  gap: 12px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.limit b {
   font-weight: 600;
-  line-height: 1.3;
+  text-align: right;
+}
+
+.limit b span {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.pips {
+  display: flex;
+  gap: 3px;
+}
+
+.pips i {
+  flex: 1;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--track);
+}
+
+.meter {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--track);
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+}
+
+.limit .on {
+  background: var(--brand);
+}
+
+.limit.full .on {
+  background: var(--quality);
+}
+
+.calendar {
+  position: relative;
+  font-size: 0.875rem;
+}
+
+/* Only where the menu is closed. */
+.narrow {
+  display: none;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-bottom: 8px;
+}
+
+.caption > :last-child {
+  color: var(--soft);
+  text-align: right;
+}
+
+.time {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+  height: 60px;
+  border-bottom: 1px solid var(--line);
+}
+
+.time > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 2px;
+  min-height: 0;
+}
+
+.time > span:hover {
+  background: var(--hover);
+}
+
+/* The numbers of one day take the place of the sum as long as someone points at it. */
+.time b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  font-weight: 600;
+}
+
+.time > span:hover b {
+  display: block;
+}
+
+.calendar:has(.time > span:hover) .past {
+  visibility: hidden;
+}
+
+.time i {
+  flex: none;
+  min-height: 3px;
+  background: var(--done);
+}
+
+.time i:first-of-type {
+  border-radius: 3px 3px 0 0;
+}
+
+.time .todo {
+  background: var(--todo);
+}
+
+.dry .todo {
+  background: repeating-linear-gradient(135deg, var(--todo) 0 2px, transparent 2px 5px);
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+}
+
+.axis b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.axis :last-child {
+  text-align: right;
+}
+
+.goal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin-bottom: 10px;
+}
+
+.goal strong {
+  font-size: 1.375rem;
+  font-weight: 650;
   letter-spacing: -0.01em;
 }
 
 .bar {
   display: flex;
   gap: 2px;
-  height: 8px;
+  height: 14px;
 }
 
 .bar span {
@@ -537,6 +895,38 @@ main[aria-busy] {
 
 .bar span:only-child {
   border-radius: 4px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.legend li {
+  transition: opacity 0.12s;
+}
+
+.legend .dot {
+  display: inline-block;
+  margin-right: 7px;
+}
+
+.legend b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend a {
+  text-decoration: none;
+}
+
+.legend a:hover .soft {
+  text-decoration: underline;
 }
 
 .dim {
@@ -593,25 +983,6 @@ table {
 th {
   font-weight: 400;
   text-align: left;
-}
-
-.legend {
-  max-width: 520px;
-  margin: 12px 0 16px;
-}
-
-.legend tr {
-  transition: opacity 0.12s;
-}
-
-.legend th,
-.legend td {
-  padding: 5px 0;
-}
-
-.legend td {
-  width: 84px;
-  text-align: right;
 }
 
 /* Lists */
@@ -913,8 +1284,20 @@ dialog button.danger {
     flex-basis: 100%;
   }
 
-  .legend td {
-    width: 60px;
+  .narrow {
+    display: block;
+  }
+
+  .big {
+    font-size: 1.5rem;
+  }
+
+  .long {
+    font-size: 1.1875rem;
+  }
+
+  .time {
+    gap: 2px;
   }
 
   .why,
@@ -959,13 +1342,23 @@ dialog button.danger {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
   }
 }
 
-/* Windows contrast themes replace colours. The bar keeps its own, because colour is its only sign. */
+/* Windows contrast themes replace colours. The pictures keep their own, because colour is their only sign. */
 @media (forced-colors: active) {
   .bar span,
-  .dot {
+  .dot,
+  .limit i,
+  .meter,
+  .time i,
+  .switch span {
     forced-color-adjust: none;
+  }
+
+  /* There are no shadows. */
+  .side-end .theme button[aria-pressed='true'] {
+    border: 2px solid Highlight;
   }
 }

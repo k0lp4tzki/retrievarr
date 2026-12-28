@@ -1,4 +1,4 @@
-# verify:release-docs
+# Second opinion: Release and documents
 
 [← All prompts](../README.md) · [Report](../../docs/reports/round-18.md)
 

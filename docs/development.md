@@ -2,26 +2,26 @@
 
 [← Start page](../README.md)
 
-Retrievarr was made between Dec 25, 21:34 and Dec 27, 11:27 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 136 other agents reviewed, researched, translated and drew.
+Retrievarr was made between Dec 25, 21:34 and Dec 28, 14:53 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 154 other agents reviewed, researched, translated and drew.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 11:27." src="../docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 28, 14:53." src="../docs/images/timeline-light.svg" width="100%">
 </picture>
 
 ## Totals
 
-|  | Main session | 136 agents | Together |
+|  | Main session | 154 agents | Together |
 |---|--:|--:|--:|
-| Runtime | 14:43 h | 25:38 h | **40:21 h** |
-| of which thinking time (reasoning) | 3:16 h | 9:10 h | **12:26 h** |
-| Answers of the model | 1,473 | 2,529 | 4,002 |
-| Tool calls | 2,321 | 5,984 | 8,305 |
-| Tokens for thinking | 1.36 million | 3.92 million | 5.28 million |
-| Output tokens, including thinking | 3.18 million | 6.96 million | 10 million |
-| Input tokens, including the cache | 405 million | 509 million | 914 million |
+| Runtime | 21:32 h | 97:06 h | **118:38 h** |
+| of which thinking time (reasoning) | 3:32 h | 9:49 h | **13:22 h** |
+| Answers of the model | 1,698 | 2,821 | 4,519 |
+| Tool calls | 2,663 | 6,550 | 9,213 |
+| Tokens for thinking | 1.47 million | 4.19 million | 5.65 million |
+| Output tokens, including thinking | 3.51 million | 7.49 million | 11 million |
+| Input tokens, including the cache | 469 million | 560 million | 1,029 million |
 
-**By the clock**, 37:53 h passed. Without the breaks in which nobody worked, 18:58 h remain. The runtimes above are longer, because several agents ran at the same time.
+**By the clock**, 65:19 h passed. Without the breaks in which nobody worked, 45:39 h remain. The runtimes above are longer, because several agents ran at the same time.
 
 ## Model and reasoning level
 
@@ -33,7 +33,8 @@ Everything was made with a single model, **Claude Opus 5.6** (`claude-opus-5-6`)
 | Dec 25, 21:54 to Dec 26, 11:43 | `max` | 616 | Version 0.1, its five review rounds, research, design and building of version 0.2 |
 | Dec 26, 11:43 to Dec 26, 21:26 | `xhigh` | 515 | Review rounds 6 to 13, corrections, tests, documentation, upload to GitHub, start of logo and translation |
 | Dec 26, 21:26 to Dec 27, 00:04 | `high` | 125 | Rest of the translation into English, review round 14 and its corrections |
-| Dec 27, 00:10 to Dec 27, 11:27 | `medium` | 197 | Rounds 15 to 18, the later uploads, logo, and version 0.3 with its containers |
+| Dec 27, 00:10 to Dec 27, 17:15 | `medium` | 242 | Rounds 15 to 18, the later uploads, logo, and version 0.3 with its containers |
+| Dec 27, 17:16 to Dec 28, 14:53 | `xhigh` | 180 | Version 0.4 with its new overview, and its review rounds |
 
 Agents took over the level that was set in the session. It is given for each one. At two points the records overlap. The first four agents of round 6 already ran with `xhigh` from 11:38, while the main session still reports `max` until 11:43. The verdict on the logo and the six agents for the translation already ran with `high` from 21:23, while the main session still reports `xhigh` until 21:26. The change probably did not apply yet to the answer it was working on.
 
@@ -275,8 +276,8 @@ A click on the name opens the complete prompt.
 |---|---|---|--:|--:|--:|--:|--:|
 | [Review: The loosened check](../prompts/round-15/01-review-the-loosened-check.md) | `high` | Dec 26, 22:50 | 42 min | 2 min | 31 | 71 | 35,036 |
 | [Review: A changed clock](../prompts/round-15/02-review-a-changed-clock.md) | `high` | Dec 26, 22:50 | 19 min | 2 min | 15 | 23 | 27,476 |
-| [verify:clock](../prompts/round-15/03-verify-clock.md) | `high` | Dec 26, 23:09 | 6 min | 1 min | 7 | 14 | 12,606 |
-| [verify:loosened](../prompts/round-15/04-verify-loosened.md) | `high` | Dec 26, 23:33 | 10 min | 1 min | 8 | 20 | 12,207 |
+| [Second opinion: A changed clock](../prompts/round-15/03-second-opinion-a-changed-clock.md) | `high` | Dec 26, 23:09 | 6 min | 1 min | 7 | 14 | 12,606 |
+| [Second opinion: The loosened check](../prompts/round-15/04-second-opinion-the-loosened-ch.md) | `high` | Dec 26, 23:33 | 10 min | 1 min | 8 | 20 | 12,207 |
 
 </details>
 
@@ -287,7 +288,7 @@ A click on the name opens the complete prompt.
 |---|---|---|--:|--:|--:|--:|--:|
 | [Review: Core](../prompts/round-16/01-review-core.md) | `medium` | Dec 27, 00:11 | 5 min | 2 min | 8 | 15 | 22,503 |
 | [Review: Tests](../prompts/round-16/02-review-tests.md) | `medium` | Dec 27, 00:11 | 6 min | 1 min | 5 | 11 | 8,358 |
-| [verify:core](../prompts/round-16/03-verify-core.md) | `medium` | Dec 27, 00:16 | 1 min | 1 min | 2 | 5 | 987 |
+| [Second opinion: Core](../prompts/round-16/03-second-opinion-core.md) | `medium` | Dec 27, 00:16 | 1 min | 1 min | 2 | 5 | 987 |
 
 </details>
 
@@ -323,9 +324,9 @@ A click on the name opens the complete prompt.
 | [Review: Separation](../prompts/design-containers/01-review-separation.md) | `medium` | Dec 27, 09:23 | 3 min | 2 min | 6 | 17 | 19,476 |
 | [Review: Operation](../prompts/design-containers/02-review-operation.md) | `medium` | Dec 27, 09:23 | 3 min | 1 min | 7 | 26 | 19,264 |
 | [Review: Supply chain](../prompts/design-containers/03-review-supply-chain.md) | `medium` | Dec 27, 09:23 | 3 min | 1 min | 7 | 25 | 13,485 |
-| [verify:supply](../prompts/design-containers/04-verify-supply.md) | `medium` | Dec 27, 09:26 | 2 min | 1 min | 5 | 17 | 11,249 |
-| [verify:operation](../prompts/design-containers/05-verify-operation.md) | `medium` | Dec 27, 09:26 | 2 min | 1 min | 5 | 14 | 14,230 |
-| [verify:separation](../prompts/design-containers/06-verify-separation.md) | `medium` | Dec 27, 09:26 | 1 min | 1 min | 4 | 10 | 8,601 |
+| [Second opinion: Supply chain](../prompts/design-containers/04-second-opinion-supply-chain.md) | `medium` | Dec 27, 09:26 | 2 min | 1 min | 5 | 17 | 11,249 |
+| [Second opinion: Operation](../prompts/design-containers/05-second-opinion-operation.md) | `medium` | Dec 27, 09:26 | 2 min | 1 min | 5 | 14 | 14,230 |
+| [Second opinion: Separation](../prompts/design-containers/06-second-opinion-separation.md) | `medium` | Dec 27, 09:26 | 1 min | 1 min | 4 | 10 | 8,601 |
 
 </details>
 
@@ -337,9 +338,9 @@ A click on the name opens the complete prompt.
 | [Review: Program and checks](../prompts/round-17/01-review-program-and-checks.md) | `medium` | Dec 27, 09:52 | 6 min | 2 min | 10 | 24 | 20,855 |
 | [Review: On real Docker](../prompts/round-17/02-review-on-real-docker.md) | `medium` | Dec 27, 09:52 | 9 min | 3 min | 11 | 36 | 28,079 |
 | [Review: Workflows](../prompts/round-17/03-review-workflows.md) | `medium` | Dec 27, 09:52 | 5 min | 2 min | 10 | 47 | 24,041 |
-| [verify:workflows](../prompts/round-17/04-verify-workflows.md) | `medium` | Dec 27, 09:57 | 2 min | 1 min | 4 | 11 | 8,771 |
-| [verify:program](../prompts/round-17/05-verify-program.md) | `medium` | Dec 27, 09:57 | 2 min | 1 min | 4 | 6 | 8,597 |
-| [verify:docker](../prompts/round-17/06-verify-docker.md) | `medium` | Dec 27, 10:00 | 2 min | 1 min | 5 | 13 | 7,758 |
+| [Second opinion: Workflows](../prompts/round-17/04-second-opinion-workflows.md) | `medium` | Dec 27, 09:57 | 2 min | 1 min | 4 | 11 | 8,771 |
+| [Second opinion: Program and checks](../prompts/round-17/05-second-opinion-program-and-che.md) | `medium` | Dec 27, 09:57 | 2 min | 1 min | 4 | 6 | 8,597 |
+| [Second opinion: On real Docker](../prompts/round-17/06-second-opinion-on-real-docker.md) | `medium` | Dec 27, 10:00 | 2 min | 1 min | 5 | 13 | 7,758 |
 
 </details>
 
@@ -350,8 +351,50 @@ A click on the name opens the complete prompt.
 |---|---|---|--:|--:|--:|--:|--:|
 | [Review: Corrections](../prompts/round-18/01-review-corrections.md) | `medium` | Dec 27, 10:04 | 4 min | 2 min | 8 | 28 | 20,129 |
 | [Review: Release and documents](../prompts/round-18/02-review-release-and-documents.md) | `medium` | Dec 27, 10:04 | 4 min | 2 min | 9 | 35 | 22,636 |
-| [verify:corrections](../prompts/round-18/03-verify-corrections.md) | `medium` | Dec 27, 10:09 | 1 min | 1 min | 3 | 3 | 3,034 |
-| [verify:release-docs](../prompts/round-18/04-verify-release-docs.md) | `medium` | Dec 27, 10:09 | 1 min | 1 min | 4 | 8 | 5,249 |
+| [Second opinion: Corrections](../prompts/round-18/03-second-opinion-corrections.md) | `medium` | Dec 27, 10:09 | 1 min | 1 min | 3 | 3 | 3,034 |
+| [Second opinion: Release and documents](../prompts/round-18/04-second-opinion-release-and-doc.md) | `medium` | Dec 27, 10:09 | 1 min | 1 min | 4 | 8 | 5,249 |
+
+</details>
+
+<details>
+<summary><b>Round 19: version 0.4 with its new overview</b>: 8 agents, 67:50 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [Review: Page](../prompts/round-19/01-review-page.md) | `xhigh` | Dec 27, 17:38 | 16:48 h | 4 min | 27 | 51 | 47,895 |
+| [Review: Figures from the worker](../prompts/round-19/02-review-figures-from-the-worker.md) | `xhigh` | Dec 27, 17:38 | 16:45 h | 2 min | 17 | 32 | 26,350 |
+| [Review: Look and wording](../prompts/round-19/03-review-look-and-wording.md) | `xhigh` | Dec 27, 17:38 | 16:42 h | 2 min | 14 | 42 | 31,251 |
+| [Review: Tests](../prompts/round-19/04-review-tests.md) | `xhigh` | Dec 27, 17:38 | 17:09 h | 4 min | 30 | 54 | 48,469 |
+| [Second opinion: Look and wording](../prompts/round-19/05-second-opinion-look-and-wordin.md) | `xhigh` | Dec 28, 10:20 | 4 min | 1 min | 10 | 25 | 19,171 |
+| [Second opinion: Figures from the worker](../prompts/round-19/06-second-opinion-figures-from-th.md) | `xhigh` | Dec 28, 10:23 | 4 min | 1 min | 9 | 17 | 13,523 |
+| [Second opinion: Page](../prompts/round-19/07-second-opinion-page.md) | `xhigh` | Dec 28, 10:25 | 7 min | 2 min | 10 | 22 | 25,570 |
+| [Second opinion: Tests](../prompts/round-19/08-second-opinion-tests.md) | `xhigh` | Dec 28, 10:47 | 11 min | 1 min | 14 | 27 | 20,638 |
+
+</details>
+
+<details>
+<summary><b>Round 20: corrections from round 19</b>: 6 agents, 1:16 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [Review: Page](../prompts/round-20/01-review-page.md) | `xhigh` | Dec 28, 11:07 | 9 min | 4 min | 18 | 41 | 41,778 |
+| [Review: Worker](../prompts/round-20/02-review-worker.md) | `xhigh` | Dec 28, 11:07 | 19 min | 4 min | 19 | 36 | 48,356 |
+| [Review: Tests](../prompts/round-20/03-review-tests.md) | `xhigh` | Dec 28, 11:07 | 28 min | 3 min | 35 | 56 | 42,690 |
+| [Second opinion: Page](../prompts/round-20/04-second-opinion-page.md) | `xhigh` | Dec 28, 11:15 | 4 min | 2 min | 8 | 15 | 18,693 |
+| [Second opinion: Worker](../prompts/round-20/05-second-opinion-worker.md) | `xhigh` | Dec 28, 11:26 | 5 min | 1 min | 8 | 16 | 14,346 |
+| [Second opinion: Tests](../prompts/round-20/06-second-opinion-tests.md) | `xhigh` | Dec 28, 11:35 | 11 min | 1 min | 18 | 33 | 25,318 |
+
+</details>
+
+<details>
+<summary><b>Round 21: corrections from round 20</b>: 4 agents, 2:23 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [Review: Page](../prompts/round-21/01-review-page.md) | `xhigh` | Dec 28, 12:08 | 21 min | 4 min | 20 | 34 | 35,749 |
+| [Review: Worker](../prompts/round-21/02-review-worker.md) | `xhigh` | Dec 28, 12:08 | 16 min | 3 min | 14 | 31 | 41,427 |
+| [Second opinion: Worker](../prompts/round-21/03-second-opinion-worker.md) | `xhigh` | Dec 28, 12:25 | 3 min | 1 min | 6 | 9 | 8,514 |
+| [Second opinion: Page](../prompts/round-21/04-second-opinion-page.md) | `xhigh` | Dec 28, 12:29 | 1:43 h | 1 min | 15 | 25 | 18,362 |
 
 </details>
 
@@ -390,6 +433,7 @@ A click on the name opens the complete prompt.
 4. **Version 0.2, searches** (1:52 h thinking time of the main session, including the work since the upload). Search commands, limits, waiting times, emergency stop. 11 more review rounds and the long-term simulation.
 5. **On GitHub.** First upload and [first run of the checks](ci.md#the-first-run), then the logo, the translation of the whole repository into English and [two more uploads](ci.md#the-second-upload).
 6. **Version 0.3, containers** (0:07 h thinking time of the main session). First 167 statements about Docker, Bun images and Unraid, then a design with 33 objections to it, then the program, the image and 2 review rounds. The image itself could not be built during the development, because there was no Docker on the computer.
+7. **Version 0.4, a new overview** (0:17 h thinking time of the main session). The human found that the page had too much text. First a mockup to click through, then the page itself: a countdown, limits as boxes, a calendar in place of long sentences, and a choice between light and dark. 3 review rounds.
 
 ## What the human decided
 
@@ -398,6 +442,7 @@ A click on the name opens the complete prompt.
 - Retrievarr only triggers searches. It does not become another downloader.
 - First a version that only reads, then one that searches.
 - Docker in version 0.3 and not only with 1.0, with the secret apart from the data and a page that is open to the home network.
+- Less text and more to see in the overview, approved with a mockup before it was built.
 - Everything is disclosed, including prompts, runtimes and errors.
 - The choice of the logo, and English as the language of the repository.
 

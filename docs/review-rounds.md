@@ -2,11 +2,11 @@
 
 [← Start page](../README.md)
 
-18 rounds, 100 agents, **371 findings**. 357 of them were justified: 5 high, 71 medium, 281 low. The second opinion rejected 14. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
+21 rounds, 118 agents, **414 findings**. 400 of them were justified: 5 high, 78 medium, 317 low. The second opinion rejected 14. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/findings-dark.svg">
-  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings, Round 15: 12 findings, Round 16: 6 findings, Round 17: 17 findings, Round 18: 7 findings" src="../docs/images/findings-light.svg" width="100%">
+  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings, Round 15: 12 findings, Round 16: 6 findings, Round 17: 17 findings, Round 18: 7 findings, Round 19: 26 findings, Round 20: 13 findings, Round 21: 4 findings" src="../docs/images/findings-light.svg" width="100%">
 </picture>
 
 ## How a round went
@@ -15,9 +15,9 @@
 2. **Proving instead of claiming.** It has to back up every suspicion, if possible with the running program, otherwise with the source code, and note what else it tried without a result.
 3. **Doubting.** From round 2 on, a second agent tries to refute almost every finding.
 4. **Fixing.** The main session fixes what is justified. For errors in the program, a test and an entry in the [mutation tests](mutation-tests.md) are usually added.
-5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 18, which only the tests and the main session have checked.
+5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 21, which only the tests and the main session have checked.
 
-Every justified finding was fixed or, where that is not possible, documented as a [known limit](../SECURITY-CONCEPT.md#11-state-of-version-03).
+Every justified finding was fixed or, where that is not possible, documented as a [known limit](../SECURITY-CONCEPT.md#11-state-of-version-04).
 
 ## The rounds
 
@@ -46,6 +46,9 @@ Every justified finding was fixed or, where that is not possible, documented as 
 | *Criticism of the containers* | 0.3 | 6 | 33 objections | – | 6 min | [read](reports/design-containers.md) |
 | **17** Version 0.3, containers | 0.3 | 6 | 17 | 17 | 10 min | [read](reports/round-17.md) |
 | **18** Corrections from round 17 | 0.3 | 4 | 7 | 7 | 6 min | [read](reports/round-18.md) |
+| **19** Version 0.4, new overview | 0.4 | 8 | 26 | 26 | 17:20 h | [read](reports/round-19.md) |
+| **20** Corrections from round 19 | 0.4 | 6 | 13 | 13 | 39 min | [read](reports/round-20.md) |
+| **21** Corrections from round 20 | 0.4 | 4 | 4 | 4 | 2:03 h | [read](reports/round-21.md) |
 | *Logo* | 0.2 | 5 | – | – | 6 min | [prompts](../prompts/README.md) |
 | *Translation into English* | 0.2 | 6 | – | – | 5 min | [prompts](../prompts/README.md) |
 
@@ -53,7 +56,7 @@ Research, design, logo and translation are not review rounds in the strict sense
 
 ## What was found
 
-All 76 findings of high and medium severity in short. The 281 low ones are in the reports.
+All 83 findings of high and medium severity in short. The 317 low ones are in the reports.
 
 ### Round 1
 
@@ -210,6 +213,28 @@ All 76 findings of high and medium severity in short. The 281 low ones are in th
 | Severity | What was wrong | How it is today |
 |---|---|---|
 | medium | The guide named an address for the reverse proxy that is never right in a container. All visitors would have counted as one, and wrong passwords from anyone could have held up the owner. | The guide says how to find the right address. |
+
+### Round 19
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | While the page was waiting, the date of the next search moved by a few thousandths of a second with every look. So the whole page was built again every ten seconds. | The date stays the same as long as nothing changes, and the page redraws only what is different. |
+| medium | The countdown ran towards a search that was not going to come, or named a day in the future although something was due at once. | It follows what is due and what holds it up, and the page names the reason. |
+| medium | New releases that become due earlier were missing in the countdown. | The worker looks ahead in its plan and names the moment when something is due again. |
+| medium | In a narrow window, the boxes for the limits shrank to nothing and titles broke in the middle of a word. | The columns move below each other in time. |
+| medium | If the calendar had never shown a search that was really done, no test would have noticed. | A test compares the bars with the searches, and the mistake is one of the mutation tests. |
+
+### Round 20
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | A new test counted from the start of its file. On a computer about three times slower, it would have failed although the program works correctly. | It has a clock of its own that starts at the right moment. |
+
+### Round 21
+
+| Severity | What was wrong | How it is today |
+|---|---|---|
+| medium | A new test failed by chance in some runs, because half a thousandth of a second decided whether something was two or three days ago. | The test keeps away from this edge, and the page leaves no rest behind when both clocks agree again. After that, 30 of 30 runs passed, in five time zones. |
 
 ## What was rejected
 

@@ -56,7 +56,8 @@ function reflected(name: string): PropertyDescriptor {
 export class Tag extends Part {
   readonly attributes = new Map<string, string>();
   readonly childNodes: (Tag | Words)[] = [];
-  readonly style: Record<string, string> = {};
+  readonly styles = new Map<string, string>();
+  readonly style = { setProperty: (name: string, value: string) => void this.styles.set(name, value) };
   declare disabled: boolean;
   declare hidden: boolean;
   declare open: boolean;
@@ -87,7 +88,10 @@ export class Tag extends Part {
     return this.getAttribute('href') ?? '';
   }
   get dataset(): Record<string, string | undefined> {
-    return Object.fromEntries([...this.attributes].map(([name, value]) => [name.replace('data-', ''), value]));
+    return new Proxy({}, {
+      get: (_, name) => this.attributes.get(`data-${String(name)}`),
+      set: (_, name, value) => (this.attributes.set(`data-${String(name)}`, value), true),
+    });
   }
   get classList() {
     const names = new Set((this.getAttribute('class') ?? '').split(' ').filter(Boolean));
@@ -141,6 +145,7 @@ export class Tag extends Part {
       other instanceof Tag &&
       other.tagName === this.tagName &&
       Bun.deepEquals(new Map(other.attributes), new Map(this.attributes)) &&
+      Bun.deepEquals(other.styles, this.styles) &&
       other.childNodes.length === this.childNodes.length &&
       this.childNodes.every((node, index) => node.isEqualNode(other.childNodes[index]))
     );
@@ -276,9 +281,10 @@ export function openPage(browser: Browser, name: 'app' | 'login' | 'setup', lang
   const held = new Map<string, Promise<void>>();
   const asked: string[] = [];
   let waiting = 0;
-  const { fetch: realFetch, setTimeout: realTimeout } = globalThis;
+  const { fetch: realFetch, setTimeout: realTimeout, setInterval: realInterval } = globalThis;
   /** What the page still wanted to do. A closed page does nothing any more. */
   const timers = new Set<ReturnType<typeof setTimeout>>();
+  const often = (work: () => void, delay: number) => void timers.add(realInterval(work, delay));
   let hasLeft = false;
   const later = (work: () => void, delay?: number) => {
     const timer = realTimeout(() => (timers.delete(timer), work()), delay);
@@ -316,6 +322,7 @@ export function openPage(browser: Browser, name: 'app' | 'login' | 'setup', lang
     title: '',
     visibilityState: 'visible',
     createElement: (tag: string) => new Tag(tag),
+    createElementNS: (_: string, tag: string) => new Tag(tag),
     querySelector: (selectors: string) => body.querySelector(selectors),
     addEventListener,
     get activeElement() {
@@ -327,18 +334,26 @@ export function openPage(browser: Browser, name: 'app' | 'login' | 'setup', lang
   // From now on, only the page itself can send it.
   browser.token = null;
 
+  /** Whether the system wants everything to be dark. */
+  const system = { matches: false, addEventListener: (_: string, listener: () => unknown) => void listeners.push(['scheme', listener]) };
   const replaced = {
+    // A made-up answer to another question would hide a mistake.
+    matchMedia: (query: string) => {
+      if (query !== '(prefers-color-scheme: dark)') throw new Error(`nobody has told this browser what to answer to ${query}`);
+      return system;
+    },
     Node: Part,
     document,
     location,
     history: { replaceState: (_: unknown, __: string, address: string) => void (hash = address) },
-    window: { addEventListener, scrollTo() {} },
+    window: { addEventListener, scrollTo() {}, dispatchEvent: ({ type }: Event) => happen(type) },
     localStorage,
     sessionStorage: memory(),
     navigator: { language },
     FormData,
     fetch,
     setTimeout: later,
+    setInterval: often,
   };
   const before = Object.keys(replaced).map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
   for (const [key, value] of Object.entries(replaced)) Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
@@ -380,8 +395,8 @@ export function openPage(browser: Browser, name: 'app' | 'login' | 'setup', lang
       held.set(command, promise);
       return () => (held.delete(command), resolve());
     },
-    async until(what: string | (() => unknown)): Promise<void> {
-      const isDone = typeof what === 'string' ? () => opened.text.includes(what) : what;
+    async until(what: string | RegExp | (() => unknown)): Promise<void> {
+      const isDone = typeof what === 'function' ? what : () => (typeof what === 'string' ? opened.text.includes(what) : what.test(opened.text));
       for (let i = 0; i < 1000; i++) {
         if (await isDone()) return;
         await Bun.sleep(10);
@@ -389,6 +404,11 @@ export function openPage(browser: Browser, name: 'app' | 'login' | 'setup', lang
       throw new Error(`waited in vain for ${what}, the page says: ${opened.text.slice(0, 500)}`);
     },
     happen,
+    /** The system changes between light and dark, for example in the evening. */
+    darken(on: boolean): void {
+      system.matches = on;
+      happen('scheme');
+    },
     /** Until the page has every answer and has shown it. A fixed time would be too short on a busy computer. */
     async settled(): Promise<void> {
       for (let calm = 0, i = 0; calm < 5; i++) {

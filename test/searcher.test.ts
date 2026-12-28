@@ -3,11 +3,12 @@ import { Database } from 'bun:sqlite';
 import { afterEach, describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
 import { startFakeArr, type FakeArr } from '../dev/fake-arr.ts';
-import { addEpisode, addMovie, addSeries, emptyData, file, type Data } from '../dev/sample.ts';
+import { addEpisode, addMovie, addSeries, daysAgo, emptyData, file, type Data } from '../dev/sample.ts';
 import { DEFAULT_SETTINGS, VERSION, type Kind } from '../src/shared/protocol.ts';
 import { startSearch, type Order } from '../src/worker/arr.ts';
+import { createHandlers } from '../src/worker/handlers.ts';
 import { NO_CREDIT, type Search } from '../src/worker/plan.ts';
-import { cleanUp, DAY, GB, HOUR, MINUTE, movies, stage } from './stage.ts';
+import { cleanUp, DAY, GB, HOUR, MINUTE, movies, stage, type Stage } from './stage.ts';
 
 afterEach(cleanUp);
 
@@ -79,11 +80,33 @@ describe('the dry run', () => {
     arr.queue = [{ movieId: ids[0], downloadId: 'a', status: 'paused' }];
     const { pass, searcher, id } = await stage('radarr', data, { active: false, arr });
     await pass(MINUTE);
-    const plan = () => Object.values(searcher.plan(id)).map((searches) => searches.length);
+    const plan = () => {
+      const { due, skipped, loading, waiting } = searcher.plan(id);
+      return [due, skipped, loading, waiting].map((searches) => searches.length);
+    };
     expect(plan()).toEqual([1, 0, 1, 0]);
     arr.queue = [];
     await pass(6 * HOUR);
     expect(plan()).toEqual([1, 0, 0, 1]);
+  });
+});
+
+describe('the overview', () => {
+  const ask = async ({ connections, scanner, searcher, store }: Stage, days: number[] = []) => {
+    const answer = await createHandlers({ connections, scanner, searcher, store, log: () => {} }).overview({ days });
+    return answer.connections[0];
+  };
+
+  test('plans less for today after a search that was turned down, although the calendar does not show it', async () => {
+    const made = await stage('radarr', movies(80).data);
+    made.arr.answersOrder = () => Response.json({ message: 'no' }, { status: 400 });
+    await made.searcher.step(made.id);
+    expect((await ask(made, [Date.now() - HOUR, Date.now() + DAY]))?.calendar?.days).toEqual([{ searches: 0, grabbed: 0, planned: 49 }]);
+  });
+
+  test('names the moment when something is due again, also if that is a new release', async () => {
+    expect((await ask(await stage('radarr', movies(1, { released: 4 }).data)))?.plan).toMatchObject({ due: 0, waiting: 0, nextDue: null, dueAgain: Date.parse(daysAgo(-10)) });
+    expect((await ask(await stage('radarr', movies(1).data)))?.plan).toMatchObject({ due: 1, dueAgain: null });
   });
 });
 
@@ -101,7 +124,9 @@ describe('a search', () => {
     clock.now += 2 * MINUTE;
     await searcher.step(id);
     expect(store.searches(id)).toMatchObject([{ outcome: 'done', grabbed: 1, reason: 'missing' }]);
-    expect(searcher.view(id).lately).toEqual({ searches: 1, grabbed: 1 });
+    expect(searcher.view(id).last).toBe(clock.now - 2 * MINUTE);
+    expect(store.broughtSince(id, clock.now - 2 * MINUTE)).toEqual([{ at: clock.now - 2 * MINUTE, grabbed: 1 }]);
+    expect(store.broughtSince(id, clock.now)).toEqual([]);
     // The log stays, also if someone deletes the connection together with its history.
     expect(log.filter((line) => line.startsWith('search_'))).toEqual([
       `search_started ${JSON.stringify({ connection: id, search: 1, scope: 'movie', title: 'Film 0 (2020)', season: null, episode: null, reason: 'missing' })}`,
@@ -505,6 +530,58 @@ describe('an app that cannot take a search', () => {
     arr.behaviour = 'normal';
     await pass(11 * MINUTE);
     expect(orders()).toHaveLength(1);
+  });
+
+  test('is not looked at before something is due, and then at once', async () => {
+    // One was searched almost a week ago, the other one is almost old enough.
+    for (const [days, options] of [[7, { lastSearch: 7 - 3 / 1440 }], [14, { released: 14 - 3 / 1440 }]] as const) {
+      // The dates of the movies count from the start of this file, and by now, some time has passed.
+      const { clock, id, orders, pass, searcher } = await stage('radarr', movies(1, options).data, { clock: { now: Date.parse(daysAgo(0)), jumped: 0 } });
+      await searcher.step(id);
+      const { state, next } = searcher.view(id);
+      expect([days, state]).toEqual([days, 'idle']);
+      // The usual rest would be ten minutes.
+      expect((next ?? 0) - clock.now).toBeWithin(2 * MINUTE, 3 * MINUTE + 1);
+      await pass(2 * MINUTE);
+      expect(orders()).toHaveLength(0);
+      await pass(2 * MINUTE);
+      expect(orders()).toHaveLength(1);
+    }
+  });
+
+  test('is not forgotten if it gets its turn while the plan is being made', async () => {
+    const turn = Date.parse(daysAgo(0));
+    let [begin, looks] = [turn - DAY, 0];
+    // Every time someone looks at this clock, a millisecond has passed.
+    const clock = { jumped: 0, get now() { return begin + looks++; } };
+    const { id, searcher } = await stage('radarr', movies(1, { released: 14 }).data, { clock });
+    for (let before = 0; before <= 30; before++) {
+      [begin, looks] = [turn - before, 0];
+      const at = searcher.dueAgain(id);
+      expect([before, at !== null && at <= Math.max(turn, begin + looks)]).toEqual([before, true]);
+    }
+  });
+
+  test('does not end the program if the data is locked right after there was nothing to do', async () => {
+    let plans = Infinity;
+    const { id, log, pass, searcher } = await stage('radarr', movies(1, { lastSearch: 1 }).data, {
+      meddle: (store) => {
+        const credit = store.credit.bind(store);
+        store.credit = (one) => {
+          if (plans-- <= 0) throw new Error('database is locked');
+          return credit(one);
+        };
+        return store;
+      },
+    });
+    // The first plan says that nothing is due. The next one looks for the date.
+    plans = 1;
+    await searcher.step(id);
+    expect(searcher.view(id)).toMatchObject({ state: 'paused', pause: { code: 'own_error' } });
+    expect(log.filter((line) => line.startsWith('search_crashed'))).toEqual([expect.stringContaining('database is locked')]);
+    plans = Infinity;
+    await pass(11 * MINUTE);
+    expect(searcher.view(id).state).toBe('idle');
   });
 
   test('is looked at again as soon as its library was read again', async () => {
@@ -1085,9 +1162,24 @@ describe('the limits', () => {
     expect(begin(second, HOUR)).toBeGreaterThan(row);
   });
 
+  test('allow the next search at a time that does not move, although no two clocks agree exactly', async () => {
+    const { clock, id, pass, searcher } = await stage('radarr', movies(3).data);
+    await pass(2 * MINUTE);
+    const { state, next } = searcher.view(id);
+    expect([state, next]).toEqual(['waiting', expect.any(Number)]);
+    for (const apart of [3, -12, 900]) {
+      clock.now += 1000;
+      clock.jumped = apart;
+      expect(searcher.view(id).next).toBe(next);
+    }
+    // Someone has set the clock. Then the date is another one, but the search still takes as long.
+    Object.assign(clock, { now: clock.now + 2 * HOUR, jumped: 2 * HOUR });
+    expect(searcher.view(id).next).toBe((next ?? 0) + 2 * HOUR);
+  });
+
   test('count separately for each app', async () => {
-    const { clock, connections, id, orders, scanner, searcher, store } = await stage('radarr', movies(2).data);
-    const other = startFakeArr('radarr', { data: movies(2).data });
+    const { clock, connections, id, orders, pass, scanner, searcher, store } = await stage('radarr', movies(2).data);
+    const other = startFakeArr('radarr', { data: movies(1).data });
     Object.assign(other, { now: () => clock.now, uptime: () => clock.now });
     const { id: second } = await connections.create({ name: 'Zweites', kind: 'radarr', url: other.url, key: other.key });
     store.setActive(second, true);
@@ -1095,6 +1187,12 @@ describe('the limits', () => {
     for (const one of [id, second]) await searcher.step(one);
     expect([orders().length, other.commands.length]).toEqual([1, 1]);
     for (const one of [id, second]) expect(searcher.view(one).used).toEqual({ hour: 1, day: 1 });
+    // What the page shows of the past is also about one app only.
+    const first = clock.now;
+    await pass(15 * MINUTE);
+    expect([id, second].map((one) => store.broughtSince(one, 0).length)).toEqual([2, 1]);
+    expect(searcher.view(id).last).toBeGreaterThan(first);
+    expect(searcher.view(second).last).toBe(first);
     other.stop();
   });
 
@@ -1111,7 +1209,7 @@ describe('the limits', () => {
       return added.id;
     };
     const second = await again('radarr', id);
-    expect(searcher.view(second)).toMatchObject({ used: { hour: 5, day: 5 }, lately: { searches: 0 } });
+    expect(searcher.view(second)).toMatchObject({ used: { hour: 5, day: 5 }, last: null });
     for (let i = 0; i < 20 * 60; i += 10) {
       await pass(10 * MINUTE);
       await scanner.scanDue();

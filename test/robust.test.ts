@@ -9,7 +9,7 @@ import { LONG } from '../src/worker/arr.ts';
 import { Connections } from '../src/worker/connections.ts';
 import { createHandlers, nameToSort } from '../src/worker/handlers.ts';
 import { classify, loadLibrary, type Entry, type Library } from '../src/worker/library.ts';
-import { buildPlan } from '../src/worker/plan.ts';
+import { buildPlan, dueAgain } from '../src/worker/plan.ts';
 import { Searcher } from '../src/worker/searcher.ts';
 import { execute } from '../src/worker/server.ts';
 import { WorkerStore } from '../src/worker/store.ts';
@@ -94,6 +94,20 @@ test('a library that cannot be evaluated hides neither the others nor itself', a
 });
 
 const used = () => (Bun.gc(true), heapStats().heapSize);
+
+test('a date at the very end of all dates takes nothing away, neither from this app nor from the others', async () => {
+  const parts = open();
+  const data = emptyData();
+  addMovie(data, 'Film', { file: { belowCutoff: true }, lastSearch: null });
+  for (const movie of data.movies) Object.assign(movie, { releaseDate: '+275760-09-10T00:00:00.000Z', digitalRelease: '+275760-09-10T00:00:00.000Z' });
+  const arr = startFakeArr('radarr', { data });
+  await parts.connections.create({ name: 'x', kind: 'radarr', url: arr.url, key: arr.key });
+  const read = await loadLibrary(arr);
+  const answer = await execute(commands(parts, () => read), { command: 'overview', input: {} }, true);
+  expect(answer).toMatchObject({ connections: [{ totals: { monitored: 1 }, plan: { due: 1, dueAgain: null } }] });
+  arr.stop();
+  parts.store.close();
+});
 
 test('what an app sends too much of does not stay in memory', async () => {
   const data = emptyData();
@@ -221,6 +235,17 @@ describe('the largest library that is accepted', () => {
       // About a second here. Plenty of room, because a small computer runs other tests at the same time.
       expect(performance.now() - started).toBeLessThan(20_000);
     }
+  });
+
+  test('does not hold up the worker with new episodes that change the plan again and again', () => {
+    const now = Date.now();
+    const turn = (season: number) => now + 60_000 + season * 1000;
+    // Three of each season were searched just now, and the fourth one stops being new, one season after the other.
+    const data = library('sonarr', (i) => ({ season: i >> 2, lastSearch: i % 4 === 3 ? null : now, released: i % 4 === 3 ? turn(i >> 2) - DEFAULT_SETTINGS.freshDays * 86_400_000 : 0 }));
+    const started = performance.now();
+    // Too early is harmless: then the page looks once more.
+    expect(dueAgain(data, DEFAULT_SETTINGS, now, {}, buildPlan(data, DEFAULT_SETTINGS, now))).toBe(turn(1));
+    expect(performance.now() - started).toBeLessThan(40_000);
   });
 
   test('may have titles that take very long to compare as in a dictionary', async () => {

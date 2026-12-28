@@ -29,14 +29,15 @@ bun run start
 
 Retrievarr checks your apps on every start, every six hours after that, and whenever you click "Check now".
 
+The page follows the light or dark colors of your system. At the bottom of the menu, you can choose one of them for good.
+
 The program runs as long as the window is open. What appears in it is the log. There is no log file. You can stop the program with Ctrl+C. If you select text in the window on Windows, such as the setup code, the output stops until you press Esc or Enter. Retrievarr itself keeps running, and the log catches up afterwards. To run it permanently on Linux, set up a service, for example with systemd. Even with `nohup`, it ends together with the terminal.
 
 The demo and the real program use the same port. While one of them is running, the other one does not start. You can run both at once with a different `RETRIEVARR_PORT` and in two different browsers, because in the same browser one signs you out of the other.
 
 ## Docker and Unraid
 
-> [!NOTE]
-> The image appears with the first release of version 0.3. Until then, there is nothing to download under these names, and you have to build it yourself: `docker build -t ghcr.io/k0lp4tzki/retrievarr:0.3.0 -t ghcr.io/k0lp4tzki/retrievarr:latest .`
+The image is `ghcr.io/k0lp4tzki/retrievarr`. If you want to build it yourself: `docker build -t ghcr.io/k0lp4tzki/retrievarr:0.4.0 -t ghcr.io/k0lp4tzki/retrievarr:latest .`
 
 Retrievarr consists of two containers from the same image. Only this way are the stored keys out of reach for the page.
 
@@ -77,13 +78,14 @@ Enter the IP address of the server with the port, for example `http://IP-ADDRESS
 **Updates and moving**
 
 - Update both containers together. With `compose.yaml`, enter the new version in both image lines, then run `docker compose up -d`. As long as their versions differ, searches go on, but nothing can be changed. The emergency stop works all the same.
+- If the page was open during the update from 0.3, load it again. Until then, the overview shows an error. From 0.4 on, the page does this by itself, unless you are in the middle of something.
 - If Retrievarr was running on another computer, end it there first. On the server, you begin anew. What was searched during the last 7 days waits there as well, but the limits start from zero. So switch searching on only 24 hours after the last search of the old one.
 
 If a container does not start, its log gives the reason, and with wrong rights also the command that repairs them.
 
 ## Switching on searches
 
-If you are happy with the plan, click "Switch searching on" for an app in the overview and confirm it with your password. Two things matter before you do:
+If you are happy with the plan, use the switch "Search" of an app in the overview and confirm it with your password. Two things matter before you do:
 
 - **Switch off Newtarr, Huntarr and anything similar.** Otherwise everything is searched twice.
 - **Set up a recycling bin in Radarr and Sonarr.** Without one, every file that an app replaces with a better one is gone at once and for good. If you have only just set it up, click "Check now" in the overview first, so that Retrievarr learns about it. If you want to search without one anyway, you have to confirm that separately.
@@ -92,11 +94,11 @@ After that it continues on its own, one search after the other:
 
 - **Limits:** By default, each app gets at most 5 searches per hour, which is one every 12 minutes, and 50 in 24 hours. Once the 50 are used up, it continues as soon as the first of them is 24 hours old. The highest values you can set are 20 and 200. Neither a restart nor a newly created connection resets the count.
 - **Waiting times:** Something that was searched and is still open gets its next turn only after 7 days, then after 14, then after 30, and from then on every 90 days. Searches that do not come from Retrievarr count as well.
-- **Pauses:** Retrievarr waits if 20 downloads are already pending in an app, if less than 50 GB would stay free on its disk, if the app reports that no indexer or no download client is ready, or if someone else is searching there at the moment. The overview gives the reason.
+- **Pauses:** Retrievarr waits if 20 downloads are already pending in an app, if less than 50 GB would stay free on its disk, if the app reports that no indexer or no download client is ready, or if someone else is searching there at the moment. The overview gives the reason. What passes by itself is behind "Why?".
 - **Vanished files:** If more than 20 files are suddenly missing in an app, perhaps only a disk is not connected. Retrievarr then searches nothing there until the app finds them again or you say that they are really gone.
 - **Emergency stop:** As soon as searching is switched on for an app, the button for it is on every page. It applies to all apps and stays in force after a restart. You can only lift it with your password. Retrievarr cannot call back a search that an app has already taken over, and its downloads continue as well. If the emergency stop does not get through, the page tells you. In that case, stop the program, or the container `retrievarr-worker`. That ends the searching too.
 
-You can see what was searched, and whether a download started right away, under "History".
+The overview counts down to the next search and shows how much of the limits is used up. The calendar below shows what was searched in the last 14 days, and what is planned for the next 14 as things stand now. You can see each single search, and whether a download started right away, under "History".
 
 ## Where the API key is kept
 
@@ -156,10 +158,11 @@ docker exec retrievarr bun src/container.ts reset-login
 
 This removes the account and all sessions and gives you a new setup code. Connections and settings stay. This is deliberately not possible through the page. If Retrievarr runs with `RETRIEVARR_DATA`, set the variable here as well. The command names the folder in which it did the reset, and aborts if no account was ever created there.
 
-## Limits of version 0.3
+## Limits of version 0.4
 
-- **Experience with real apps is only just beginning.** The first searches in a real Sonarr started downloads without errors. Whether everything was imported correctly has not been evaluated yet, and in a real Radarr nothing was searched so far. So begin with one app and small limits, and look at the first results.
+- **Experience with real apps is only just beginning.** The first searches in a real Sonarr started downloads without errors. Whether everything was imported correctly has not been evaluated yet, and neither have searches in a real Radarr. So begin with one app and small limits, and look at the first results.
 - The containers are tested on GitHub, but nobody has used them on a real server for longer yet.
+- The calendar is an estimate. Searches without success come back later, and new gaps appear. New releases are not in it, because Radarr and Sonarr find most of them on their own.
 - Retrievarr does not check yet whether a download was also imported. Quiet hours are still missing too, and so is protection against an app replacing the same title again and again.
 - Without containers, that is with `bun run start`, both processes run under your user account. **Any program that runs under your user account can therefore read the database and the secret, and with them the keys.** Only with separate containers is access limited to those who have root rights on the server. Then the process with the page cannot read the stored keys either, even if someone takes it over.
 - On Windows, the program does not check file permissions. Put the folder of the program in your user profile, because the data is in there too.

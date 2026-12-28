@@ -21,7 +21,7 @@ import {
   type Infer,
 } from './schema.ts';
 
-export const VERSION = '0.3.0';
+export const VERSION = '0.4.0';
 
 /**
  * Page and worker are updated one after the other. Every request names the version of the page here, and the
@@ -188,8 +188,15 @@ const search = pick({
   lost: count,
   /** Counted against the limits: the last 60 minutes and the last 24 hours. */
   used: pick({ hour: count, day: count }),
-  /** What the last 30 days have brought. */
-  lately: pick({ searches: count, grabbed: count }),
+  /** When the last search started. */
+  last: nullable(time),
+});
+
+/** What was searched on each day, and what is planned as things stand now. Null as long as there is no plan. */
+const calendar = pick({
+  days: first(40, pick({ searches: count, grabbed: count, planned: count })),
+  /** Planned as well, but not before the last of these days. */
+  later: count,
 });
 
 const range = pick({ min: count, max: count });
@@ -200,8 +207,13 @@ const nothing = pick({});
 
 export const COMMANDS = {
   overview: {
-    input: strict({}),
+    /** Where the days begin that the page wants to see. Only the browser knows its time zone. */
+    input: strict({ days: optional(list(time, 41)) }),
     output: pick({
+      /** After an update, a page that is still open belongs to the version before. */
+      version: text(20),
+      /** What the clock of the server says. All dates come from there, and the device may have another opinion. */
+      now: time,
       /** The emergency stop. It applies to all apps and stays until someone lifts it. */
       stopped: bool,
       /** False if it could not be written to the disk. Then it would be gone after a restart. */
@@ -219,7 +231,19 @@ export const COMMANDS = {
           totals: nullable(
             pick({ monitored: count, settled: count, locked: count, upcoming: count, reasons: reasonCounts, fresh: count }),
           ),
-          plan: nullable(pick({ due: count, loading: count, waiting: count, days: count, nextDue: nullable(time) })),
+          plan: nullable(
+            pick({
+              due: count,
+              loading: count,
+              waiting: count,
+              days: count,
+              nextDue: nullable(time),
+              /** When something is due again, if nothing is now. The first of those that wait does not say it, because new releases join in later. */
+              dueAgain: nullable(time),
+            }),
+          ),
+          calendar: nullable(calendar),
+          hints: count,
         }),
       ),
     }),

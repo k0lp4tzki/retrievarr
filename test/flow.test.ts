@@ -51,6 +51,24 @@ test('the overview adds up', async () => {
   expect(connections.map((c: any) => c.totals.locked)).toEqual([2, 0]);
 });
 
+test('the overview counts the hints, and has a calendar for whoever says where the days begin', async () => {
+  const { hints } = await command('hints');
+  const plain = (await command('overview')).connections;
+  expect(hints.length).toBeGreaterThan(0);
+  expect(plain.map((c: any) => c.hints)).toEqual(plain.map((c: any) => hints.filter((hint: any) => hint.connection === c.connection.id).length));
+  expect(plain.map((c: any) => c.calendar)).toEqual([null, null]);
+  const midnight = new Date().setHours(0, 0, 0, 0);
+  const days = [-2, -1, 0, 1, 2, 3].map((day) => midnight + day * 86_400_000);
+  for (const { calendar, plan } of (await command('overview', { days })).connections) {
+    expect(calendar.days).toHaveLength(5);
+    expect(calendar.days.map((day: any) => day.planned)).toEqual([0, 0, expect.any(Number), Math.min(50, plan.due - calendar.days[2].planned), expect.any(Number)]);
+    expect(calendar.days.reduce((sum: number, day: any) => sum + day.planned, 0) + calendar.later).toBe(plan.due + plan.waiting);
+  }
+  for (const wrong of [Array(42).fill(midnight), [Number.NaN], ['1'], [1.5], {}, null]) {
+    expect((await browser.post('/api/overview', { days: wrong })).status).toBe(400);
+  }
+});
+
 test('findings can be filtered, searched and paged through without gaps', async () => {
   const connection = ids.sonarr;
   const { totals } = (await command('overview')).connections.find((c: any) => c.connection.id === connection);

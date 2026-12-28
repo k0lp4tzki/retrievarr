@@ -10,7 +10,7 @@ name: retrievarr
 services:
   web:
     container_name: retrievarr
-    image: ghcr.io/k0lp4tzki/retrievarr:0.3.0
+    image: ghcr.io/k0lp4tzki/retrievarr:0.4.0
     command: ["web"]
     user: "47381:47380"
     read_only: true
@@ -33,7 +33,7 @@ services:
   worker:
     # To stop all searches, stop this one. Stopping only the page does not stop them.
     container_name: retrievarr-worker
-    image: ghcr.io/k0lp4tzki/retrievarr:0.3.0
+    image: ghcr.io/k0lp4tzki/retrievarr:0.4.0
     command: ["worker"]
     user: "47382:47380"
     read_only: true

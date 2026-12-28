@@ -1,4 +1,4 @@
-# Runs for a tag such as v0.3.0. After all checks it waits for a person. Then it publishes the image that was
+# Runs for a tag such as v0.4.0. After all checks it waits for a person. Then it publishes the image that was
 # tested, and prepares a release. That one stays a draft until someone presses the button.
 name: Release
 

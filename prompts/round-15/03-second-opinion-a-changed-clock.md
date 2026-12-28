@@ -1,4 +1,4 @@
-# verify:clock
+# Second opinion: A changed clock
 
 [← All prompts](../README.md) · [Report](../../docs/reports/round-15.md)
 

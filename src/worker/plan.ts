@@ -33,6 +33,8 @@ export interface Search {
 }
 
 export interface Plan {
+  /** The moment it was made for. */
+  readonly at: number;
   /** May run now, in the order in which they will. */
   readonly due: readonly Search[];
   /** Due as well, but nothing can be done for them at the moment. */
@@ -146,7 +148,7 @@ export function buildPlan(
 ): Plan {
   const { entries, loading, kind } = library;
   const wanted = entries
-    .filter((entry) => entry.reason && settings.weights[entry.reason] > 0 && !isFresh(entry, settings.freshDays, now))
+    .filter((entry) => isOpen(entry, settings) && !isFresh(entry, settings.freshDays, now))
     .map((entry) => ({ ...entry, ...datesOf(entry, memory, now), loading: loading.has(entry.id) }));
   const searches = kind === 'radarr' ? wanted.map((entry) => toSearch([entry], 'movie')) : inSeasons(wanted, library, settings);
   const placeOf = (search: Search) => {
@@ -158,11 +160,43 @@ export function buildPlan(
   const due = group(places.get('due') ?? [], ({ reason }) => reason);
   const queues = Object.fromEntries(REASONS.map((reason) => [reason, due.get(reason) ?? []])) as Record<Reason, Search[]>;
   return {
+    at: now,
     due: mix(queues, settings.weights, credit),
     skipped: places.get('skipped') ?? [],
     loading: places.get('loading') ?? [],
     waiting: (places.get('waiting') ?? []).sort((a, b) => (a.due ?? 0) - (b.due ?? 0)),
   };
+}
+
+const isOpen = ({ reason }: Entry, { weights }: Settings): boolean => reason !== null && weights[reason] > 0;
+
+/** As many items as the largest library has. One that was made for that must not keep the worker busy for longer. */
+const MOST_LOOKS = 200_000;
+
+/**
+ * When something is due again, if nothing changes until then. Null if nothing will be by itself.
+ * The first date in the plan does not say that. A new release is not in there, and as soon as it gets its turn, it may
+ * join a search for the whole season, which waits for all of its episodes. So this goes from one such date to the next.
+ */
+export function dueAgain(library: Library, settings: Settings, now: number, memory: Memory, { due, waiting }: Pick<Plan, 'due' | 'waiting'>): number | null {
+  if (due.length > 0) return now;
+  const { entries, loading, kind } = library;
+  const young = entries.filter((entry) => isOpen(entry, settings) && isFresh(entry, settings.freshDays, now) && !loading.has(entry.id));
+  const turns = young.map(({ released }) => (released ?? 0) + settings.freshDays * DAY).sort((a, b) => a - b);
+  const seasons = new Set(young.map(seasonOf));
+  const joins = (one: Pick<Entry, 'series' | 'season'>) => kind === 'sonarr' && seasons.has(seasonOf(one));
+  // Everywhere else, the plan stays as it is.
+  const part = { ...library, entries: kind === 'sonarr' ? entries.filter(joins) : young };
+  const elsewhere = waiting.find((search) => !joins(search))?.due ?? Infinity;
+  let at = now;
+  for (let looks = 0; ; looks += part.entries.length) {
+    const then = buildPlan(part, settings, at, memory);
+    if (then.due.length > 0) return at;
+    const next = Math.min(elsewhere, then.waiting[0]?.due ?? Infinity, turns.find((turn) => turn > at) ?? Infinity);
+    if (next === Infinity) return null;
+    if (next === elsewhere || looks >= MOST_LOOKS) return next;
+    at = next;
+  }
 }
 
 const seasonOf = ({ series, season }: Pick<Entry, 'series' | 'season'>): string => `${series}/${season}`;
@@ -316,6 +350,43 @@ export function nextSlot(times: readonly number[], { perHour, perDay }: Pace, no
   // Spread over the hour, so that the indexers never get all of them at once.
   const pause = latest === undefined ? -Infinity : latest + HOUR / perHour;
   return Math.max(freeIn(HOUR, perHour), freeIn(DAY, perDay), pause);
+}
+
+/** When a search started, and how many downloads it has brought. */
+export interface Brought {
+  readonly at: number;
+  readonly grabbed: number;
+}
+
+/**
+ * Counts for each day what was searched, and deals out what the plan holds, as far as the limits allow it.
+ * An estimate: a search without success comes back later, and new gaps appear.
+ * New releases are not in it, because most of them are found by the app itself.
+ * @param starts Where each day begins, and where the last one ends.
+ * @param counted When something was searched that counts for the limits. That may be more than what is shown.
+ */
+export function buildCalendar(
+  starts: readonly number[],
+  brought: readonly Brought[],
+  counted: readonly number[],
+  { due, waiting }: Pick<Plan, 'due' | 'waiting'>,
+  { perHour, perDay }: Pace,
+  now: number,
+) {
+  let open = due.length;
+  let arrived = 0;
+  const days = starts.slice(0, -1).map((start, index) => {
+    const end = starts[index + 1] ?? start;
+    const isIn = (at: number) => at >= start && at < end;
+    const found = brought.filter(({ at }) => isIn(at));
+    const grabbed = found.reduce((sum, search) => sum + search.grabbed, 0);
+    for (; arrived < waiting.length && (waiting[arrived]?.due ?? 0) < end; arrived++) open++;
+    const hours = Math.max(end - Math.max(start, now), 0) / HOUR;
+    const planned = Math.min(open, Math.max(perDay - counted.filter(isIn).length, 0), Math.floor(hours * perHour));
+    open -= planned;
+    return { searches: found.length, grabbed, planned };
+  });
+  return { days, later: open + waiting.length - arrived };
 }
 
 function group<T>(items: readonly T[], key: (item: T) => string): ReadonlyMap<string, T[]> {

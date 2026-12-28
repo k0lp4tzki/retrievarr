@@ -48,7 +48,7 @@ test('nothing is searched until someone switches it on, with the password', asyn
   expect([orders(), (await search()).active]).toEqual([0, false]);
 
   expect(await on()).toMatchObject({ status: 200, json: { name: 'Filme' } });
-  await wait(async () => (await search()).lately.searches === 1 && (await search()).now === null);
+  await wait(async () => (await search()).last !== null && (await search()).now === null);
   // One, and then the limits say when the next one may follow.
   await Bun.sleep(200);
   expect(orders()).toBe(1);

@@ -1,4 +1,4 @@
-# verify:corrections
+# Second opinion: Corrections
 
 [← All prompts](../README.md) · [Report](../../docs/reports/round-18.md)
 

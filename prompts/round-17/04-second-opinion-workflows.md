@@ -1,4 +1,4 @@
-# verify:workflows
+# Second opinion: Workflows
 
 [← All prompts](../README.md) · [Report](../../docs/reports/round-17.md)
 

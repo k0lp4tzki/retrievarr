@@ -66,6 +66,12 @@ With that correction, [the image passed its whole check](https://github.com/k0lp
 - **Vulnerabilities in the image.** The image of Bun contained an outdated system library, glibc, with four serious vulnerabilities that Debian had already corrected. Only Bun itself is taken from there now. Everything else comes from Google's distroless image, which is renewed more often.
 - **All tests on Windows.** A test that saves 1500 events took longer than the minute it had, because every one of them waits for the disk twice. The program now saves an event in one step, the test needs fewer of them and has more time.
 
+After that, everything passed: [run of December 27, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52095651844). [The first release](https://github.com/k0lp4tzki/retrievarr/actions/runs/52097702730) ran without an error as well.
+
+## The first run of version 0.4
+
+The image, the mutation tests, the long-term simulation and all but one of the tests passed: [run of December 28, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52308307096). A new test compares the version in the guide with the one of the program. It looked for it on the wrong page, because the tests at home had run in the folder of the development, where the guide has another name, and not in the finished repository. Now they run there, too, before every upload. The static analysis also reported a line in a test, which only looks for an address in the source code. It is written in another way now.
+
 The "Actions" tab shows what has run since then.
 
 ## What is checked
@@ -152,7 +158,7 @@ gh api repos/OWNER/NAME/rulesets --method POST --input .github/rulesets/main.jso
 You can check the origin of an image yourself:
 
 ```
-gh attestation verify oci://ghcr.io/k0lp4tzki/retrievarr:0.3.0 --repo k0lp4tzki/retrievarr
+gh attestation verify oci://ghcr.io/k0lp4tzki/retrievarr:0.4.0 --repo k0lp4tzki/retrievarr
 ```
 
 ## What else runs
@@ -161,7 +167,7 @@ gh attestation verify oci://ghcr.io/k0lp4tzki/retrievarr:0.3.0 --repo k0lp4tzki/
 |---|---|
 | Every day | The same checks once more, because vulnerabilities become known without any change to the code. If something fails, GitHub sends an e-mail. If nothing happens in the repository for 60 days, GitHub switches this check off. It can be switched on again under "Actions". |
 | Every week | Dependabot suggests new versions, no earlier than seven days after they appear. These pull requests have to pass, too. This covers the actions, the development packages and Bun in the image. The other Bun, Gitleaks, Actionlint and Grype are fixed in the workflows with version and checksum and have to be updated by hand. |
-| For a tag such as `v0.3.0` | Check everything, then wait for a human to approve it. After that, the image that was tested is published unchanged, with a proof of origin. An existing version is never overwritten. Last comes a **draft** of a release with archive and checksums. This has never run so far. |
+| For a tag such as `v0.3.0` | Check everything, then wait for a human to approve it. After that, the image that was tested is published unchanged, with a proof of origin. An existing version is never overwritten. Last comes a **draft** of a release with archive and checksums. [Version 0.3.0](https://github.com/k0lp4tzki/retrievarr/actions/runs/52097702730) was the first to go this way. |
 
 ## How the checks protect themselves
 

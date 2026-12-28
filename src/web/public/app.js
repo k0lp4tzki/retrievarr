@@ -1,6 +1,7 @@
 /** The program in the browser: eight pages that show what the server sends. All decisions are made there. */
 import { call, dropToken, el, field, form, keepToken, language, languageSwitch, Problem, problemText, readableOnTheWay, RETURNED, run, runConfirmed, STOP_FAILED, whileBusy } from './shared.js';
-import { ago, APP, day, moment, number, percent, t } from './words.js';
+import { calendarView, countdown, dayStarts, limitView, ring, tick } from './charts.js';
+import { ago, APP, clock, compareClocks, day, moment, number, percent, reached, serverNow, t } from './words.js';
 
 /** @import { OutputOf } from '../../shared/protocol.ts' */
 /** @import { Child } from './shared.js' */
@@ -97,20 +98,67 @@ function resume({ connections: apps }) {
   });
 }
 
+/** Small numbers behind two entries of the menu. @param {Overview} now */
+function showCounts({ connections: apps }) {
+  const counts = { '#/open': apps.reduce((sum, { totals }) => sum + (totals ? openIn(totals) : 0), 0), '#/hints': apps.reduce((sum, { hints }) => sum + hints, 0) };
+  for (const link of links.querySelectorAll('a')) {
+    const count = counts[/** @type {'#/open'} */ (link.hash)];
+    if (count) link.setAttribute('data-count', number(count));
+    else link.removeAttribute('data-count');
+  }
+}
+
+const THEME = 'retrievarr-theme';
+const themes = /** @type {const} */ (['system', 'light', 'dark']);
+/** theme.js does the rest. It listens to this as well, and to the same from another tab. @param {typeof themes[number]} name */
+function chooseTheme(name) {
+  if (name === 'system') localStorage.removeItem(THEME);
+  else localStorage.setItem(THEME, name);
+  window.dispatchEvent(new Event('storage'));
+}
+const themeButtons = themes.map((name) => el('button', { onclick: () => chooseTheme(name) }, t(`theme_${name}`)));
+function showTheme() {
+  const chosen = themes.find((name) => name === localStorage.getItem(THEME)) ?? 'system';
+  themeButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(themes[index] === chosen)));
+}
+showTheme();
+window.addEventListener('storage', showTheme);
+
 /** Counts the looks at the server, and which of them is shown. A slow answer from before a stop must not hide it again. */
 let [looks, shown] = [0, 0];
+/** The version of the server that this page came from. */
+let version = '';
+/**
+ * Many leave this page open, also during an update. The old page may not understand the new answers, so it loads itself
+ * again. But nobody may lose anything by that: no input, no place in a long list, no warning, and not the answer to a click.
+ * @param {string} current
+ */
+function followUpdate(current) {
+  version ||= current;
+  const isInUse = !WITHOUT_FIELDS.includes(opened) || grown || clicks > 0 || failures.size > 0 || document.querySelector('dialog') || stopFailure.textContent;
+  if (version !== current && !isInUse) location.reload();
+}
 
-/** What almost every page needs first. */
-async function look() {
+/** What almost every page needs first. @param {number[]} [days] Where the days of the calendar begin, if the page shows one */
+async function look(days) {
   const turn = ++looks;
   /** @type {Overview | null} */
   let now = null;
+  const asked = Date.now();
   try {
-    return (now = await run('overview'));
+    now = await run('overview', days ? { days } : {});
+    compareClocks(now.now, asked);
+    followUpdate(now.version);
+    return now;
+  } catch (error) {
+    // Perhaps in the middle of an update. Then nobody knows which version this page came from.
+    version ||= 'unknown';
+    throw error;
   } finally {
     if (turn > shown) {
       shown = turn;
       showState(now);
+      if (now) showCounts(now);
     }
   }
 }
@@ -131,7 +179,7 @@ document.body.append(
     state,
     stopFailure,
     links,
-    el('div', { class: 'side-end' }, el('button', { class: 'quiet', onclick: attempt(signOut) }, t('logout'))),
+    el('div', { class: 'side-end' }, el('div', { class: 'theme', role: 'group', 'aria-label': t('appearance') }, themeButtons), el('button', { class: 'quiet', onclick: attempt(signOut) }, t('logout'))),
   ),
   main,
 );
@@ -184,6 +232,8 @@ async function show({ stay = false } = {}) {
     content = await PAGES[name]({ query: new URLSearchParams(query), isCurrent, again });
   } catch (error) {
     isBroken = true;
+    // The page does not understand the answer, perhaps after an update. The buttons will not be back, so nothing beside them may hold it up.
+    if (!(error instanceof Problem)) failures.clear();
     // Many leave this page open to keep an eye on the searches.
     if (name === 'overview') again(true);
     content = [heading(t(name)), notice(problemText(error)), el('button', { onclick: () => show({ stay: true }) }, t('retry'))];
@@ -194,6 +244,7 @@ async function show({ stay = false } = {}) {
   if (stay && grown) return;
   document.title = `${t(name)} · Retrievarr`;
   const fresh = el('div', {}, content);
+  tick(fresh, serverNow());
   if (stay) return renew(fresh, isBroken);
   main.replaceChildren(...fresh.childNodes);
   window.scrollTo(0, 0);
@@ -205,11 +256,16 @@ const focusTop = () => main.querySelector('h1')?.focus({ preventScroll: true });
 /** After a change: at least the state next to the menu, and the page itself if nobody can lose anything by that. */
 const refresh = () => (WITHOUT_FIELDS.includes(opened) && !grown ? show({ stay: true }) : look());
 
-/** Names something on the page by its card, its text and where it leads. @param {Element} node */
+/** Names something on the page by its card and where it leads, or by its text. A link may have a number in it that changes. @param {Element} node */
 const placeOf = (node) => {
   const card = node.closest('section');
   // Two apps may have the same name.
-  return [card?.dataset.app ?? card?.querySelector('h2')?.textContent, node.tagName, node.id, node.getAttribute('href'), node.textContent].join('|');
+  return [card?.dataset.app ?? card?.querySelector('h2')?.textContent, node.tagName, node.id, node.getAttribute('href') ?? node.textContent].join('|');
+};
+/** Names something that opens by its card and its number in there. Its text may change while it is open. @param {HTMLDetailsElement} node */
+const nameOf = (node) => {
+  const card = node.closest('section');
+  return [card?.dataset.app, card && [...card.querySelectorAll('details')].indexOf(node)].join('|');
 };
 /** @param {HTMLElement} where @param {string | null} place @returns {HTMLElement | undefined} */
 const findPlace = (where, place) =>
@@ -222,13 +278,16 @@ const findPlace = (where, place) =>
  * @param {boolean} isBroken Only says that nothing could be loaded. The buttons will be back.
  */
 function renew(fresh, isBroken) {
-  const details = main.querySelectorAll('details');
-  fresh.querySelectorAll('details').forEach((node, index) => {
-    node.open = details[index]?.open ?? false;
-  });
+  // Both show the same moment. Otherwise a countdown would look like something new.
+  const now = serverNow();
+  tick(main, now);
+  tick(fresh, now);
+  const isOpen = new Set([...main.querySelectorAll('details')].filter((node) => node.open).map(nameOf));
+  for (const node of fresh.querySelectorAll('details')) node.open = isOpen.has(nameOf(node));
   for (const [place, text] of failures) {
     const button = findPlace(fresh, place);
-    if (button) button.after(failureText(text));
+    // Only switching off can go wrong right at a switch. If it is off now, it has worked after all.
+    if (button && button.getAttribute('aria-checked') !== 'false') button.after(failureText(text));
     else if (!isBroken) failures.delete(place);
   }
   const [before, after] = [[...main.childNodes], [...fresh.childNodes]];
@@ -250,6 +309,8 @@ window.addEventListener('hashchange', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') refresh().catch(() => undefined);
 });
+
+setInterval(() => tick(main, serverNow()), 1000);
 
 // ---------------------------------------------------------------- small parts
 
@@ -293,6 +354,8 @@ const second = (text) => el('span', { class: 'second' }, text);
  * @type {Map<string, string>}
  */
 const failures = new Map();
+/** Whatever someone has clicked and is still waiting for. */
+let clicks = 0;
 /** @param {string} text */
 const failureText = (text) => el('p', { class: 'status bad', role: 'status' }, text);
 
@@ -305,6 +368,7 @@ function attempt(work) {
   failures.delete(place);
   button.parentElement?.querySelector('.status')?.remove();
   void whileBusy(button, async () => {
+    clicks++;
     try {
       await work();
     } catch (error) {
@@ -313,6 +377,8 @@ function attempt(work) {
       if (isOnPage && visit === visits) failures.set(place, text);
       const shown = button.isConnected ? button : findPlace(main, place);
       shown?.after(failureText(text));
+    } finally {
+      clicks--;
     }
   });
   };
@@ -389,16 +455,17 @@ async function pager(load, add, restart) {
 
 /** @param {Visit} visit */
 async function overview({ again }) {
-  const now = await look();
+  const starts = dayStarts(serverNow());
+  const now = await look(starts);
   const { connections: apps, stopped } = now;
   if (apps.length === 0) {
     // The first app may be added on another device.
     again(true);
     return [heading(t('overview')), firstSteps()];
   }
-  const { hints: found } = await run('hints');
   const busy = apps.some(isBusy);
-  const active = apps.some(({ search }) => search.active);
+  const hintCount = apps.reduce((sum, { hints }) => sum + hints, 0);
+  const checked = apps.flatMap(({ scan }) => scan.checkedAt ?? []);
   // Also if nothing is searched: someone may be switching that on elsewhere.
   again(!busy);
   const check = async () => {
@@ -406,26 +473,43 @@ async function overview({ again }) {
     await show({ stay: true });
   };
   return [
-    heading(t('overview'), el('button', { class: 'primary', disabled: busy, onclick: attempt(check) }, t(busy ? 'scan_running' : 'checkNow'))),
-    stopped ? notice(t('stoppedWhy')) : !active && el('p', { class: 'lead' }, t('dryRunWhy')),
-    ...apps.map((app) => appCard(app, now)),
-    found.length > 0 && el('p', {}, el('a', { href: '#/hints' }, t('hintsFound', found.length))),
+    heading(
+      t('overview'),
+      el(
+        'div',
+        { class: 'checked' },
+        checked.length === apps.length && el('span', { class: 'soft' }, t('scan_done', Math.min(...checked))),
+        el('button', { class: 'primary', disabled: busy, onclick: attempt(check) }, t(busy ? 'scan_running' : 'checkNow')),
+      ),
+    ),
+    stopped && notice(t('stoppedWhy')),
+    ...apps.map((app) => appCard(app, now, starts)),
+    // Beside the menu, the number of hints is always in sight. On a phone, the menu is closed.
+    hintCount > 0 && el('p', { class: 'narrow' }, el('a', { href: '#/hints' }, t('hintsFound', hintCount))),
   ];
 }
 
-/** @param {App} app @param {Overview} now */
-function appCard(app, now) {
-  const { connection: { id, name, kind }, scan, appVersion, totals, plan: planned } = app;
+/** @param {App} app @param {Overview} now @param {readonly number[]} starts */
+function appCard(app, now, starts) {
+  const { connection: { id, name, kind }, scan, search, totals, plan: planned, calendar } = app;
+  const { used, skipped } = search;
+  const sign = signOf(app, now);
   return el(
     'section',
-    { class: 'card', 'data-app': id },
-    el('header', {}, el('h2', {}, name), el('p', { class: 'soft' }, [APP[kind], appVersion].filter(Boolean).join(' '), ' · ', scanState(scan))),
+    { class: `card is-${sign}`, 'data-app': id },
+    el('header', {}, el('h2', {}, name), name !== APP[kind] && el('p', { class: 'soft' }, APP[kind]), el('p', { class: 'sign' }, t(`sign_${sign}`)), searchSwitch(app, now)),
     scan.error && notice(t(/** @type {const} */ (`error_${scan.error}`)), scan.checkedAt !== null && ` ${t('olderResult', scan.checkedAt)}`),
-    app.search.lost > 0 && lossView(app),
-    searchView(app, now),
-    totals && planned && totalsView(id, kind, totals, planned, budget(now)),
+    search.lost > 0 && lossView(app),
+    el('div', { class: 'search' }, searchView(app, now), el('div', { class: 'limits' }, limitView('hour', used.hour, now.perHour), limitView('day', used.day, now.perDay))),
+    skipped && el('p', { class: 'soft' }, t(skipped.code === 'no_space' ? 'skippedNoSpace' : 'skippedNoFolder', APP[kind], skipped.found, skipped.limit), changeLimit(skipped)),
+    calendar && calendarView(calendar, starts, { loading: planned?.loading ?? 0, isDry: !search.active || now.stopped || search.lost > 0, href: linkTo('plan', { app: id }) }),
+    totals ? totalsView(id, kind, totals) : !scan.error && el('p', { class: 'soft' }, t('noResultYet')),
   );
 }
+
+/** One word for what an app is doing. Also after switching off, it brings to an end what it has begun. @param {App} app @param {Overview} now */
+const signOf = ({ search: { active, state } }, { stopped }) =>
+  state === 'searching' ? 'searching' : !active ? 'off' : stopped ? 'stopped' : state === 'paused' ? 'paused' : 'waiting';
 
 /** So many searches a day are possible at most. @param {Overview} now */
 const budget = ({ perHour, perDay }) => Math.min(perDay, perHour * 24);
@@ -445,53 +529,83 @@ function lossView({ connection: { id, name, kind }, search: { lost } }) {
   return el('div', { class: 'notice' }, el('p', {}, t('lost', APP[kind], lost)), el('button', { onclick: accept, 'aria-label': `${t('acceptLoss')}: ${name}` }, t('acceptLoss')));
 }
 
-/** What the searches of an app are doing, and the switch for them. @param {App} app @param {Overview} now */
-function searchView(app, now) {
-  const { connection, search, totals } = app;
-  const { active, state, used, lately, skipped } = search;
+/** Off at once, but on only with the password. @param {App} app @param {Overview} now */
+function searchSwitch(app, now) {
+  const { connection: { id, name }, search: { active }, totals } = app;
   const switchOff = async () => {
-    await run('search.off', { connection: connection.id });
+    await run('search.off', { connection: id });
     await show({ stay: true });
   };
-  const sign = !active ? 'off' : now.stopped ? 'stopped' : state === 'paused' ? 'paused' : 'on';
   return el(
-    'div',
-    { class: `search ${sign}` },
-    el(
-      'div',
-      {},
-      el('p', { class: 'sign' }, searchText(app, now)),
-      skipped && el('p', { class: 'soft' }, t(skipped.code === 'no_space' ? 'skippedNoSpace' : 'skippedNoFolder', APP[connection.kind], skipped.found, skipped.limit), changeLimit(skipped)),
-      (active || used.day > 0) && el('p', { class: 'soft' }, t('used', used.hour, now.perHour, used.day, now.perDay)),
-      lately.searches > 0 && el('p', { class: 'soft' }, t('lately', lately.searches, lately.grabbed)),
-    ),
-    active
-      ? el('button', { onclick: attempt(switchOff) }, t('searchOff'))
-      : el('button', { disabled: !totals, onclick: () => switchOn(app, now) }, t('searchOn')),
+    'button',
+    { class: 'switch', role: 'switch', 'aria-checked': String(active), 'aria-label': `${t('searchSwitch')}: ${name}`, disabled: !active && !totals, onclick: active ? attempt(switchOff) : () => switchOn(app, now) },
+    t('searchSwitch'),
+    el('span', { 'aria-hidden': 'true' }),
   );
 }
 
 /** @param {{ limit: number | null }} pause @returns {Child[]} */
 const changeLimit = ({ limit }) => (limit === null ? [] : [' ', el('a', { href: '#/settings' }, t('changeLimit'))]);
 
-/** One sentence that says what goes on, or why nothing does. @param {App} app @param {Overview} now @returns {Child[]} */
-function searchText({ connection: { kind }, scan, search: { active, state, now, next, pause }, plan: planned }, { stopped }) {
-  const why = pause && [
+/** Behind a click: what helps to understand something, but nobody has to act on. @param {string} question @param {...Child} answer */
+const because = (question, ...answer) => el('details', {}, el('summary', {}, question), el('p', {}, ...answer));
+
+/** What goes on in an app: a sign, a few big words and what belongs to them. @param {App} app @param {Overview} now */
+function searchView(app, now) {
+  const { sign, above, big, below = [] } = situation(app, now);
+  return el('div', { class: 'situation' }, ring(sign), el('div', {}, el('p', { class: 'soft' }, above), typeof big === 'string' ? el('p', { class: 'big' }, big) : big, below));
+}
+
+/**
+ * Whatever someone has to act on is written out. What passes by itself is behind "Why?".
+ * @param {App} app
+ * @param {Overview} now
+ * @returns {{ sign: import('./charts.js').Ring, above: string, big: string | HTMLElement, below?: Child[] }}
+ */
+function situation({ connection: { kind }, scan, search: { active, state, now, next, last, pause, lost }, totals, plan: planned }, { stopped }) {
+  const reason = pause && [
     t(/** @type {const} */ (`pause_${pause.code}`), APP[kind], pause.found, pause.limit),
     pause.error && ` ${t(/** @type {const} */ (`error_${pause.error}`))}`,
-    // For this one, waiting does not help.
-    next !== null && pause.code !== 'files_lost' && ` ${t('nextTry', next)}`,
     ...changeLimit(pause),
   ];
-  // Also after switching off: what an app has begun, it brings to an end.
-  if (state === 'searching') return [t('searching', [now?.title, now && partOf(now)].filter(Boolean).join(', ')), ...(why ? [' ', ...why] : [])];
-  if (!active) return [t('isOff')];
-  if (stopped) return [t('isStopped')];
-  if (why) return why;
-  if (state === 'idle') return [t('nothingDue'), planned?.nextDue && ` ${t('continues', planned.nextDue)} ${t('searchedLately')}`];
-  if (scan.checkedAt === null) return [`${t('scan_waiting')}.`];
-  return [next === null ? t('startsSoon') : t('nextSearch', next)];
+  /** @param {...Child} text */
+  const soft = (...text) => el('p', { class: 'soft' }, ...text);
+  /** @param {string} text */
+  const title = (text) => el('p', { class: 'big long' }, text);
+  // Also after switching off or a stop: what an app has begun, it brings to an end.
+  if (state === 'searching') return { sign: 'spinning', above: t('searching'), big: title(now?.title ?? ''), below: [now && now.scope !== 'movie' && soft(partOf(now)), reason && soft(...reason)] };
+  if (!active) return { sign: 'empty', above: t('isOff'), big: t('previewOnly'), below: [because(t('whatIsThat'), t('dryRunWhy'))] };
+  if (stopped) return { sign: 'empty', above: t('isStopped'), big: t('noSearches') };
+  if (pause && reason) {
+    const { code, found, limit } = pause;
+    const [hasNumber, passes] = [code === 'queue_full' || code === 'no_space', code === 'queue_full' || code === 'busy'];
+    // The notice above says it already.
+    const isSaid = code === 'files_lost' ? lost > 0 : code === 'not_checked' && scan.error !== null;
+    return {
+      sign: 'full',
+      above: t(hasNumber ? `short_${code}` : 'notNow'),
+      big: hasNumber ? t(/** @type {'big_no_space'} */ (`big_${code}`), found, limit) : title(t(`short_${code}`)),
+      below: [
+        !passes && !isSaid && soft(...reason),
+        // For this one, waiting does not help.
+        next !== null && code !== 'files_lost' && soft(t('nextTry', next)),
+        passes && because(t('why'), ...reason),
+      ],
+    };
+  }
+  if (scan.checkedAt === null) return { sign: 'empty', above: t('nextSearch'), big: title(t('scan_waiting')) };
+  // Only the limits hold up what is due already. Everything else has a date of its own, and the limits may come on top of that.
+  const isDue = !planned || planned.due > 0;
+  const until = isDue ? next : planned.dueAgain && Math.max(planned.dueAgain, next ?? 0);
+  const answers = isDue ? [] : [planned.waiting > 0 && t('searchedLately'), totals && totals.fresh > 0 && t('fresh', kind, totals.fresh)].filter((text) => typeof text === 'string');
+  const whyNot = answers.length > 0 && because(t('why'), answers.join(' '));
+  if (until === null) return { sign: 'empty', above: t('nextSearch'), big: t(isDue ? 'soon' : 'nothingDueShort'), below: [whyNot] };
+  // Without a search of its own, nobody knows since when the limits have been in the way.
+  const sign = isDue && last === null ? 'empty' : { from: last ?? until - WEEK, until };
+  return { sign, above: t('nextSearch'), big: countdown(until), below: [soft(clock(until)), whyNot] };
 }
+/** The shortest waiting time, for something that Retrievarr has not searched itself. */
+const WEEK = 7 * 86_400_000;
 
 /** Nobody should start this without knowing what it means. @param {App} app @param {Overview} now */
 function switchOn({ connection: { id, name, kind }, recycleBin, plan: planned }, now) {
@@ -531,67 +645,52 @@ function scanState({ state, checkedAt }) {
   return t(state === 'done' ? 'scan_waiting' : /** @type {const} */ (`scan_${state}`));
 }
 
-/**
- * @param {string} id
- * @param {'radarr' | 'sonarr'} kind
- * @param {NonNullable<App['totals']>} totals
- * @param {NonNullable<App['plan']>} planned
- * @param {number} perDay
- */
-function totalsView(id, kind, { monitored, settled, locked, upcoming, reasons, fresh }, planned, perDay) {
-  const open = REASONS.reduce((sum, reason) => sum + reasons[reason], 0);
+/** Everything that a search could still improve. @param {NonNullable<App['totals']>} totals */
+const openIn = ({ reasons }) => REASONS.reduce((sum, reason) => sum + reasons[reason], 0);
+
+/** How far a library is, and what is missing to its target. @param {string} id @param {'radarr' | 'sonarr'} kind @param {NonNullable<App['totals']>} totals */
+function totalsView(id, kind, totals) {
+  const { monitored, settled, locked, upcoming, reasons } = totals;
+  const open = openIn(totals);
   const parts = [
     ...REASONS.map((name) => ({ name, count: reasons[name], href: linkTo('open', { app: id, reason: name }) })),
     { name: /** @type {const} */ ('locked'), count: locked, href: '#/hints' },
     { name: /** @type {const} */ ('upcoming'), count: upcoming, href: null },
     { name: /** @type {const} */ ('settled'), count: settled, href: null },
-  ].filter(({ count }) => count > 0);
+  ]
+    .filter(({ count }) => count > 0)
+    .map((part) => ({ ...part, text: `${t(part.name)}: ${number(part.count)} (${percent(part.count, monitored)})` }));
 
-  /** Pointing at a part or a line puts the others into the background. @param {string | null} name */
+  /** Pointing at a part or its name puts the others into the background. @param {string | null} name */
   const spotlight = (name) => {
-    for (const node of [...bar.children, ...legend.rows]) {
-      node.classList.toggle('dim', name !== null && /** @type {HTMLElement} */ (node).dataset.part !== name);
-    }
+    for (const node of /** @type {Iterable<HTMLElement>} */ ([...bar.children, ...legend.children])) node.classList.toggle('dim', name !== null && node.dataset.part !== name);
   };
   /** @param {string} name */
   const pointed = (name) => ({ 'data-part': name, onpointerenter: () => spotlight(name), onpointerleave: () => spotlight(null) });
 
-  const summary = parts.map(({ name, count }) => `${t(name)}: ${number(count)} (${percent(count, monitored)})`).join(', ');
   const bar = el(
     'div',
-    { class: 'bar', role: 'img', 'aria-label': summary },
-    parts.map(({ name, count }) => {
-      const part = el('span', { class: name, title: `${t(name)}: ${number(count)} (${percent(count, monitored)})`, ...pointed(name) });
-      part.style.flexGrow = String(count);
+    { class: 'bar', role: 'img', 'aria-label': parts.map(({ text }) => text).join(', ') },
+    parts.map(({ name, count, text }) => {
+      const part = el('span', { class: name, title: text, ...pointed(name) });
+      part.style.setProperty('flex-grow', String(count));
       return part;
     }),
   );
   const legend = el(
-    'table',
+    'ul',
     { class: 'legend' },
-    parts.map(({ name, count, href }) =>
-      el(
-        'tr',
-        { ...pointed(name), onfocusin: () => spotlight(name), onfocusout: () => spotlight(null) },
-        el('th', { scope: 'row' }, label(name, href ? el('a', { href }, t(name)) : t(name))),
-        el('td', {}, number(count)),
-        el('td', { class: 'soft' }, percent(count, monitored)),
-      ),
-    ),
+    parts.map(({ name, count, href, text }) => {
+      const content = [el('span', { class: `dot ${name}`, 'aria-hidden': 'true' }), el('b', {}, number(count)), ' ', el('span', { class: 'soft' }, t(name))];
+      return el('li', { title: text, ...pointed(name), onfocusin: () => spotlight(name), onfocusout: () => spotlight(null) }, href ? el('a', { href }, content) : content);
+    }),
   );
   return el(
     'div',
     {},
-    el('p', { class: 'figure' }, open > 0 ? t('openOf', kind, open, monitored) : t('nothingOpen', kind, monitored)),
+    el('p', { class: 'goal' }, monitored > 0 && el('strong', {}, t('onTarget', reached(settled, monitored))), el('span', { class: 'soft' }, open > 0 ? t('openOf', kind, open, monitored) : t('nothingOpen', kind, monitored))),
     bar,
     legend,
-    el(
-      'p',
-      { class: 'soft' },
-      `${dueText(planned, perDay)} `,
-      fresh > 0 && `${t('fresh', kind, fresh)} `,
-      planned.due + planned.loading + planned.waiting > 0 && el('a', { href: linkTo('plan', { app: id }) }, t('showPlan')),
-    ),
   );
 }
 
@@ -649,7 +748,8 @@ async function plan({ query, again }) {
     );
     const { total, due, perDay, days } = first;
     const summary = dueText({ ...planned, due, waiting: Math.max(total - due - planned.loading, 0), days }, perDay);
-    fill(results, wasRenewed() && notice(t('renewed')), total > 0 ? [el('p', { class: 'soft' }, summary), list, button] : notice(t('planEmpty')));
+    const fresh = app.totals?.fresh ?? 0;
+    fill(results, wasRenewed() && notice(t('renewed')), total > 0 ? [el('p', { class: 'soft' }, summary, fresh > 0 && ` ${t('fresh', kind, fresh)}`), list, button] : notice(t('planEmpty')));
   };
   await load();
   return [...top, results];
@@ -793,7 +893,7 @@ async function open({ query, isCurrent, again }) {
 /** @param {Finding} row @param {boolean} isSeries */
 function findingRow({ title, season, episode, episodeTitle, reason, quality, score, lastSearch, due, loading, released, fresh }, isSeries) {
   const place = isSeries && `${episodeCode(season, episode === null ? [] : [episode])}${episodeTitle ? ` · ${episodeTitle}` : ''}`;
-  const next = loading ? t('inQueue') : due !== null && due > Date.now() && t('againFrom', due);
+  const next = loading ? t('inQueue') : due !== null && due > serverNow() && t('againFrom', due);
   return el(
     'tr',
     {},
@@ -860,11 +960,11 @@ async function connections({ again }) {
   return [
     heading(t('connections'), el('button', { class: 'primary', onclick: () => editConnection(null) }, t('addConnection'))),
     apps.length === 0 && el('p', { class: 'soft' }, t('noConnections')),
-    ...apps.map(({ connection, scan }) =>
+    ...apps.map(({ connection, scan, appVersion }) =>
       el(
         'section',
         { class: 'card', 'data-app': connection.id },
-        el('header', {}, el('h2', {}, connection.name), el('p', { class: 'soft' }, `${APP[connection.kind]} · ${scanState(scan)}`)),
+        el('header', {}, el('h2', {}, connection.name), el('p', { class: 'soft' }, [APP[connection.kind], appVersion].filter(Boolean).join(' '), ' · ', scanState(scan))),
         scan.error && notice(t(/** @type {const} */ (`error_${scan.error}`))),
         el('p', { class: 'address' }, connection.url),
         el('p', { class: 'soft' }, t('keyStored')),

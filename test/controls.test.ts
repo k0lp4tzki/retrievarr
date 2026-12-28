@@ -37,9 +37,12 @@ describe('on the page', async () => {
     await connect(arr, 'Radarr');
     await checked();
     await go('Übersicht');
-    expect(page.text).toContain('Probelauf. Es wird nichts gesucht.');
-    expect(sign()).toBe('Probelauf');
-    page.find('Suche einschalten').click();
+    const isOn = () => page.find('Suche', page.content).getAttribute('aria-checked') === 'true';
+    expect(page.text).toContain('Nur Vorschau');
+    expect([sign(), isOn()]).toEqual(['Probelauf', false]);
+    page.find('Suche').click();
+    // Not before the password.
+    expect(isOn()).toBe(false);
     expect(page.dialog.textContent).toContain('höchstens 5 pro Stunde');
     expect(page.dialog.textContent).toContain('Suchen sind fällig');
     expect(page.dialog.textContent).toContain('kein Papierkorb');
@@ -55,13 +58,14 @@ describe('on the page', async () => {
     page.find('Einschalten').click();
     await shut();
     // The page looks again by itself, but only every ten seconds.
-    await page.until(() => (page.happen('visibilitychange'), page.text.includes('Nächste Suche: ')));
-    expect(sign()).toBe('Suche ist anNotstopp');
+    await page.until(() => (page.happen('visibilitychange'), page.content.querySelector('.until') !== null));
+    expect([sign(), isOn()]).toEqual(['Suche ist anNotstopp', true]);
     expect(arr.commands).toHaveLength(1);
-    expect(page.text).toContain('In der letzten Stunde 1 von 5 Suchen');
-    page.find('Suche ausschalten').click();
-    await page.until('Probelauf. Es wird nichts gesucht.');
-    expect(sign()).toBe('Probelauf');
+    expect(page.text).toContain('Stunde1 / 5');
+    expect(page.content.querySelector('.past')?.textContent).toBe('Letzte 14 Tage: 1 Suche, 0 Downloads');
+    page.find('Suche').click();
+    await page.until('Nur Vorschau');
+    expect([sign(), isOn()]).toEqual(['Probelauf', false]);
   });
 
   test('the emergency stop works from every page, while its end needs the password', async () => {
@@ -78,7 +82,7 @@ describe('on the page', async () => {
     expect(page.focus).toBe(page.find('Fortsetzen'));
     expect((await direct('overview')).stopped).toBe(true);
     await go('Übersicht');
-    expect(page.text).toContain('Angehalten durch den Notstopp.');
+    expect(page.text).toContain('AngehaltenKeine Suchen');
     page.find('Fortsetzen').click();
     await page.until(() => page.documentElement.querySelector('dialog'));
     expect(page.dialog.textContent).toContain('wieder Suchen aus für „Filme“');

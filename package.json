@@ -1,6 +1,6 @@
 {
   "name": "retrievarr",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Has Radarr and Sonarr search again for what they no longer look for: gaps, and files that do not match the profile.",
   "license": "AGPL-3.0-only",

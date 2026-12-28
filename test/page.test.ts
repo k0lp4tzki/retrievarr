@@ -28,11 +28,13 @@ describe('the program', async () => {
     fillIn(arr);
     const clicked = Date.now();
     page.find('Verbinden').click();
-    await page.until('Radarr 9.9.9');
+    await page.until('Nur Vorschau');
     // At once, and not only when the page looks again by itself after ten seconds.
     expect(Date.now() - clicked).toBeLessThan(6000);
-    await page.until('noch nicht am Ziel');
+    await page.until(/ von \d+ Filmen offen/);
     expect(() => page.dialog).toThrow();
+    await go('Verbindungen');
+    expect(page.text).toContain('Radarr 9.9.9');
   });
 
   test('claims no result before there is one, and shows it as soon as it is there', async () => {
@@ -70,16 +72,17 @@ describe('the program', async () => {
     await connect(second, 'Zwei');
     await go('Übersicht');
     const cards = () => page.content.querySelectorAll('section');
-    const link = page.find('Plan ansehen', cards()[0]);
+    const planOf = () => cards()[0]?.querySelector('.caption')?.querySelector('a') as Tag;
+    const link = planOf();
     link.focus();
     const asked = () => page.asked.filter((command) => command === 'overview').length;
     const before = asked();
     await page.until(() => asked() >= before + 2);
     expect(page.focus).toBe(link);
     release();
-    await page.until(() => cards()[1]?.textContent.includes('noch nicht am Ziel'));
+    await page.until(() => cards()[1]?.textContent.includes('am Ziel'));
     expect(page.focus).not.toBe(link);
-    expect(page.focus).toBe(page.find('Plan ansehen', cards()[0]));
+    expect(page.focus).toBe(planOf());
   });
 
   test('a late answer changes nothing on the page that was opened in the meantime', async () => {
@@ -251,10 +254,14 @@ describe('the program', async () => {
     for (const title of shown) expect(title).not.toMatch(/_/);
     await go('Übersicht');
     const [{ totals }] = (await direct('overview')).connections;
-    const line = (name: string) => page.content.querySelectorAll('tr').find((row) => row.textContent.startsWith(name))?.textContent;
-    expect(line('Verstößt gegen das Profil') ?? '').toContain(String(totals.reasons.violates));
-    expect(line('Kein Upgrade möglich') ?? '').toContain(String(totals.locked));
-    expect(line('Am Ziel') ?? '').toContain(String(totals.settled));
+    const line = (name: string) => page.content.querySelectorAll('li').find((part) => part.textContent.endsWith(name))?.textContent;
+    expect(line('Verstößt gegen das Profil')).toBe(`${totals.reasons.violates} Verstößt gegen das Profil`);
+    expect(line('Kein Upgrade möglich')).toBe(`${totals.locked} Kein Upgrade möglich`);
+    expect(line('Am Ziel')).toBe(`${totals.settled} Am Ziel`);
+    // The plan also names what the apps are still left to themselves with.
+    await go('Als Nächstes');
+    expect(totals.fresh).toBe(1);
+    expect(page.text).toContain('1 Film ist noch zu neu und bleibt vorerst Radarr überlassen.');
     expect(page.text).not.toMatch(/undefined|NaN|\[object/);
   });
 

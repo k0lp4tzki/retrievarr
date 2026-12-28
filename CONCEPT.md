@@ -1,6 +1,6 @@
 # Retrievarr: concept
 
-As of December 27, 2026. "Retrievarr" is a working title. Version 0.3 is built. How to start it is described in [GUIDE.md](GUIDE.md). The security rules are in [SECURITY-CONCEPT.md](SECURITY-CONCEPT.md).
+As of December 28, 2026. "Retrievarr" is a working title. Version 0.4 is built. How to start it is described in [GUIDE.md](GUIDE.md). The security rules are in [SECURITY-CONCEPT.md](SECURITY-CONCEPT.md).
 
 ## 1. The task in one sentence
 
@@ -50,13 +50,13 @@ All classes follow only from the profile in Radarr or Sonarr. Only what is monit
   - After all downloads that are still to come, less than 50 GB would stay free on the disk of the library, or the app cannot reach the folder. This applies only to titles in that folder.
   - According to the app, no indexer or no download client is ready, the app does not answer, or another search is running there.
   - More than 20 files have vanished within 24 hours. In that case, perhaps only a disk is missing, and searching continues only when the app finds them again or you say that they are really gone. If a file turns out to be missing only at the last look before a search, Retrievarr first checks the whole library.
-- **From 0.4:** Adjustable quiet hours and loop protection: if the same title is replaced three times within 30 days, Retrievarr pauses it and reports that.
+- **Planned:** Adjustable quiet hours and loop protection: if the same title is replaced three times within 30 days, Retrievarr pauses it and reports that.
 
 ## 5. What the user sees
 
-1. **Overview:** What is open in each class, what is running, why nothing is running at the moment and how much of the budget is used. As soon as searching is switched on for an app, the button for the emergency stop is on every page.
+1. **Overview:** What is running or when the next search comes, how much of the budget is used, what was searched in the last 14 days and is planned for the next 14, and how much of the library has reached its target. Whatever someone has to act on is written out in full. What passes by itself is behind "Why?". As soon as searching is switched on for an app, the button for the emergency stop is on every page.
 2. **Up next:** The planned searches with their reason, for example "Score -33,500, at least 7,000 is required". After that, what is already in the queue and what still has to wait.
-3. **History:** For each search, the time, the reason and whether a download started at once. Whether it was imported and the target was reached will be added in 0.4.
+3. **History:** For each search, the time, the reason and whether a download started at once. Whether it was imported and the target was reached is planned.
 4. **Open:** Everything that does not match the profile and can be searched, sorted by title. It can be narrowed down to one class.
 5. **Hints:** Anything unusual that prevents upgrades, only as a hint and without changing anything:
    - upgrades switched off in the profile
@@ -66,10 +66,10 @@ All classes follow only from the profile in Radarr or Sonarr. Only what is monit
    - file analysis switched off
    - no recycling bin set up
 6. **Connections:** The apps with address and key. The key is never shown again.
-7. **Settings:** Limits and shares, from 0.4 also quiet hours.
+7. **Settings:** Limits and shares, later also quiet hours.
 8. **Account:** Password, signing out on all devices and the event list.
 
-The interface is in German and English.
+The interface is in German and English, light and dark.
 
 ## 6. Modes
 
@@ -90,7 +90,8 @@ The app also decides how the search is done. In a season search, Sonarr reads on
 | 0.1 | Login, connections, sorting into classes, dry run, hints. Read-only |
 | 0.2 | Starting searches with limits, waiting times, season search, emergency stop and history |
 | 0.3 | Docker image with separate users for the page and the worker, templates for Unraid |
-| 0.4 | Tracking results, loop protection, quiet hours |
+| 0.4 | New overview with countdown, limits and calendar in place of long texts, choice between light and dark |
+| next | Tracking results, loop protection, quiet hours |
 | 1.0 | Documentation, independent security review |
 | later | more apps, notifications, login via OIDC |
 

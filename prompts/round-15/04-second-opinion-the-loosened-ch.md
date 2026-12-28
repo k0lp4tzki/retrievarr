@@ -1,4 +1,4 @@
-# verify:loosened
+# Second opinion: The loosened check
 
 [← All prompts](../README.md) · [Report](../../docs/reports/round-15.md)
 
