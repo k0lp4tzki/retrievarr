@@ -1,4 +1,4 @@
-# verify:supply
+# Second opinion: Supply chain
 
 [← All prompts](../README.md) · [Report](../../docs/reports/design-containers.md)
 

@@ -3,8 +3,10 @@ import { DEFAULT_SETTINGS, REASONS, settings as checkSettings, type Reason, type
 import { classify, type Entry, type Library, type MediaFile } from '../src/worker/library.ts';
 import { findHints } from '../src/worker/hints.ts';
 import {
+  buildCalendar,
   buildPlan,
   dailyBudget,
+  dueAgain,
   mix,
   nextAttempt,
   nextSlot,
@@ -411,10 +413,121 @@ describe('taking turns', () => {
     expect([due, skipped].map((searches) => searches.map(({ title }) => title))).toEqual([['Film 2'], ['Film 1', 'Film 3']]);
   });
 
+  /** Days until something is due again. */
+  const daysUntil = (all: Library, changes: Partial<Settings> = {}) => {
+    const settings = { ...DEFAULT_SETTINGS, ...changes };
+    const at = dueAgain(all, settings, NOW, {}, buildPlan(all, settings, NOW));
+    return at === null ? null : (at - NOW) / DAY;
+  };
+
+  test('knows the day when the first new release gets its turn', () => {
+    const [young, older, searched, done] = [
+      entry('missing', { released: 4, searched: null }),
+      entry('quality', { released: 10, searched: null }),
+      // Someone has searched for it all the same.
+      entry('missing', { released: 12, searched: 1 }),
+      entry('done', { released: 13 }),
+    ];
+    const all = [young, older, searched, done];
+    const day = (entries: Entry[], changes: Partial<Settings> = {}, loading: number[] = []) => daysUntil(library('radarr', entries, { loading: new Set(loading) }), changes);
+    expect(day(all)).toBe(4);
+    expect(day(all, {}, [older.id])).toBe(6);
+    expect(day(all, { weights: { ...DEFAULT_SETTINGS.weights, quality: 0, missing: 0 } })).toBeNull();
+    expect(day([done])).toBeNull();
+    // Something that waits comes first.
+    expect(day([...all, entry('missing', { searched: 5 })])).toBe(2);
+    // Something is due now.
+    expect(day([...all, entry('missing', { released: 15 })])).toBe(0);
+    expect(day(all, { freshDays: 0 })).toBe(0);
+  });
+
+  test('knows that a new episode joins the search for its season, and that this one waits for all of them', () => {
+    /** One for each episode: how many days ago it was searched, or in how many days it is no longer new. */
+    const season = (episodes: { searched?: number; young?: number }[], series = 1, reason: Reason | 'done' = 'done') => [
+      ...episodes.map(({ searched, young }, i) => entry('missing', { series, season: 1, episode: i + 1, searched: searched ?? null, ...(young === undefined ? {} : { released: 14 - young }) })),
+      // Otherwise, two of them would be enough for a search of the whole season.
+      entry(reason, { series, season: 1, episode: 50 }),
+    ];
+    const day = (...seasons: Entry[][]) => daysUntil(library('sonarr', seasons.flat()));
+    // The fourth one makes it a season.
+    expect(day(season([{ searched: 1 }, { searched: 1 }, { searched: 1 }, { young: 3 }]))).toBe(6);
+    // The first one alone would be due in 4 days. Until then, it belongs to the season.
+    expect(day(season([{ searched: 3 }, { searched: 2 }, { searched: 1 }, { young: 3 }]))).toBe(6);
+    expect(day(season([{ searched: 3 }, { searched: 2 }, { searched: 1 }, { young: 5 }]))).toBe(4);
+    // Too few for a season, so it is searched alone.
+    expect(day(season([{ searched: 1 }, { searched: 1 }, { young: 3 }]))).toBe(3);
+    // Another season has its own dates.
+    expect(day(season([{ searched: 1 }, { searched: 1 }, { searched: 1 }, { young: 3 }]), season([{ searched: 2 }], 2))).toBe(5);
+    expect(day(season([{ searched: 1 }, { searched: 1 }, { searched: 1 }, { young: 3 }]), season([{ young: 4 }], 2))).toBe(4);
+  });
+
+  test('knows the right moment for any library: before it, nothing is due', () => {
+    let seed = 7;
+    const random = (below: number) => (seed = (seed * 48_271) % 2_147_483_647) % below;
+    const found = new Set<string>();
+    for (let round = 0; round < 400; round++) {
+      const all = library(
+        round % 4 === 0 ? 'radarr' : 'sonarr',
+        many(2 + random(14), (i) => {
+          const isYoung = random(3) === 0;
+          const searched = isYoung && random(3) > 0 ? null : random(75) / 10;
+          return entry(random(5) === 0 ? 'done' : 'missing', { series: 1 + random(2), season: 1, episode: i + 1, searched, released: isYoung ? random(140) / 10 : 400 });
+        }),
+      );
+      const isDue = (at: number) => buildPlan(all, DEFAULT_SETTINGS, at).due.length > 0;
+      const at = dueAgain(all, DEFAULT_SETTINGS, NOW, {}, buildPlan(all, DEFAULT_SETTINGS, NOW));
+      for (let hour = 0; hour < 20 * 24; hour++) if (NOW + hour * HOUR < (at ?? Infinity)) expect([round, hour, isDue(NOW + hour * HOUR)]).toEqual([round, hour, false]);
+      if (at !== null) expect([round, isDue(at)]).toEqual([round, true]);
+      found.add(at === null ? 'never' : at === NOW ? 'now' : 'later');
+    }
+    expect([...found].sort()).toEqual(['later', 'never', 'now']);
+  });
+
   test('a reason without anything to search saves up no turns', () => {
     let credit = NO_CREDIT;
     for (let i = 0; i < 50; i++) credit = spend(credit, ['missing'], DEFAULT_SETTINGS.weights, 'missing');
     expect(credit).toEqual(NO_CREDIT);
+  });
+});
+
+describe('the calendar', () => {
+  const pace = { perHour: 5, perDay: 50 };
+  const starts = [-2, -1, 0, 1, 2, 3].map((day) => NOW + day * DAY);
+  const of = (due: number, waits: readonly number[], brought: Parameters<typeof buildCalendar>[1] = [], now = NOW, limits = pace, counted = brought.map(({ at }) => at)) => {
+    const searches = (dates: readonly number[]) => dates.map((date) => ({ due: date })) as unknown as ReturnType<typeof buildPlan>['due'];
+    const { days, later } = buildCalendar(starts, brought, counted, { due: searches(Array(due).fill(0)), waiting: searches(waits) }, limits, now);
+    return { searches: days.map((day) => day.searches), grabbed: days.map((day) => day.grabbed), planned: days.map((day) => day.planned), later };
+  };
+
+  test('counts what was searched on each day', () => {
+    const at = (day: number, grabbed: number) => ({ at: NOW + day * DAY, grabbed });
+    // One is older than all of it. Midnight belongs to the day that begins.
+    const { searches, grabbed } = of(0, [], [at(-2.1, 9), at(-2, 1), at(-1.5, 0), at(-1, 2), at(0, 3), at(0.5, 0)]);
+    expect([searches, grabbed]).toEqual([[2, 1, 2, 0, 0], [1, 2, 3, 0, 0]]);
+  });
+
+  test('plans no more than the limits allow, and never in the past', () => {
+    expect(of(70, [])).toMatchObject({ planned: [0, 0, 50, 20, 0], later: 0 });
+    expect(of(500, [])).toMatchObject({ planned: [0, 0, 50, 50, 50], later: 350 });
+    expect(of(500, [], [], NOW, { perHour: 1, perDay: 50 })).toMatchObject({ planned: [0, 0, 24, 24, 24] });
+    // Of today, 90 minutes are left, or 20 searches were started already.
+    expect(of(500, [], [], NOW + 22.5 * HOUR)).toMatchObject({ planned: [0, 0, 7, 50, 50] });
+    expect(of(500, [], Array(20).fill({ at: NOW, grabbed: 0 }), NOW + HOUR)).toMatchObject({ planned: [0, 0, 30, 50, 50] });
+    // Someone has lowered the limit.
+    expect(of(500, [], Array(60).fill({ at: NOW, grabbed: 0 }), NOW + HOUR)).toMatchObject({ planned: [0, 0, 0, 50, 50] });
+  });
+
+  test('a search that is not shown takes its place away all the same', () => {
+    // It was turned down, or belongs to a connection that someone has deleted and added again.
+    expect(of(500, [], [], NOW + HOUR, pace, Array(30).fill(NOW))).toMatchObject({ searches: [0, 0, 0, 0, 0], planned: [0, 0, 20, 50, 50] });
+  });
+
+  test('adds what waits on the day when its turn comes', () => {
+    const waits = [0.5, 1, 1.9, 2.99, 3, 40].map((day) => NOW + day * DAY);
+    expect(of(0, waits)).toMatchObject({ planned: [0, 0, 1, 2, 1], later: 2 });
+    // On a full day it moves on to the next one.
+    expect(of(0, waits, [], NOW, { perHour: 5, perDay: 1 })).toMatchObject({ planned: [0, 0, 1, 1, 1], later: 3 });
+    expect(of(0, [])).toMatchObject({ planned: [0, 0, 0, 0, 0], later: 0 });
   });
 });
 

@@ -1,4 +1,4 @@
-# verify:operation
+# Second opinion: Operation
 
 [← All prompts](../README.md) · [Report](../../docs/reports/design-containers.md)
 

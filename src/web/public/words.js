@@ -6,6 +6,8 @@ const share = new Intl.NumberFormat(language, { style: 'percent', maximumFractio
 const dateTime = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' });
 const dateOnly = new Intl.DateTimeFormat(language, { dateStyle: 'medium' });
 const timeOnly = new Intl.DateTimeFormat(language, { timeStyle: 'short' });
+const dayAndTime = new Intl.DateTimeFormat(language, { weekday: 'short', day: 'numeric', month: 'long', hour: language === 'de' ? '2-digit' : 'numeric', minute: '2-digit' });
+const shortDay = new Intl.DateTimeFormat(language, { weekday: 'short', day: 'numeric', month: 'short' });
 /** Always with a number. "Yesterday" would often be wrong, because only the time that has passed is known. */
 const relative = new Intl.RelativeTimeFormat(language, { numeric: 'always' });
 
@@ -19,16 +21,46 @@ export function percent(part, all) {
   return part / all < 0.005 ? `< ${share.format(0.01)}` : share.format(part / all);
 }
 
+/** How much has reached its target. Rounded down, because 100 % would mean that nothing is left. @param {number} part @param {number} all */
+export function reached(part, all) {
+  const whole = Math.floor((part * 100) / all) / 100;
+  return part > 0 && whole === 0 ? `< ${share.format(0.01)}` : share.format(whole);
+}
+
 /** @param {number} time */
-export const moment = (time) => dateTime.format(time);
-/** @param {number | null} time */
+export const moment = (time) => dateTime.format(here(time));
+/** Release dates are the same everywhere. @param {number | null} time */
 export const day = (time) => (time === null ? '–' : dateOnly.format(time));
+/** By how much the clock of the server is ahead of the one in this device. */
+let ahead = 0;
+/** All dates come from the server. So what is left until one of them, or has passed since, goes by its clock. */
+export const serverNow = () => Date.now() + ahead;
+/**
+ * The server has written the time somewhere between the question and now. As long as the difference that is known fits
+ * to that, it stays. Otherwise one slow answer would move every countdown.
+ * @param {number} there @param {number} asked
+ */
+export function compareClocks(there, asked) {
+  const [least, most] = [there - Date.now(), there - asked];
+  if (ahead < least - 2000 || ahead > most + 2000) ahead = least > 2000 || most < -2000 ? (least + most) / 2 : 0;
+}
+/** The same moment on the clock of this device: whoever reads a time of day compares it with that one. @param {number} time */
+const here = (time) => time - ahead;
 /** @param {number} time */
-const isToday = (time) => dateOnly.format(time) === dateOnly.format(Date.now());
-/** Something in the next hours. The day is only named if it is another one. @param {number} time */
-export const clock = (time) => (isToday(time) ? timeOnly.format(time) : moment(time));
+const isToday = (time) => dateOnly.format(here(time)) === dateOnly.format(Date.now());
+/** Something that is still to come. The day is only named if it is another one. @param {number} time */
+export const clock = (time) => (isToday(time) ? timeOnly : dayAndTime).format(here(time));
+/** @param {number} time */
+export const dayName = (time) => shortDay.format(time);
+/** How long it still takes. More than a day away, the hours are enough. @param {number} left */
+export function duration(left) {
+  const seconds = Math.floor(left / 1000);
+  const [days, hours, minutes] = [Math.floor(seconds / 86_400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60];
+  if (days > 0) return t('daysLeft', days, hours);
+  return [hours, minutes, seconds % 60].map((part) => String(part).padStart(2, '0')).join(':');
+}
 /** The day on which something's turn comes. Of today, the time says more. @param {number} time */
-const turn = (time) => (isToday(time) ? timeOnly : dateOnly).format(time);
+const turn = (time) => (isToday(time) ? timeOnly : dateOnly).format(here(time));
 
 /** @type {[Intl.RelativeTimeFormatUnit, number][]} */
 const UNITS = [
@@ -41,7 +73,7 @@ const UNITS = [
 
 /** @param {number} time @returns {string} */
 export function ago(time) {
-  const passed = Date.now() - time;
+  const passed = serverNow() - time;
   for (const [unit, length] of UNITS) if (passed >= length) return relative.format(-Math.floor(passed / length), unit);
   return t('justNow');
 }
@@ -81,6 +113,10 @@ export const t = translator({
   connections: ['Verbindungen', 'Connections'],
   settings: ['Einstellungen', 'Settings'],
   account: ['Konto', 'Account'],
+  appearance: ['Darstellung', 'Appearance'],
+  theme_system: ['System', 'System'],
+  theme_light: ['Hell', 'Light'],
+  theme_dark: ['Dunkel', 'Dark'],
   search_off: ['Probelauf', 'Dry run'],
   search_on: ['Suche ist an', 'Searching is on'],
   search_stopped: ['Notstopp aktiv', 'Emergency stop is on'],
@@ -160,11 +196,38 @@ export const t = translator({
     'Danach siehst du, was in deiner Bibliothek fehlt oder noch nicht deinem Profil entspricht.',
     'After that you see what is missing in your library or does not match your profile yet.',
   ],
+  onTarget: [(part) => `${part} am Ziel`, (part) => `${part} on target`],
   openOf: [
-    (kind, open, all) => `${number(open)} von ${items(kind, all)}${kind === 'radarr' && all !== 1 ? 'n' : ''} noch nicht am Ziel`,
-    (kind, open, all) => `${number(open)} of ${itemsEnglish(kind, all)} not on target yet`,
+    (kind, open, all) => `${number(open)} von ${items(kind, all)}${kind === 'radarr' && all !== 1 ? 'n' : ''} offen`,
+    (kind, open, all) => `${number(open)} of ${itemsEnglish(kind, all)} open`,
   ],
-  nothingOpen: [(kind, all) => `Nichts offen: ${items(kind, all)} überwacht`, (kind, all) => `Nothing open: ${itemsEnglish(kind, all)} monitored`],
+  nothingOpen: [(kind, all) => `Nichts offen, ${items(kind, all)} überwacht`, (kind, all) => `Nothing open, ${itemsEnglish(kind, all)} monitored`],
+
+  // The pictures on the overview
+  // A number stays with its unit if the line is too short.
+  daysLeft: [
+    (days, hours) => `${days}\u00a0${days === 1 ? 'Tag' : 'Tage'}${hours > 0 ? ` ${hours}\u00a0Std.` : ''}`,
+    (days, hours) => `${days}\u00a0${days === 1 ? 'day' : 'days'}${hours > 0 ? ` ${hours}\u00a0h` : ''}`,
+  ],
+  soon: ['Gleich', 'Any moment'],
+  hourShort: ['Stunde', 'Hour'],
+  dayShort: ['24 Std.', '24 h'],
+  usedHour: [(used, limit) => `In der letzten Stunde ${number(used)} von ${number(limit)} Suchen`, (used, limit) => `${number(used)} of ${number(limit)} searches in the last hour`],
+  usedDay: [(used, limit) => `In den letzten 24 Stunden ${number(used)} von ${number(limit)} Suchen`, (used, limit) => `${number(used)} of ${number(limit)} searches in the last 24 hours`],
+  searchedIn: [
+    (searches, grabbed, days) => `Letzte ${days} Tage: ${searches === 0 ? 'keine Suche' : `${count(searches, 'Suche', 'Suchen')}, ${count(grabbed, 'Download', 'Downloads')}`}`,
+    (searches, grabbed, days) => `Last ${days} days: ${searches === 0 ? 'no search' : `${count(searches, 'search', 'searches')}, ${count(grabbed, 'download', 'downloads')}`}`,
+  ],
+  plannedIn: [
+    (planned, later, loading) => [`${number(planned)} geplant`, later > 0 && `${number(later)} später`, loading > 0 && `${number(loading)} in der Warteschlange`].filter(Boolean).join(', '),
+    (planned, later, loading) => [`${number(planned)} planned`, later > 0 && `${number(later)} later`, loading > 0 && `${number(loading)} in the queue`].filter(Boolean).join(', '),
+  ],
+  dayPast: [(searches, grabbed) => `${count(searches, 'Suche', 'Suchen')}, ${count(grabbed, 'Download', 'Downloads')}`, (searches, grabbed) => `${count(searches, 'search', 'searches')}, ${count(grabbed, 'download', 'downloads')}`],
+  dayNow: [(searches, planned) => `Heute: ${number(searches)} gesucht, ${number(planned)} geplant`, (searches, planned) => `Today: ${number(searches)} searched, ${number(planned)} planned`],
+  dayAhead: [(planned) => `${number(planned)} geplant`, (planned) => `${number(planned)} planned`],
+  daysAgo: [(/** @type {number} */ days) => relative.format(-days, 'day'), (/** @type {number} */ days) => relative.format(-days, 'day')],
+  today: ['heute', 'today'],
+  daysAhead: [(/** @type {number} */ days) => relative.format(days, 'day'), (/** @type {number} */ days) => relative.format(days, 'day')],
   due: [
     (searches, perDay, days) => `${count(searches, 'Suche ist', 'Suchen sind')} fällig. Bei höchstens ${number(perDay)} am Tag dauert das ${count(days, 'Tag', 'Tage')}.`,
     (searches, perDay, days) => `${count(searches, 'search is', 'searches are')} due. With at most ${number(perDay)} a day, that takes ${count(days, 'day', 'days')}.`,
@@ -179,8 +242,8 @@ export const t = translator({
     (n, time, more) => `${number(n)} ${more ? 'more ' : ''}${n === 1 ? 'has to wait until' : 'have to wait, the first one until'} ${turn(time)}.`,
   ],
   dryRunWhy: [
-    'Probelauf: Retrievarr zeigt nur, was es suchen würde. Suchen löst es erst aus, wenn du das für eine App einschaltest.',
-    'Dry run: Retrievarr only shows what it would search. It starts searches only after you have switched that on for an app.',
+    'Du siehst nur, was gesucht würde. Erst wenn du die Suche hier einschaltest, löst Retrievarr Suchen aus.',
+    'You only see what would be searched. Retrievarr starts searches only after you have switched searching on here.',
   ],
   stoppedWhy: [
     'Notstopp: Retrievarr löst keine Suche mehr aus, bis du auf „Fortsetzen“ klickst. Was eine App schon übernommen hat, sucht und lädt sie noch zu Ende.',
@@ -188,32 +251,47 @@ export const t = translator({
   ],
 
   // Searching
-  searchOn: ['Suche einschalten', 'Switch searching on'],
-  searchOff: ['Suche ausschalten', 'Switch searching off'],
-  isOff: ['Probelauf. Es wird nichts gesucht.', 'Dry run. Nothing is searched.'],
-  isStopped: ['Angehalten durch den Notstopp.', 'Halted by the emergency stop.'],
+  searchSwitch: ['Suche', 'Search'],
+  sign_searching: ['Sucht', 'Searching'],
+  sign_waiting: ['Wartet', 'Waiting'],
+  sign_paused: ['Pausiert', 'Paused'],
+  sign_stopped: ['Notstopp', 'Emergency stop'],
+  sign_off: ['Probelauf', 'Dry run'],
+  why: ['Warum?', 'Why?'],
+  whatIsThat: ['Was heißt das?', 'What does that mean?'],
+  isOff: ['Suche ist aus', 'Searching is off'],
+  previewOnly: ['Nur Vorschau', 'Preview only'],
+  isStopped: ['Angehalten', 'Halted'],
+  noSearches: ['Keine Suchen', 'No searches'],
   switchOnStopped: [
     'Der Notstopp ist noch aktiv. Gesucht wird erst, wenn du auch ihn aufhebst.',
     'The emergency stop is still on. Nothing is searched until you lift it as well.',
   ],
-  searching: [(what) => `Sucht gerade: ${what}.`, (what) => `Searching now: ${what}.`],
-  startsSoon: ['Die nächste Suche startet gleich.', 'The next search starts in a moment.'],
-  nextSearch: [(/** @type {number} */ time) => `Nächste Suche: ${clock(time)}.`, (/** @type {number} */ time) => `Next search: ${clock(time)}.`],
-  continues: [(/** @type {number} */ time) => `Die nächste wird fällig: ${clock(time)}.`, (/** @type {number} */ time) => `The next one will be due: ${clock(time)}.`],
+  searching: ['Sucht gerade', 'Searching now'],
+  nextSearch: ['Nächste Suche', 'Next search'],
+  nothingDueShort: ['Nichts fällig', 'Nothing due'],
   searchedLately: [
     'Was noch offen ist, wurde erst vor Kurzem gesucht, egal von wem. Höhere Limits ändern daran nichts.',
     'What is still open was searched not long ago, no matter by whom. Higher limits do not change that.',
   ],
-  lately: [
-    (searches, grabbed) => `In den letzten 30 Tagen ${count(searches, 'Suche', 'Suchen')}, dabei ${count(grabbed, 'Download', 'Downloads')} gestartet.`,
-    (searches, grabbed) => `${count(searches, 'search', 'searches')} in the last 30 days, which started ${count(grabbed, 'download', 'downloads')}.`,
-  ],
-  used: [
-    (hour, perHour, today, perDay) => `In der letzten Stunde ${number(hour)} von ${number(perHour)} Suchen, in den letzten 24 Stunden ${number(today)} von ${number(perDay)}.`,
-    (hour, perHour, today, perDay) => `${number(hour)} of ${number(perHour)} searches in the last hour, ${number(today)} of ${number(perDay)} in the last 24 hours.`,
-  ],
-  nextTry: [(/** @type {number} */ time) => `Nächster Versuch: ${clock(time)}.`, (/** @type {number} */ time) => `Next try: ${clock(time)}.`],
+  nextTry: [(/** @type {number} */ time) => `Nächster Versuch: ${clock(time)}`, (/** @type {number} */ time) => `Next try: ${clock(time)}`],
   changeLimit: ['Grenze ändern', 'Change the limit'],
+  // Why nothing is searched, as short as possible
+  notNow: ['Keine neue Suche', 'No new search'],
+  short_own_error: ['Fehler in Retrievarr', 'Error in Retrievarr'],
+  short_files_lost: ['Wartet auf dich', 'Waiting for you'],
+  short_not_checked: ['Prüfung nicht möglich', 'Check not possible'],
+  short_no_answer: ['Keine richtige Antwort', 'No proper answer'],
+  short_refused: ['Suche abgelehnt', 'Search turned down'],
+  short_busy: ['Andere Suche läuft', 'Another search is running'],
+  short_queue_full: ['Warteschlange voll', 'Queue is full'],
+  short_no_indexer: ['Kein Indexer bereit', 'No indexer ready'],
+  short_no_client: ['Download-Client gestört', 'Problem with download client'],
+  short_no_folder: ['Ordner nicht erreichbar', 'Folder not reachable'],
+  short_no_space: ['Zu wenig Platz', 'Not enough space'],
+  big_queue_full: [(found, limit) => (found > limit ? count(found, 'Download', 'Downloads') : `${number(found)} von ${number(limit)}`), (found, limit) => (found > limit ? count(found, 'download', 'downloads') : `${number(found)} of ${number(limit)}`)],
+  big_no_space: [(free) => (free === null ? 'Platz unbekannt' : `${number(free)} GB frei`), (free) => (free === null ? 'Space unknown' : `${number(free)} GB free`)],
+  // And in a whole sentence
   pause_own_error: [
     'Wartet, weil in Retrievarr selbst etwas schiefging. Was genau, steht im Log.',
     'Waits because something went wrong in Retrievarr itself. The log says what.',
@@ -285,12 +363,11 @@ export const t = translator({
   withoutBin: ['Trotzdem ohne Papierkorb einschalten', 'Switch on without a recycling bin anyway'],
 
   // Overview, continued
+  hintsFound: [(n) => `${count(n, 'Hinweis', 'Hinweise')} zu deinen Einstellungen ansehen`, (n) => `Show ${count(n, 'hint', 'hints')} about your settings`],
   fresh: [
     (kind, n) => `${items(kind, n)} ${n === 1 ? 'ist' : 'sind'} noch zu neu und ${n === 1 ? 'bleibt' : 'bleiben'} vorerst ${APP[/** @type {'radarr'} */ (kind)]} überlassen.`,
     (kind, n) => `${itemsEnglish(kind, n)} ${n === 1 ? 'is' : 'are'} still too new and left to ${APP[/** @type {'radarr'} */ (kind)]} for now.`,
   ],
-  showPlan: ['Plan ansehen', 'Show plan'],
-  hintsFound: [(n) => `${count(n, 'Hinweis', 'Hinweise')} zu deinen Einstellungen ansehen`, (n) => `Show ${count(n, 'hint', 'hints')} about your settings`],
 
   // Plan
   planWhy: [

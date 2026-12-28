@@ -6,7 +6,7 @@ import { Database } from 'bun:sqlite';
 import { join } from 'node:path';
 import { DEFAULT_SETTINGS, settings, type Kind, type Outcome, type Reason, type Settings } from '../shared/protocol.ts';
 import { privateDir, privateFile } from '../shared/guard.ts';
-import { nextSlot, NO_CREDIT, SHORTEST_WAIT, startOf, type Attempt, type Attempts, type Credit, type Search } from './plan.ts';
+import { nextSlot, NO_CREDIT, SHORTEST_WAIT, startOf, type Attempt, type Attempts, type Brought, type Credit, type Search } from './plan.ts';
 
 export interface StoredConnection {
   id: string;
@@ -374,15 +374,18 @@ export class WorkerStore {
     return row ?? { total: 0, newest: 0 };
   }
 
-  /** What the searches since then have brought. */
-  broughtSince(connection: string, since: number): { readonly searches: number; readonly grabbed: number } {
-    const row = this.#db
-      .query<{ searches: number; grabbed: number }, [string, number]>(
-        `SELECT COUNT(*) AS searches, IFNULL(SUM(grabbed), 0) AS grabbed FROM searches
-         WHERE connection = ? AND at > ? AND outcome <> 'refused'`,
+  /** What the searches since then have brought. Not those that the app has turned down. */
+  broughtSince(connection: string, since: number): Brought[] {
+    return this.#db
+      .query<Brought, [string, number]>(
+        `SELECT at, IFNULL(grabbed, 0) AS grabbed FROM searches WHERE connection = ? AND at >= ? AND outcome <> 'refused'`,
       )
-      .get(connection, since);
-    return row ?? { searches: 0, grabbed: 0 };
+      .all(connection, since);
+  }
+
+  /** When the newest search started. */
+  lastSearch(connection: string): number | null {
+    return this.#db.query<{ at: number }, [string]>('SELECT at FROM searches WHERE connection = ? ORDER BY id DESC LIMIT 1').get(connection)?.at ?? null;
   }
 
   /**

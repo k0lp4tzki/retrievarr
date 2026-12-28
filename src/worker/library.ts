@@ -79,10 +79,13 @@ const MAX_ITEMS = 200_000;
 const id = int(0, 2 ** 31 - 1);
 const label = clip(300);
 
-/** ISO text to milliseconds. An unreadable date counts as unknown. */
+/** The apps cannot name a later one. With one at the very end of all dates, the next sum would no longer be a date. */
+const LAST_DATE = Date.UTC(9999, 11, 31, 23, 59, 59, 999);
+
+/** ISO text to milliseconds. An unreadable or impossible date counts as unknown. */
 export const date: Check<number | null> = (value) => {
   const ms = typeof value === 'string' ? Date.parse(value) : Number.NaN;
-  return Number.isNaN(ms) ? null : ms;
+  return Math.abs(ms) <= LAST_DATE ? ms : null;
 };
 
 const statusShape = pick({ appName: clip(40), version: clip(40) });

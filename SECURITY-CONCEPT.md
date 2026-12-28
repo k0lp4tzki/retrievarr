@@ -140,7 +140,7 @@ Two containers from the same image. They talk only through a socket file, not ov
 
 Nobody can promise absolute security. These rules make sure that the known mistakes are noticed automatically and that a new mistake does as little damage as possible.
 
-## 11. State of version 0.3
+## 11. State of version 0.4
 
 | No. | Test in `test/` | What it shows |
 |---|---|---|
@@ -156,7 +156,7 @@ Nobody can promise absolute security. These rules make sure that the known mista
 | 14 | `login` | Argon2id with 64 MiB and three passes |
 | 16, 17 | `arr`, `robust` | Answers that hang, never end or are wrong are cut off. Huge or deliberately awkward lists make no page unusable and take up only a limited amount of memory |
 | 18 | `source` | No runtime dependencies, fixed versions. `bun run check` looks for known vulnerabilities when run by hand. CI on GitHub does so too, for every pull request and daily |
-| 19 | `.github/workflows` | Actions are pinned to commits, the workflows themselves are checked, and images and archives get a proof of origin. The image is built once, tested, scanned, and published unchanged after a person has approved it. The publishing part has never run. There is no SBOM yet |
+| 19 | `.github/workflows` | Actions are pinned to commits, the workflows themselves are checked, and images and archives get a proof of origin. The image is built once, tested, scanned, and published unchanged after a person has approved it. Version 0.3.0 was the first to be published this way. There is no SBOM yet |
 
 **In addition for 0.2:**
 
@@ -176,6 +176,8 @@ Nobody can promise absolute security. These rules make sure that the known mista
 | One worker, one version | `test/container` | A second worker does not start, a replaced socket ends the first one, and the emergency stop works across versions |
 | Restrictions | `test/image` | `compose.yaml` and both templates contain exactly the fixed list |
 | The real image | `dev/check-image.ts` | Runs on GitHub only. Starts both containers in both ways and tries, from within the page, to reach the secret, the data and the socket. Also with everything mounted by mistake |
+
+Version 0.4 changes only the overview and opens nothing new without signing in, except for `theme.js`: a few lines that choose the colors before the page appears, also on the login page.
 
 The tests themselves are checked with `dev/prove-tests.ts`: it builds typical mistakes into the program and reports every one that no test notices.
 

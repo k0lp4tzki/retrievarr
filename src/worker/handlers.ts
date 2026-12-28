@@ -4,6 +4,7 @@ import {
   LIMITS,
   PAGE_SIZE,
   Refused,
+  VERSION,
   type Command,
   type ConnectionView,
   type InputOf,
@@ -13,7 +14,7 @@ import type { Log } from '../shared/log.ts';
 import type { Connections } from './connections.ts';
 import { findHints } from './hints.ts';
 import { isLocked } from './library.ts';
-import { compare, countReasons, dailyBudget, datesOf, isFresh } from './plan.ts';
+import { buildCalendar, compare, countReasons, dailyBudget, datesOf, isFresh } from './plan.ts';
 import type { Scanner } from './scanner.ts';
 import type { Searcher } from './searcher.ts';
 import type { WorkerStore } from './store.ts';
@@ -48,11 +49,11 @@ export function createHandlers({ store, connections, scanner, searcher, log }: P
   };
 
   type Summary = OutputOf<'overview'>['connections'][number];
-  const unknown = { appVersion: null, recycleBin: null, totals: null, plan: null };
+  const unknown = { appVersion: null, recycleBin: null, totals: null, plan: null, calendar: null, hints: 0 };
   /** Also when nothing else about an app can be worked out, the page has to show whether it is searched. */
   const base = (connection: ConnectionView) => ({ connection, search: searcher.view(connection.id), ...unknown });
 
-  const summary = (connection: ConnectionView): Summary => {
+  const summary = (connection: ConnectionView, starts: readonly number[]): Summary => {
     const library = scanner.library(connection.id);
     const scan = scanner.view(connection.id);
     if (!library) return { ...base(connection), scan };
@@ -61,7 +62,9 @@ export function createHandlers({ store, connections, scanner, searcher, log }: P
     const open = entries.filter((entry) => entry.reason);
     const upcoming = entries.filter((entry) => !entry.file && !entry.available).length;
     const locked = entries.filter(isLocked).length;
-    const { due, loading, waiting } = searcher.plan(connection.id);
+    const plan = searcher.plan(connection.id);
+    const { due, loading, waiting } = plan;
+    const [begin] = starts;
     return {
       ...base(connection),
       scan,
@@ -81,19 +84,24 @@ export function createHandlers({ store, connections, scanner, searcher, log }: P
         waiting: waiting.length,
         days: Math.ceil(due.length / dailyBudget(store.settings())),
         nextDue: waiting[0]?.due ?? null,
+        dueAgain: due.length > 0 ? null : searcher.dueAgain(connection.id, plan),
       },
+      calendar: begin === undefined ? null : buildCalendar(starts, store.broughtSince(connection.id, begin), store.searchTimes(connection.id, Date.now()), plan, store.settings(), Date.now()),
+      hints: evaluate(connection.id, () => findHints(connection.id, library).length, 0),
     };
   };
 
   return {
-    overview: () => ({
+    overview: ({ days = [] }) => ({
+      version: VERSION,
+      now: Date.now(),
       stopped: searcher.isStopped(),
       stopStored: searcher.isStopStored(),
       perHour: store.settings().perHour,
       perDay: store.settings().perDay,
       connections: connections.list().map((connection) => {
         const failed = { state: 'failed', error: 'unexpected_answer', checkedAt: null } as const;
-        return evaluate<Summary>(connection.id, () => summary(connection), { ...base(connection), scan: failed });
+        return evaluate<Summary>(connection.id, () => summary(connection, days), { ...base(connection), scan: failed });
       }),
     }),
 

@@ -2,7 +2,7 @@
 
 [← Start page](../README.md)
 
-This folder holds the complete prompt of each of the 136 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
+This folder holds the complete prompt of each of the 154 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
 
 - **The original words.** Only lines are wrapped. Replaced are paths, keys, the versions of the owner's apps, details about the real library and a few details about the computer, always visibly, for example as `<workspace>` or `<number>`.
 - **Language:** as the agents got them, mostly English. The documents were in German until December 26, 2026, so many prompts quote German text and [old file names](../docs/development.md#old-file-names).
@@ -222,8 +222,8 @@ Two reviewers, two second opinions: does the simulation now hide errors, and doe
 |---|---|--:|--:|--:|
 | [Review: The loosened check](round-15/01-review-the-loosened-check.md) | `high` | 42 min | 2 min | 71 |
 | [Review: A changed clock](round-15/02-review-a-changed-clock.md) | `high` | 19 min | 2 min | 23 |
-| [verify:clock](round-15/03-verify-clock.md) | `high` | 6 min | 1 min | 14 |
-| [verify:loosened](round-15/04-verify-loosened.md) | `high` | 10 min | 1 min | 20 |
+| [Second opinion: A changed clock](round-15/03-second-opinion-a-changed-clock.md) | `high` | 6 min | 1 min | 14 |
+| [Second opinion: The loosened check](round-15/04-second-opinion-the-loosened-ch.md) | `high` | 10 min | 1 min | 20 |
 
 ## Round 16: a larger correction that was withdrawn
 
@@ -233,7 +233,7 @@ Two reviewers looked at a new way to follow a changed clock. The owner ended the
 |---|---|--:|--:|--:|
 | [Review: Core](round-16/01-review-core.md) | `medium` | 5 min | 2 min | 15 |
 | [Review: Tests](round-16/02-review-tests.md) | `medium` | 6 min | 1 min | 11 |
-| [verify:core](round-16/03-verify-core.md) | `medium` | 1 min | 1 min | 5 |
+| [Second opinion: Core](round-16/03-second-opinion-core.md) | `medium` | 1 min | 1 min | 5 |
 
 ## Research: images, containers and publishing
 
@@ -266,9 +266,9 @@ Before a line of code is written, three critics look for errors in the design: s
 | [Review: Separation](design-containers/01-review-separation.md) | `medium` | 3 min | 2 min | 17 |
 | [Review: Operation](design-containers/02-review-operation.md) | `medium` | 3 min | 1 min | 26 |
 | [Review: Supply chain](design-containers/03-review-supply-chain.md) | `medium` | 3 min | 1 min | 25 |
-| [verify:supply](design-containers/04-verify-supply.md) | `medium` | 2 min | 1 min | 17 |
-| [verify:operation](design-containers/05-verify-operation.md) | `medium` | 2 min | 1 min | 14 |
-| [verify:separation](design-containers/06-verify-separation.md) | `medium` | 1 min | 1 min | 10 |
+| [Second opinion: Supply chain](design-containers/04-second-opinion-supply-chain.md) | `medium` | 2 min | 1 min | 17 |
+| [Second opinion: Operation](design-containers/05-second-opinion-operation.md) | `medium` | 2 min | 1 min | 14 |
+| [Second opinion: Separation](design-containers/06-second-opinion-separation.md) | `medium` | 1 min | 1 min | 10 |
 
 ## Round 17: version 0.3 with its containers
 
@@ -279,9 +279,9 @@ Three reviewers, three second opinions: the program in a container, whether it w
 | [Review: Program and checks](round-17/01-review-program-and-checks.md) | `medium` | 6 min | 2 min | 24 |
 | [Review: On real Docker](round-17/02-review-on-real-docker.md) | `medium` | 9 min | 3 min | 36 |
 | [Review: Workflows](round-17/03-review-workflows.md) | `medium` | 5 min | 2 min | 47 |
-| [verify:workflows](round-17/04-verify-workflows.md) | `medium` | 2 min | 1 min | 11 |
-| [verify:program](round-17/05-verify-program.md) | `medium` | 2 min | 1 min | 6 |
-| [verify:docker](round-17/06-verify-docker.md) | `medium` | 2 min | 1 min | 13 |
+| [Second opinion: Workflows](round-17/04-second-opinion-workflows.md) | `medium` | 2 min | 1 min | 11 |
+| [Second opinion: Program and checks](round-17/05-second-opinion-program-and-che.md) | `medium` | 2 min | 1 min | 6 |
+| [Second opinion: On real Docker](round-17/06-second-opinion-on-real-docker.md) | `medium` | 2 min | 1 min | 13 |
 
 ## Round 18: corrections from round 17
 
@@ -291,8 +291,47 @@ Two reviewers, two second opinions: the corrections, and the release with the do
 |---|---|--:|--:|--:|
 | [Review: Corrections](round-18/01-review-corrections.md) | `medium` | 4 min | 2 min | 28 |
 | [Review: Release and documents](round-18/02-review-release-and-documents.md) | `medium` | 4 min | 2 min | 35 |
-| [verify:corrections](round-18/03-verify-corrections.md) | `medium` | 1 min | 1 min | 3 |
-| [verify:release-docs](round-18/04-verify-release-docs.md) | `medium` | 1 min | 1 min | 8 |
+| [Second opinion: Corrections](round-18/03-second-opinion-corrections.md) | `medium` | 1 min | 1 min | 3 |
+| [Second opinion: Release and documents](round-18/04-second-opinion-release-and-doc.md) | `medium` | 1 min | 1 min | 8 |
+
+## Round 19: version 0.4 with its new overview
+
+Four reviewers, four second opinions: what the page says and when, the numbers behind it, look and wording, and the tests.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Page](round-19/01-review-page.md) | `xhigh` | 16:48 h | 4 min | 51 |
+| [Review: Figures from the worker](round-19/02-review-figures-from-the-worker.md) | `xhigh` | 16:45 h | 2 min | 32 |
+| [Review: Look and wording](round-19/03-review-look-and-wording.md) | `xhigh` | 16:42 h | 2 min | 42 |
+| [Review: Tests](round-19/04-review-tests.md) | `xhigh` | 17:09 h | 4 min | 54 |
+| [Second opinion: Look and wording](round-19/05-second-opinion-look-and-wordin.md) | `xhigh` | 4 min | 1 min | 25 |
+| [Second opinion: Figures from the worker](round-19/06-second-opinion-figures-from-th.md) | `xhigh` | 4 min | 1 min | 17 |
+| [Second opinion: Page](round-19/07-second-opinion-page.md) | `xhigh` | 7 min | 2 min | 22 |
+| [Second opinion: Tests](round-19/08-second-opinion-tests.md) | `xhigh` | 11 min | 1 min | 27 |
+
+## Round 20: corrections from round 19
+
+Three reviewers, three second opinions: page, worker and tests.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Page](round-20/01-review-page.md) | `xhigh` | 9 min | 4 min | 41 |
+| [Review: Worker](round-20/02-review-worker.md) | `xhigh` | 19 min | 4 min | 36 |
+| [Review: Tests](round-20/03-review-tests.md) | `xhigh` | 28 min | 3 min | 56 |
+| [Second opinion: Page](round-20/04-second-opinion-page.md) | `xhigh` | 4 min | 2 min | 15 |
+| [Second opinion: Worker](round-20/05-second-opinion-worker.md) | `xhigh` | 5 min | 1 min | 16 |
+| [Second opinion: Tests](round-20/06-second-opinion-tests.md) | `xhigh` | 11 min | 1 min | 33 |
+
+## Round 21: corrections from round 20
+
+Two reviewers, two second opinions: page and worker, each with its tests.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Page](round-21/01-review-page.md) | `xhigh` | 21 min | 4 min | 34 |
+| [Review: Worker](round-21/02-review-worker.md) | `xhigh` | 16 min | 3 min | 31 |
+| [Second opinion: Worker](round-21/03-second-opinion-worker.md) | `xhigh` | 3 min | 1 min | 9 |
+| [Second opinion: Page](round-21/04-second-opinion-page.md) | `xhigh` | 1:43 h | 1 min | 25 |
 
 ## Logo: four drafts and a verdict
 

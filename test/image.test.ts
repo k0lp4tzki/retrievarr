@@ -58,6 +58,9 @@ describe('the image', () => {
   test('has the version of the program everywhere', () => {
     expect(JSON.parse(read('package.json')).version).toBe(VERSION);
     for (const role of ROLES) expect(compose.services[role].image).toBe(`${IMAGE}:${VERSION}`);
+    // Whoever copies a command from there must not get an old one.
+    const named = [...read('README.md').matchAll(/retrievarr:(\d[\w.]*)/g)].map((found) => found[1]);
+    expect(new Set(named)).toEqual(new Set([VERSION]));
   });
 });
 

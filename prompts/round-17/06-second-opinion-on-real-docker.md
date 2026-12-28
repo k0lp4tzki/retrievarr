@@ -1,4 +1,4 @@
-# verify:docker
+# Second opinion: On real Docker
 
 [← All prompts](../README.md) · [Report](../../docs/reports/round-17.md)
 

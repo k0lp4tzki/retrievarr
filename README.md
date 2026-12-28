@@ -3,12 +3,12 @@
   <img alt="Retrievarr: has Radarr and Sonarr search again where they stopped long ago." src="docs/images/banner-light.svg" width="100%">
 </picture>
 
-**Version 0.3** · pre-release version · license [AGPL-3.0](LICENSE) · runs with [Bun](https://bun.sh), without further packages
+**Version 0.4** · pre-release version · license [AGPL-3.0](LICENSE) · runs with [Bun](https://bun.sh), without further packages
 
 Radarr and Sonarr search thoroughly for a title once and after that only watch for new releases. Older gaps stay open. Retrievarr finds them and has the apps search again: for everything that is missing, and for replacements of files that do not match your profile.
 
 > [!IMPORTANT]
-> This program was written by an AI (Claude Opus 5.6), on behalf of a human and according to their requirements. It was checked by tests and by other AI agents, **but not yet by an independent human**. Until then, it does not belong on the internet. So that you can judge for yourself, everything is open here: every test, every error found, every hour of work and every prompt for the 136 agents. Not published are the conversation with the main session, because it contains private details, and some working papers of the agents, such as the design of version 0.2. One helper that only looked something up in public help pages is not counted.
+> This program was written by an AI (Claude Opus 5.6), on behalf of a human and according to their requirements. It was checked by tests and by other AI agents, **but not yet by an independent human**. Until then, it does not belong on the internet. So that you can judge for yourself, everything is open here: every test, every error found, every hour of work and every prompt for the 154 agents. Not published are the conversation with the main session, because it contains private details, and some working papers of the agents, such as the design of version 0.2. One helper that only looked something up in public help pages is not counted.
 
 ## What it does
 
@@ -24,20 +24,20 @@ Radarr and Sonarr search thoroughly for a title once and after that only watch f
 
 ## What it looks like
 
-<img src="docs/images/overview.jpg" alt="The overview of the demo: what is being searched, how many movies are not on target yet, and why. On the left, the emergency stop." width="900">
+<img src="docs/images/overview.jpg" alt="The overview of the demo: the movie being searched right now, how much of the limits is used, a calendar of the last and the next 14 days, and how much of the library is on target. On the left, the emergency stop." width="900">
 
-*The overview of the demo, with invented movies.* The page speaks English and German, depending on your browser.
+*The overview of the demo, with invented movies.* The page speaks English and German, depending on your browser, and comes in light and dark.
 
 ## At a glance
 
 | Topic | State |
 |---|---|
-| **Automatic tests** | 494, of which 491 passed, 0 failed and 3 cannot run on Windows. On Linux, all 494 of the last upload passed [on GitHub](docs/ci.md#the-first-run-of-the-image) · [Overview](docs/tests.md) |
-| **Mutation tests** | 465 of 465 mistakes built in on purpose were noticed · [List](docs/mutation-tests.md) |
-| **Review by AI agents** | 18 rounds with 100 agents, 371 findings, of which 357 were justified · [Review rounds](docs/review-rounds.md) |
-| **Security** | 18 of the 20 single Huntarr findings dealt with, 2 partly · [Security review](docs/security-review.md) |
-| **Working time of the AI** | 14:43 h main session and 25:38 h agents · [Development](docs/development.md) |
-| **Size** | 8,684 lines of program, 9,159 lines of tests, no runtime dependencies |
+| **Automatic tests** | 534, of which 531 passed, 0 failed and 3 cannot run on Windows. On Linux, all 494 of the last upload passed [on GitHub](docs/ci.md#the-first-run-of-the-image) · [Overview](docs/tests.md) |
+| **Mutation tests** | 542 of 542 mistakes built in on purpose were noticed · [List](docs/mutation-tests.md) |
+| **Review by AI agents** | 21 rounds with 118 agents, 414 findings, of which 400 were justified · [Review rounds](docs/review-rounds.md) |
+| **Security** | 19 of the 20 single Huntarr findings dealt with, 1 partly · [Security review](docs/security-review.md) |
+| **Working time of the AI** | 21:28 h main session and 97:06 h agents · [Development](docs/development.md) |
+| **Size** | 9,521 lines of program, 10,032 lines of tests, no runtime dependencies |
 
 ## Trying it out
 
@@ -53,7 +53,7 @@ With your own apps, use `bun run start`. Radarr 5.10.4 or later and Sonarr 4.0.1
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-growth-dark.svg">
-  <img alt="The number of tests grew from 127 to 494." src="docs/images/test-growth-light.svg" width="100%">
+  <img alt="The number of tests grew from 127 to 534." src="docs/images/test-growth-light.svg" width="100%">
 </picture>
 
 New tests came with every new feature and with errors that were found. In addition, the [mutation tests](docs/mutation-tests.md) check the tests themselves: they build in typical mistakes and report each one that no test notices. On GitHub, [automatic checks](docs/ci.md) run for every pull request, and nothing is merged until all of them have passed.
@@ -62,10 +62,10 @@ New tests came with every new feature and with errors that were found. In additi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 27, 11:27: main session and agents." src="docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 28, 14:31: main session and agents." src="docs/images/timeline-light.svg" width="100%">
 </picture>
 
-Not a single prompt, and not one afternoon: 37:53 h lie between the first concept and this state, and the AI worked during 18:58 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
+Not a single prompt, and not one afternoon: 64:57 h lie between the first concept and this state, and the AI worked during 45:35 h of them. Model, reasoning level, thinking time and tokens of every agent are under [Development](docs/development.md), their prompts word for word under [Prompts](prompts/README.md).
 
 ## What is still missing
 
@@ -89,7 +89,7 @@ Not a single prompt, and not one afternoon: 37:53 h lie between the first concep
 | [Mutation tests](docs/mutation-tests.md) | The test of the tests |
 | [Review rounds](docs/review-rounds.md) | All findings of the agents, with complete reports |
 | [Development](docs/development.md) | Course, runtimes, model and reasoning |
-| [Prompts](prompts/README.md) | The prompts of all 136 agents |
+| [Prompts](prompts/README.md) | The prompts of all 154 agents |
 | [CI/CD](docs/ci.md) | What is checked for every pull request |
 | [Reporting a vulnerability](SECURITY.md) | Privately please, not as an issue |
 

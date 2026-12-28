@@ -1,4 +1,4 @@
-# verify:separation
+# Second opinion: Separation
 
 [← All prompts](../README.md) · [Report](../../docs/reports/design-containers.md)
 

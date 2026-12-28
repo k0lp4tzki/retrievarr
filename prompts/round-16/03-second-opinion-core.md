@@ -1,4 +1,4 @@
-# verify:core
+# Second opinion: Core
 
 [← All prompts](../README.md) · [Report](../../docs/reports/round-16.md)
 

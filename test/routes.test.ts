@@ -8,6 +8,7 @@ const OPEN = [
   'GET /login',
   'GET /login.js',
   'GET /shared.js',
+  'GET /theme.js',
   'GET /style.css',
   'GET /logo.svg',
   'POST /api/login',
@@ -55,7 +56,7 @@ describe('without a login', () => {
 
   test('the cookie alone only opens the files of the page, which are the same for everyone', async () => {
     const holder = Object.assign(new Browser(app), { cookie: browser.cookie });
-    const files = { '/': 'app.html', '/app.js': 'app.js', '/words.js': 'words.js' };
+    const files = { '/': 'app.html', '/app.js': 'app.js', '/words.js': 'words.js', '/charts.js': 'charts.js' };
     expect(app.routes.filter((route) => route.access === 'page').map((route) => route.path)).toEqual(Object.keys(files));
     for (const [path, file] of Object.entries(files)) {
       const { status, text } = await holder.send('GET', path);

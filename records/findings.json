@@ -3337,5 +3337,392 @@
   "severity": "low",
   "severityAfterSecondOpinion": "low",
   "justified": true
+ },
+ {
+  "round": "19",
+  "area": "page",
+  "no": 1,
+  "title": "While waiting for the next search, the whole page is built again at almost every look (every 10 seconds)",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "page",
+  "no": 2,
+  "title": "The countdown runs towards a search that does not come, or names one in days although one is due now",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "page",
+  "no": 3,
+  "title": "The countdown ignores new releases that become due earlier, and the overview no longer mentions them",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "page",
+  "no": 4,
+  "title": "Whoever has the focus on a link in the card is thrown to the heading as soon as its number changes",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "page",
+  "no": 5,
+  "title": "An error of the switch stays beside it, even after switching has worked",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "page",
+  "no": 6,
+  "title": "With a clock that is wrong on the server or the device, the countdown is wrong by the same amount",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "page",
+  "no": 7,
+  "title": "The ring is almost full from the start if this connection has not searched anything yet but the limits are used up",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "server",
+  "no": 1,
+  "title": "The calendar plans more for today than the limits allow, because it leaves out searches that count for the limits",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "server",
+  "no": 2,
+  "title": "With vanished files the calendar still shows a normal plan, although nothing will be searched",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "server",
+  "no": 3,
+  "title": "An overview that stays open during the update from 0.3 shows only an error until someone reloads it",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "server",
+  "no": 4,
+  "title": "README and CONCEPT.md still describe the old 0.4 and the image name 0.3.0",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 1,
+  "title": "Between 801 and about 960 px the two columns squeeze the limit boxes to nothing and break titles inside words",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 2,
+  "title": "\"in 14 Tagen\" / \"in 14 days\" means the past in the caption and the future on the axis of the same picture",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 3,
+  "title": "On a phone nothing on the overview shows any more that there are hints",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 4,
+  "title": "With a Windows contrast theme, the chosen appearance and the empty part of the 24-hour bar disappear",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 5,
+  "title": "The planned half of the calendar is very faint, most of all in the dry run",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 6,
+  "title": "The numbers of a single day can only be reached by pointing, not by keyboard or screen reader",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 7,
+  "title": "\"5 T 3 Std 19 Min\" is hard to read in German and breaks between number and unit",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 8,
+  "title": "English times on another day have a leading zero: \"08:05 AM\" beside \"8:05 AM\"",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "look",
+  "no": 9,
+  "title": "Three new short texts are not quite right",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "tests",
+  "no": 1,
+  "title": "No test notices if the calendar never shows a single search that was really done",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "tests",
+  "no": 2,
+  "title": "The new switch: neither its lock without a result nor that it can always be switched off is tested",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "tests",
+  "no": 3,
+  "title": "The written-out notice about the emergency stop can vanish from the overview without any test failing",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "tests",
+  "no": 4,
+  "title": "The test browser answers every matchMedia question alike, so a wrong question in theme.js stays hidden",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "tests",
+  "no": 5,
+  "title": "No test opens the overview across midnight",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "19",
+  "area": "tests",
+  "no": 6,
+  "title": "What the ring and the colour of the card say, and the check time in the header, is only tested for the countdown or not at all",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "page",
+  "no": 1,
+  "title": "A page opened in the middle of an update never loads itself again and keeps running the old scripts",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "page",
+  "no": 2,
+  "title": "The reload after an update throws away the error beside the switch, and does not wait for an emergency stop that is under way",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "page",
+  "no": 3,
+  "title": "For Sonarr, the countdown to nextFresh can run towards a search that does not come, and then jumps by days",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "page",
+  "no": 4,
+  "title": "With a wrong clock in the device, the countdown and the time below it now contradict each other",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "page",
+  "no": 5,
+  "title": "One slow answer moves the countdown by half of the time it took, although both clocks are right",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "worker",
+  "no": 1,
+  "title": "nextFresh is too early for Sonarr when the new episode joins a season that still waits for another episode",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "worker",
+  "no": 2,
+  "title": "An error in #nextDate ends the whole worker, because it is thrown outside of the try block",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "worker",
+  "no": 3,
+  "title": "A release date at the end of the range makes the whole overview fail, and with it the page on which the connection could be removed",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "tests",
+  "no": 1,
+  "title": "New searcher test fails by chance when the file needs more than 60 seconds to reach it",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "tests",
+  "no": 2,
+  "title": "No test notices if the overview command stops passing on the counted searches or nextFresh",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "tests",
+  "no": 3,
+  "title": "Most places that use the clock of the server can be lost unnoticed",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "tests",
+  "no": 4,
+  "title": "Nothing tests that an update does not throw someone out of a long list",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "20",
+  "area": "tests",
+  "no": 5,
+  "title": "Three tests in states.test.ts fail right before midnight or on days when the clocks change",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "21",
+  "area": "page",
+  "no": 1,
+  "title": "After a click that failed during the update, a page that cannot show the new answers stays broken and never loads itself again",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "21",
+  "area": "page",
+  "no": 2,
+  "title": "The test \"the time that is left counts down by itself\" fails by chance",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "21",
+  "area": "page",
+  "no": 3,
+  "title": "Past times of day still follow the clock of the server, so one card now mixes two clocks",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "21",
+  "area": "worker",
+  "no": 1,
+  "title": "dueAgain reads the clock a second time after the plan, so a new release whose turn comes in between is missed once",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
  }
 ]

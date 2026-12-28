@@ -128,7 +128,7 @@ export async function call(name, input = {}) {
 
 /**
  * A command for the worker, with checked types.
- * @type {<C extends Command>(command: C, ...input: {} extends InputOf<C> ? [] : [InputOf<C>]) => Promise<OutputOf<C>>}
+ * @type {<C extends Command>(command: C, ...input: {} extends InputOf<C> ? [input?: InputOf<C>] : [InputOf<C>]) => Promise<OutputOf<C>>}
  */
 export const run = (command, ...input) => call(command, input[0]);
 

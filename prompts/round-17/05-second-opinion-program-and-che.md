@@ -1,4 +1,4 @@
-# verify:program
+# Second opinion: Program and checks
 
 [← All prompts](../README.md) · [Report](../../docs/reports/round-17.md)
 

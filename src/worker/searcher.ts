@@ -20,7 +20,7 @@ import {
 } from './condition.ts';
 import type { Connections } from './connections.ts';
 import { date, readAgain, type Library } from './library.ts';
-import { buildPlan, nextAttempt, nextSlot, spend, usedBudget, type Memory, type Plan, type Search } from './plan.ts';
+import { buildPlan, dueAgain, nextAttempt, nextSlot, spend, usedBudget, type Memory, type Plan, type Search } from './plan.ts';
 import type { Scanner } from './scanner.ts';
 import type { StoredSearch, WorkerStore } from './store.ts';
 
@@ -32,6 +32,8 @@ const GB = 2 ** 30;
 const EVERY = 15_000;
 /** So long nothing is tried when an app cannot take a search, or when nothing is due. */
 const REST = 10 * MINUTE;
+/** Milliseconds by which the two clocks of a computer may drift apart before it is worth to show another time. */
+const SAME = 2000;
 /** Longer than any search. An app that was set up anew never says that it is over. */
 const LONGEST_SEARCH = 6 * HOUR;
 /** The library is read every six hours. After a day without that, something is wrong. */
@@ -42,8 +44,6 @@ const MAX_TRIES = 5;
 const MAX_LOST = 20;
 /** The apps notice a missing disk one title after the other, so a check can fall right into the middle of it. */
 const LOST_WITHIN = DAY;
-/** So long the page looks back to say what the searches have brought. */
-const LATELY = 30 * DAY;
 
 interface Folders {
   readonly at: number;
@@ -89,6 +89,8 @@ export class Searcher {
   readonly #lanes = new Map<string, Lane>();
   /** When searches went out, on a clock that nobody can set. The dates on disk come from one that can jump. */
   readonly #sent = new Map<string, readonly number[]>();
+  /** By how much the two clocks are apart, for the page only. */
+  #apart = Number.NaN;
   /** Also kept here, so that the stop works even if it cannot be written to the disk. */
   #stopped: boolean;
   #stopIsStored: boolean;
@@ -185,9 +187,17 @@ export class Searcher {
   plan(id: string, skip?: (search: Search) => boolean): Plan {
     const { store, scanner } = this.parts;
     const library = scanner.library(id);
-    if (!library) return { due: [], skipped: [], loading: [], waiting: [] };
+    if (!library) return { at: this.now(), due: [], skipped: [], loading: [], waiting: [] };
     const more = { credit: store.credit(id), ...(skip ? { skip } : {}) };
     return buildPlan(library, store.settings(), this.now(), { ...this.memory(id), ...more });
+  }
+
+  /** When something is due again, if nothing changes until then. The page counts down to it. */
+  dueAgain(id: string, plan = this.plan(id)): number | null {
+    const { store, scanner } = this.parts;
+    const library = scanner.library(id);
+    // Not a moment later than the plan, or what gets its turn in between would be missing in both.
+    return library && dueAgain(library, store.settings(), plan.at, this.memory(id), plan);
   }
 
   /** What is known about earlier searches, to work out when an item is due again. */
@@ -202,7 +212,7 @@ export class Searcher {
     const active = store.isActive(id);
     const running = store.running(id);
     const rest = this.#rest(id);
-    const slot = this.#slot(id);
+    const slot = this.#shownSlot(id);
     const isOff = !active || this.isStopped();
     const state = running ? 'searching' : isOff ? 'off' : !rest ? 'waiting' : rest.pause ? 'paused' : 'idle';
     return {
@@ -214,7 +224,7 @@ export class Searcher {
       skipped: isOff ? null : (this.#lanes.get(id)?.skipped ?? null),
       lost: store.lost(id),
       used: usedBudget(store.searchTimes(id, now), now),
-      lately: store.broughtSince(id, now - LATELY),
+      last: store.lastSearch(id),
     };
   }
 
@@ -225,6 +235,18 @@ export class Searcher {
     const [now, elapsed] = [this.now(), this.elapsed()];
     const wait = nextSlot(this.#sent.get(id) ?? [], settings, elapsed) - elapsed;
     return Math.max(nextSlot(store.searchTimes(id, now), settings, now), now + wait);
+  }
+
+  /**
+   * The same for the page. The two clocks are read one after the other, and one of them is coarse, so the date
+   * would move by some milliseconds with every look, and the page would take that for something new.
+   */
+  #shownSlot(id: string): number {
+    const { store } = this.parts;
+    const settings = store.settings();
+    const [now, elapsed] = [this.now(), this.elapsed()];
+    if (!(Math.abs(now - elapsed - this.#apart) < SAME)) this.#apart = now - elapsed;
+    return Math.max(nextSlot(store.searchTimes(id, now), settings, now), nextSlot(this.#sent.get(id) ?? [], settings, elapsed) + this.#apart);
   }
 
   #lane(id: string): Lane {
@@ -253,10 +275,13 @@ export class Searcher {
     lane.woken = false;
     const { checkedAt } = this.parts.scanner.view(id);
     let result: Result;
+    let next = Infinity;
     try {
       this.parts.store.noticeFuture(this.now());
       this.#examine(id, lane);
       result = await this.#next(id, lane, step.signal);
+      // Still in here, because another program may lock the data at any moment.
+      if (result === 'nothing due') next = this.dueAgain(id) ?? Infinity;
     } catch (error) {
       if (error instanceof ArrError) result = pauseFor('no_answer', { error: error.code });
       else {
@@ -268,7 +293,7 @@ export class Searcher {
     lane.step = null;
     if (!result || step.signal.aborted || lane.woken) return;
     const pause = result === 'nothing due' ? null : result;
-    lane.rest = { until: this.now() + REST, pause, checkedAt };
+    lane.rest = { until: Math.min(this.now() + REST, next), pause, checkedAt };
     if (pause && pause.code !== lane.logged) this.parts.log('search_paused', { connection: id, ...pause });
     lane.logged = pause?.code ?? null;
   }
