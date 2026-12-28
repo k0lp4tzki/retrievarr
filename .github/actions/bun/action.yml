@@ -1,30 +1,59 @@
 name: Bun
-description: Installs Bun and the two development packages, both in exactly the recorded versions.
+description: Installs the Bun that the Dockerfile names, and the two development packages in exactly the recorded versions.
+inputs:
+  compare-with-image:
+    description: Whether the file has to be the one in the official image of Bun, from which ours gets it
+    default: 'false'
 
 runs:
   using: composite
   steps:
-    # Not with the usual action, because that one compares no checksum. Bun runs every single check.
-    # For another version, change all three values. The checksums are in SHASUMS256.txt of its release.
+    # The version stands in one place only: the first FROM of the Dockerfile. If Dependabot suggests another one there,
+    # everything is checked with it. Not with the usual action, because that one checks no signature.
     - name: Get Bun
+      env:
+        COMPARE: ${{ inputs.compare-with-image }}
       shell: bash
       run: | # zizmor: ignore[github-env] the path is made of fixed names, nothing from a pull request gets in
+        pattern='^FROM oven/bun:([0-9]+\.[0-9]+\.[0-9]+)-distroless@sha256:[0-9a-f]{64} AS bun$'
+        from=$(tr -d '\r' < Dockerfile | grep '^FROM oven/bun' || true)
+        [[ "$from" =~ $pattern ]] || { echo "::error::The Dockerfile does not name one fixed Bun"; exit 1; }
+        version=${BASH_REMATCH[1]}
         case "$RUNNER_OS" in
-          Linux) name=bun-linux-x64 sha256=$LINUX ;;
-          Windows) name=bun-windows-x64 sha256=$WINDOWS ;;
-          *) echo "No checksum for $RUNNER_OS" && exit 1 ;;
+          # The build that the makers of Bun put into their image.
+          Linux) name=bun-linux-x64-baseline program=bun ;;
+          Windows) name=bun-windows-x64 program=bun.exe ;;
+          *) echo "::error::No Bun for $RUNNER_OS" && exit 1 ;;
         esac
-        cd "$RUNNER_TEMP"
-        curl --fail --location --silent --show-error --output bun.zip \
-          "https://github.com/oven-sh/bun/releases/download/bun-v$VERSION/$name.zip"
-        echo "$sha256  bun.zip" | sha256sum --check --strict
+        folder="$RUNNER_TEMP/bun"
+        mkdir "$folder"
+        # The key of the makers of Bun, as in their own Dockerfile: F3DCC08A8572C0749B3E18888EAB4D40A7B22B59.
+        # If they take a new one, this fails until oven.asc is replaced, and what test/image.test.ts knows about it.
+        gpg --batch --dearmor < .github/actions/bun/oven.asc > "$folder/oven.gpg"
+        cd "$folder"
+        for file in SHASUMS256.txt.asc "$name.zip"; do
+          curl --fail --location --silent --show-error --retry 3 --remote-name \
+            "https://github.com/oven-sh/bun/releases/download/bun-v$version/$file"
+        done
+        # Only what is signed gets into signed.txt, not what somebody wrote around it.
+        gpgv --keyring ./oven.gpg --output signed.txt SHASUMS256.txt.asc
+        grep "  $name\.zip$" signed.txt | sha256sum --check --strict
         # The Bash on Windows computers of GitHub does not always bring unzip along. The tar of Windows can do it.
-        if [ "$RUNNER_OS" = Windows ]; then "$SYSTEMROOT/System32/tar.exe" -xf bun.zip; else unzip -q bun.zip; fi
-        echo "$RUNNER_TEMP/$name" >> "$GITHUB_PATH"
-      env:
-        VERSION: 1.4.5
-        LINUX: 94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb
-        WINDOWS: 815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30
+        if [ "$RUNNER_OS" = Windows ]; then "$SYSTEMROOT/System32/tar.exe" -xf "$name.zip"; else unzip -q "$name.zip"; fi
+        mv "$name/$program" .
+        # Our image gets its Bun from the official one. Both files have to be the same, and that has to be settled before
+        # one of them runs for the first time, because a foreign Bun could change everything that comes after it.
+        if [ "$COMPARE" = true ]; then
+          image=${from#FROM }
+          docker create --name official-bun "${image% AS bun}"
+          docker cp --follow-link official-bun:/usr/local/bin/bun from-image
+          docker rm official-bun
+          cmp "$program" from-image
+        fi
+        # A signature does not say for which version it is. And only the revision tells a preview of a version from it.
+        found=$("$folder/bun" --revision)
+        [ "${found%+*}" = "$version" ] || { echo "::error::This is Bun $found, not $version"; exit 1; }
+        echo "$folder" >> "$GITHUB_PATH"
     # Fails if package.json and bun.lock do not fit together.
     - name: Get the development packages
       shell: bash

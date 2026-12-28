@@ -2,7 +2,7 @@
 
 [← Start page](../README.md)
 
-This folder holds the complete prompt of each of the 154 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
+This folder holds the complete prompt of each of the 164 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
 
 - **The original words.** Only lines are wrapped. Replaced are paths, keys, the versions of the owner's apps, details about the real library and a few details about the computer, always visibly, for example as `<workspace>` or `<number>`.
 - **Language:** as the agents got them, mostly English. The documents were in German until December 26, 2026, so many prompts quote German text and [old file names](../docs/development.md#old-file-names).
@@ -332,6 +332,30 @@ Two reviewers, two second opinions: page and worker, each with its tests.
 | [Review: Worker](round-21/02-review-worker.md) | `xhigh` | 16 min | 3 min | 31 |
 | [Second opinion: Worker](round-21/03-second-opinion-worker.md) | `xhigh` | 3 min | 1 min | 9 |
 | [Second opinion: Page](round-21/04-second-opinion-page.md) | `xhigh` | 1:43 h | 1 min | 25 |
+
+## Round 22: one place for the version of Bun
+
+Three reviewers, three second opinions: protection against an exchanged Bun, Linux and Windows on GitHub, and the tests with the texts.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Supply chain](round-22/01-review-supply-chain.md) | `xhigh` | 6 min | 3 min | 24 |
+| [Review: Linux and Windows](round-22/02-review-linux-and-windows.md) | `xhigh` | 8 min | 2 min | 34 |
+| [Review: Tests and texts](round-22/03-review-tests-and-texts.md) | `xhigh` | 8 min | 2 min | 29 |
+| [Second opinion: Supply chain](round-22/04-second-opinion-supply-chain.md) | `xhigh` | 2 min | 1 min | 11 |
+| [Second opinion: Linux and Windows](round-22/05-second-opinion-linux-and-windo.md) | `xhigh` | 4 min | 1 min | 18 |
+| [Second opinion: Tests and texts](round-22/06-second-opinion-tests-and-texts.md) | `xhigh` | 3 min | 1 min | 16 |
+
+## Round 23: corrections from round 22
+
+Two reviewers, two second opinions: the step that was built anew with its comparison with the image, and the tests with the goal.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Step and image](round-23/01-review-step-and-image.md) | `xhigh` | 7 min | 4 min | 26 |
+| [Review: Tests and goal](round-23/02-review-tests-and-goal.md) | `xhigh` | 7 min | 3 min | 29 |
+| [Second opinion: Step and image](round-23/03-second-opinion-step-and-image.md) | `xhigh` | 3 min | 1 min | 15 |
+| [Second opinion: Tests and goal](round-23/04-second-opinion-tests-and-goal.md) | `xhigh` | 6 min | 2 min | 29 |
 
 ## Logo: four drafts and a verdict
 

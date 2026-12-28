@@ -140,6 +140,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/bun
+        with:
+          compare-with-image: true
       - name: Build
         run: docker build --pull --provenance=false --sbom=false --tag "ghcr.io/k0lp4tzki/retrievarr:$(jq --raw-output .version package.json)" .
       - name: Start it as users do, and attack it

@@ -1,5 +1,6 @@
 # One image for both containers. The first word after its name says which one it is: web or worker.
-# Bun only, without a shell and without a package manager. The version has to be the one in .github/actions/bun.
+# Bun only, without a shell and without a package manager. This is the only place that names its version, and the
+# checks read it here.
 # The image of Bun stands on the second one, but is not renewed when the libraries of the system are corrected.
 # So only Bun itself comes from there.
 FROM oven/bun:1.4.5-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a AS bun

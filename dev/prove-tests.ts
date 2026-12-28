@@ -35,6 +35,7 @@ const COMMANDS = 'src/worker/handlers.ts';
 const PAGE = 'src/web/public/app.js';
 const SHARED = 'src/web/public/shared.js';
 const WORDS = 'src/web/public/words.js';
+const BUN = '.github/actions/bun/action.yml';
 const BOX = 'src/container.ts';
 const SOCKET = 'src/worker/server.ts';
 const CLIENT = 'src/web/worker-client.ts';
@@ -599,8 +600,29 @@ const MISTAKES: Mistake[] = [
   m('a worker that nobody can stop any more goes on', 'container: if it happens all the same', SOCKET, '        leave();\n', ''),
   m('a system that says nothing ends the worker', 'container: if it happens all the same', SOCKET, 'if (own === null || found === null || found === own) return;', 'if (found === own) return;'),
   // The image
-  m('the image is built on any Bun', 'image: is built on a fixed Bun', 'Dockerfile', '-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a', '-distroless'),
-  m('the image keeps the old libraries of the system', 'image: is built on a fixed Bun', 'Dockerfile', 'FROM gcr.io/distroless/base-nossl-debian13@sha256:aab9cf53da97798026be648b5437aedac7ea65ef03cdc43b2a5f362e07f4f603', 'FROM bun'),
+  // Without the checksums from the Dockerfile: Dependabot changes them there, but not here.
+  m('the image is built on any Bun', 'image: is built from fixed parts', 'Dockerfile', '-distroless@sha256:', '-distroless AS bun\n#'),
+  m('the image keeps the old libraries of the system', 'image: is built from fixed parts', 'Dockerfile', 'FROM gcr.io/distroless/base-nossl-debian13@sha256:', 'FROM bun\n#'),
+  m('the version of Bun stands in a second place', 'image: and all checks use the same Bun', BUN, 'version=${BASH_REMATCH[1]}', 'version=1.4.5'),
+  m('any Bun fits the Dockerfile', 'image: and all checks use the same Bun', BUN, '-distroless@sha256:[0-9a-f]{64} AS', '-distroless.* AS'),
+  m('nobody looks who signed the checksum of Bun', 'image: and all checks use the same Bun', BUN, 'gpgv --keyring ./oven.gpg --output signed.txt SHASUMS256.txt.asc', 'cp SHASUMS256.txt.asc signed.txt'),
+  m('a wrong signature of Bun is no reason to stop', 'image: and all checks use the same Bun', BUN, 'signed.txt SHASUMS256.txt.asc\n', 'signed.txt SHASUMS256.txt.asc || true\n'),
+  m('the step that gets Bun goes on after an error', 'image: and all checks use the same Bun', BUN, "      shell: bash\n      run: | #", "      shell: bash {0}\n      run: | #"),
+  m('the checksum of Bun is not compared', 'image: and all checks use the same Bun', BUN, ' | sha256sum --check --strict', ''),
+  m('Bun is loaded again after it was checked', 'image: and all checks use the same Bun', BUN, '        mv "$name/$program" .\n', '        curl --location --output "$name/$program" https://example.org\n        mv "$name/$program" .\n'),
+  m('an older Bun passes as a new one', 'image: and all checks use the same Bun', BUN, 'found=$("$folder/bun" --revision)', 'found=$version'),
+  m('a preview of Bun passes as the finished version', 'image: and all checks use the same Bun', BUN, '"$folder/bun" --revision', '"$folder/bun" --version'),
+  m('nobody compares Bun with the one in its image', 'image: and all checks use the same Bun', BUN, '          cmp "$program" from-image\n', ''),
+  m('a link in the image of Bun leads to the file it is compared with', 'image: and all checks use the same Bun', BUN, 'docker cp --follow-link ', 'docker cp '),
+  m('Bun runs before it was compared with the one in its image', 'image: and all checks use the same Bun', BUN, '        if [ "$COMPARE" = true ]; then\n', '        "$folder/bun" --revision\n        if [ "$COMPARE" = true ]; then\n'),
+  m('the image is built without that comparison', 'image: is only built after its Bun', '.github/workflows/checks.yml', 'compare-with-image: true', 'compare-with-image: false'),
+  m('the image is checked with a Bun that nobody has checked', 'image: is only built after its Bun', '.github/workflows/checks.yml', '      - uses: ./.github/actions/bun\n        with:\n          compare-with-image: true\n', '      - uses: oven-sh/setup-bun@v2\n'),
+  m('the step that gets Bun is told to go on after an error', 'image: and all checks use the same Bun', BUN, '        mkdir "$folder"\n', '        mkdir "$folder"\n        set -u +e\n'),
+  m('a further step replaces the Bun that was checked', 'image: and all checks use the same Bun', BUN, '    # Fails if package.json', '    - shell: bash\n      run: curl --location --output "$RUNNER_TEMP/bun/bun" https://example.org\n    # Fails if package.json'),
+  m('a foreign program builds the image', 'image: is built from fixed parts', 'Dockerfile', '# One image for both containers.', '# syntax=example.org/build\n# One image for both containers.'),
+  m('the image contains a second Bun that is found first', 'image: is built from fixed parts', 'Dockerfile', '\nWORKDIR /app\n', '\nCOPY --chown=0:0 --chmod=755 src/bun /usr/local/sbin/bun\nWORKDIR /app\n'),
+  m('the key of the makers of Bun is exchanged', 'image: knows the makers of Bun', '.github/actions/bun/oven.asc', 'mDMEY9GQFhYJKwYBBAHaRw8BAQdAkppA', 'mDMEY9GQFhYJKwYBBAHaRw8BAQdAkppB'),
+  m('a second key counts as well', 'image: knows the makers of Bun', '.github/actions/bun/oven.asc', '-----END PGP PUBLIC KEY BLOCK-----', '-----END PGP PUBLIC KEY BLOCK-----\n-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nAAAA\n-----END PGP PUBLIC KEY BLOCK-----'),
   m('the image contains whatever lies around', 'image: contains only the program', '.dockerignore', '\n*\n', '\n'),
   m('the image starts as root', 'image: contains only the program', 'Dockerfile', '\nUSER 47381:47380', ''),
   m('everyone can open the volume of the secret', 'image: prepares the two volumes', 'Dockerfile', "['/secret', 0o700]", "['/secret', 0o755]"),

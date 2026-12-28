@@ -70,7 +70,19 @@ After that, everything passed: [run of December 27, 2026](https://github.com/k0l
 
 ## The first run of version 0.4
 
-The image, the mutation tests, the long-term simulation and all but one of the tests passed: [run of December 28, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52308307096). A new test compares the version in the guide with the one of the program. It looked for it on the wrong page, because the tests at home had run in the folder of the development, where the guide has another name, and not in the finished repository. Now they run there, too, before every upload. The static analysis also reported a line in a test, which only looks for an address in the source code. It is written in another way now.
+The image, the mutation tests, the long-term simulation and all but one of the tests passed: [run of December 28, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52308307096). A new test compares the version in the guide with the one of the program. It looked for it on the wrong page, because the tests at home had run in the folder of the development, where the guide has another name, and not in the finished repository. Now they run there, too, before every upload. The static analysis also reported a line in a test, which only looks for an address in the source code. It is written in another way now. With both corrections, everything passed: [run of December 28, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52309807174), and so did [the release](https://github.com/k0lp4tzki/retrievarr/actions/runs/52310901770).
+
+## One place for the version of Bun
+
+Dependabot suggested Bun 1.5.0 for the image, and [its pull request](https://github.com/k0lp4tzki/retrievarr/pull/5) could only fail, whether the new version works or not. It changes the `Dockerfile`, but the version or its checksum also stood in the step that gets Bun for the checks and in the list of the mutation tests. Now only the `Dockerfile` names it.
+
+The checks read the version there and load that Bun from its release page, together with a list of checksums that the makers of Bun have signed. The key for this signature is part of this repository. An older version or a preview that somebody passes off as the right one is refused.
+
+The image gets its Bun from the official image of Bun, which the `Dockerfile` holds by its checksum. Before ours is built, that file is compared byte for byte with the signed one, and neither of them has run by then, because a foreign Bun could change everything that comes after it. The earlier check only asked the finished image for its version, and an exchanged Bun could have given any answer.
+
+In one respect the old way was stricter, because the checksums for the checks were written down here. Somebody who has stolen the key of the makers of Bun could now exchange a version that is already in use here and sign it again. The job that builds the image would notice that, but the others would run the foreign Bun. Nothing that they produce is published. If somebody like that releases a new version and an official image that fits it, no comparison here helps.
+
+[How this was tried out](tests.md#checks-by-hand).
 
 The "Actions" tab shows what has run since then.
 
@@ -87,7 +99,7 @@ The "Actions" tab shows what has run since then.
 
 ### The image
 
-The image is built once. Then `dev/check-image.ts` starts both containers, first with `compose.yaml`, then with the options from the templates for Unraid, and checks among other things:
+The image is built once, after its Bun was [compared with the signed one](#one-place-for-the-version-of-bun). Then `dev/check-image.ts` starts both containers, first with `compose.yaml`, then with the options from the templates for Unraid, and checks among other things:
 
 - Has Docker really applied every restriction, from the user to the read-only file system?
 - Does everything work: creating the account, connecting a stand-in Radarr, searching, the emergency stop, a restart, the reset of the login?
@@ -166,12 +178,12 @@ gh attestation verify oci://ghcr.io/k0lp4tzki/retrievarr:0.4.0 --repo k0lp4tzki/
 | When | What |
 |---|---|
 | Every day | The same checks once more, because vulnerabilities become known without any change to the code. If something fails, GitHub sends an e-mail. If nothing happens in the repository for 60 days, GitHub switches this check off. It can be switched on again under "Actions". |
-| Every week | Dependabot suggests new versions, no earlier than seven days after they appear. These pull requests have to pass, too. This covers the actions, the development packages and Bun in the image. The other Bun, Gitleaks, Actionlint and Grype are fixed in the workflows with version and checksum and have to be updated by hand. |
+| Every week | Dependabot suggests new versions, no earlier than seven days after they appear. These pull requests have to pass, too. This covers the actions, the development packages and Bun, for the image and for all checks. Gitleaks, Actionlint and Grype are fixed in the workflows with version and checksum and have to be updated by hand. |
 | For a tag such as `v0.3.0` | Check everything, then wait for a human to approve it. After that, the image that was tested is published unchanged, with a proof of origin. An existing version is never overwritten. Last comes a **draft** of a release with archive and checksums. [Version 0.3.0](https://github.com/k0lp4tzki/retrievarr/actions/runs/52097702730) was the first to go this way. |
 
 ## How the checks protect themselves
 
-- **Fixed versions.** Foreign actions are pinned to a commit. Bun, Gitleaks, Actionlint and zizmor are also compared with a checksum, so a release that was exchanged later is noticed. Only the analysis program of CodeQL is loaded by GitHub without this comparison.
+- **Fixed versions.** Foreign actions are pinned to a commit. Gitleaks, Actionlint and zizmor are also compared with a checksum, so a release that was exchanged later is noticed. [Bun](#one-place-for-the-version-of-bun) must be signed by its makers. Only the analysis program of CodeQL is loaded by GitHub without this comparison.
 - **Hardly any rights.** Every job may only read. The exceptions are CodeQL, for its findings, and the release.
 - **No secrets.** The checks need no credentials. A foreign pull request therefore cannot steal any.
 

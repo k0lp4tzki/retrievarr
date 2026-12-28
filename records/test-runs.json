@@ -3397,5 +3397,93 @@
   "skipped": 0,
   "checks": 104,
   "seconds": 0.132
+ },
+ {
+  "time": "2026-12-28T13:56:00.080Z",
+  "where": "at home",
+  "tests": 534,
+  "files": 27,
+  "passed": 531,
+  "failed": 0,
+  "skipped": 3,
+  "checks": null,
+  "seconds": 71.46
+ },
+ {
+  "time": "2026-12-28T14:22:33.947Z",
+  "where": "at home",
+  "tests": 26,
+  "files": 2,
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "checks": 123,
+  "seconds": 1.362
+ },
+ {
+  "time": "2026-12-28T14:38:16.479Z",
+  "where": "at home",
+  "tests": 15,
+  "files": 2,
+  "passed": 14,
+  "failed": 1,
+  "skipped": 0,
+  "checks": 45,
+  "seconds": 0.079
+ },
+ {
+  "time": "2026-12-28T14:38:16.479Z",
+  "where": "at home",
+  "tests": 1,
+  "files": 1,
+  "passed": null,
+  "failed": 1,
+  "skipped": null,
+  "checks": 45,
+  "seconds": 0.017
+ },
+ {
+  "time": "2026-12-28T14:39:41.123Z",
+  "where": "at home",
+  "tests": 26,
+  "files": 2,
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "checks": 116,
+  "seconds": 0.13
+ },
+ {
+  "time": "2026-12-28T14:55:57.158Z",
+  "where": "at home",
+  "tests": 13,
+  "files": 1,
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0,
+  "checks": 67,
+  "seconds": 0.064
+ },
+ {
+  "time": "2026-12-28T14:58:14.555Z",
+  "where": "at home",
+  "tests": 27,
+  "files": 2,
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "checks": 112,
+  "seconds": 1.89
+ },
+ {
+  "time": "2026-12-28T14:58:14.555Z",
+  "where": "at home",
+  "tests": 27,
+  "files": 2,
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "checks": 112,
+  "seconds": 0.123
  }
 ]

@@ -3724,5 +3724,203 @@
   "severity": "low",
   "severityAfterSecondOpinion": "low",
   "justified": true
+ },
+ {
+  "round": "22",
+  "area": "supply-chain",
+  "no": 1,
+  "title": "A preview version (canary) of Bun passes as the finished version, on Linux and Windows",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "22",
+  "area": "supply-chain",
+  "no": 2,
+  "title": "On Linux nobody checks a signature any more, and the image now tests itself. The document calls only Windows weaker",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "22",
+  "area": "supply-chain",
+  "no": 3,
+  "title": "The test for the key of Bun does not notice a second key in the same file",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "22",
+  "area": "supply-chain",
+  "no": 4,
+  "title": "The document does not say that a withdrawn key stays valid here, nor what happens when Bun gets a new one",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "22",
+  "area": "platform",
+  "no": 1,
+  "title": "Every pull request of Dependabot for Bun still fails: the mutation tests hold the digest from the Dockerfile",
+  "severity": "high",
+  "severityAfterSecondOpinion": "high",
+  "justified": true
+ },
+ {
+  "round": "22",
+  "area": "platform",
+  "no": 2,
+  "title": "Pull request 5 does not bring itself up to date after the merge, and running its checks again does not help",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "22",
+  "area": "tests-and-texts",
+  "no": 1,
+  "title": "Dependabot's pull request for Bun still fails: the mutation list holds the old digest of the Dockerfile",
+  "severity": "high",
+  "severityAfterSecondOpinion": "high",
+  "justified": true
+ },
+ {
+  "round": "22",
+  "area": "tests-and-texts",
+  "no": 2,
+  "title": "The test of the action misses changes that switch off the check of the signature, the checksum or the version",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "22",
+  "area": "tests-and-texts",
+  "no": 3,
+  "title": "A second key in oven.asc goes unnoticed, and gpgv then trusts it as well",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "22",
+  "area": "tests-and-texts",
+  "no": 4,
+  "title": "'Before, it was another build of the same version' is not true",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "step-and-image",
+  "no": 1,
+  "title": "A foreign Bun from the official image runs as root during the build, before anyone compares it, and can get into the published image with all checks green",
+  "severity": "high",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "step-and-image",
+  "no": 2,
+  "title": "On Linux, the comparison with the image does not notice a stolen signing key, because the suspected Bun does the comparing itself",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "step-and-image",
+  "no": 3,
+  "title": "docker cp copies a symbolic link as a link, so checkBun() can compare the Bun of the runner with itself",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "step-and-image",
+  "no": 4,
+  "title": "Two statements in docs/ci.md become wrong with this change",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "tests-and-goal",
+  "no": 1,
+  "title": "An exchanged Bun runs as root during the build, before it is compared, and can hide from the comparison",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "medium",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "tests-and-goal",
+  "no": 2,
+  "title": "docs/ci.md still describes the old way in two places, and one of them is a promise about security that is no longer true",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
+ },
+ {
+  "round": "23",
+  "area": "tests-and-goal",
+  "no": 3,
+  "title": "The built-in mistake \"any Bun fits the Dockerfile\" does the opposite of its name, and the real one goes unnoticed",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "tests-and-goal",
+  "no": 4,
+  "title": "The test compares the step only from the key on. A line before it, or a step after it, switches the check off unnoticed",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "tests-and-goal",
+  "no": 5,
+  "title": "No test notices a check that gets its Bun from somewhere else",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "tests-and-goal",
+  "no": 6,
+  "title": "The test finds one expression in check-image.ts, not that the right file is compared",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "tests-and-goal",
+  "no": 7,
+  "title": "A foreign image can get into the build in ways that the test of the Dockerfile does not see",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "23",
+  "area": "tests-and-goal",
+  "no": 8,
+  "title": "A stray apostrophe stands at the end of the new section",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": false
  }
 ]
