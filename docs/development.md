@@ -2,26 +2,26 @@
 
 [← Start page](../README.md)
 
-Retrievarr was made between Dec 25, 21:34 and Dec 28, 14:53 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 154 other agents reviewed, researched, translated and drew.
+Retrievarr was made between Dec 25, 21:34 and Dec 28, 16:05 (time in Germany, December 2026). A human set the goal, the rules and the approvals. Claude planned, wrote and tested, and 164 other agents reviewed, researched, translated and drew.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/timeline-dark.svg">
-  <img alt="Timeline from Dec 25, 21:34 to Dec 28, 14:53." src="../docs/images/timeline-light.svg" width="100%">
+  <img alt="Timeline from Dec 25, 21:34 to Dec 28, 16:05." src="../docs/images/timeline-light.svg" width="100%">
 </picture>
 
 ## Totals
 
-|  | Main session | 154 agents | Together |
+|  | Main session | 164 agents | Together |
 |---|--:|--:|--:|
-| Runtime | 21:32 h | 97:06 h | **118:38 h** |
-| of which thinking time (reasoning) | 3:32 h | 9:49 h | **13:22 h** |
-| Answers of the model | 1,698 | 2,821 | 4,519 |
-| Tool calls | 2,663 | 6,550 | 9,213 |
-| Tokens for thinking | 1.47 million | 4.19 million | 5.65 million |
-| Output tokens, including thinking | 3.51 million | 7.49 million | 11 million |
-| Input tokens, including the cache | 469 million | 560 million | 1,029 million |
+| Runtime | 22:11 h | 97:58 h | **120:08 h** |
+| of which thinking time (reasoning) | 3:39 h | 10:07 h | **13:46 h** |
+| Answers of the model | 1,767 | 2,939 | 4,706 |
+| Tool calls | 2,767 | 6,781 | 9,548 |
+| Tokens for thinking | 1.51 million | 4.31 million | 5.82 million |
+| Output tokens, including thinking | 3.64 million | 7.74 million | 11 million |
+| Input tokens, including the cache | 485 million | 577 million | 1,062 million |
 
-**By the clock**, 65:19 h passed. Without the breaks in which nobody worked, 45:39 h remain. The runtimes above are longer, because several agents ran at the same time.
+**By the clock**, 66:31 h passed. Without the breaks in which nobody worked, 46:29 h remain. The runtimes above are longer, because several agents ran at the same time.
 
 ## Model and reasoning level
 
@@ -34,7 +34,7 @@ Everything was made with a single model, **Claude Opus 5.6** (`claude-opus-5-6`)
 | Dec 26, 11:43 to Dec 26, 21:26 | `xhigh` | 515 | Review rounds 6 to 13, corrections, tests, documentation, upload to GitHub, start of logo and translation |
 | Dec 26, 21:26 to Dec 27, 00:04 | `high` | 125 | Rest of the translation into English, review round 14 and its corrections |
 | Dec 27, 00:10 to Dec 27, 17:15 | `medium` | 242 | Rounds 15 to 18, the later uploads, logo, and version 0.3 with its containers |
-| Dec 27, 17:16 to Dec 28, 14:53 | `xhigh` | 180 | Version 0.4 with its new overview, and its review rounds |
+| Dec 27, 17:16 to Dec 28, 16:05 | `xhigh` | 249 | Version 0.4 with its new overview, and its review rounds |
 
 Agents took over the level that was set in the session. It is given for each one. At two points the records overlap. The first four agents of round 6 already ran with `xhigh` from 11:38, while the main session still reports `max` until 11:43. The verdict on the logo and the six agents for the translation already ran with `high` from 21:23, while the main session still reports `xhigh` until 21:26. The change probably did not apply yet to the answer it was working on.
 
@@ -399,6 +399,32 @@ A click on the name opens the complete prompt.
 </details>
 
 <details>
+<summary><b>Round 22: one place for the version of Bun</b>: 6 agents, 0:30 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [Review: Supply chain](../prompts/round-22/01-review-supply-chain.md) | `xhigh` | Dec 28, 15:24 | 6 min | 3 min | 12 | 24 | 30,667 |
+| [Review: Linux and Windows](../prompts/round-22/02-review-linux-and-windows.md) | `xhigh` | Dec 28, 15:24 | 8 min | 2 min | 15 | 34 | 28,512 |
+| [Review: Tests and texts](../prompts/round-22/03-review-tests-and-texts.md) | `xhigh` | Dec 28, 15:24 | 8 min | 2 min | 18 | 29 | 29,896 |
+| [Second opinion: Supply chain](../prompts/round-22/04-second-opinion-supply-chain.md) | `xhigh` | Dec 28, 15:30 | 2 min | 1 min | 5 | 11 | 13,252 |
+| [Second opinion: Linux and Windows](../prompts/round-22/05-second-opinion-linux-and-windo.md) | `xhigh` | Dec 28, 15:32 | 4 min | 1 min | 10 | 18 | 13,996 |
+| [Second opinion: Tests and texts](../prompts/round-22/06-second-opinion-tests-and-texts.md) | `xhigh` | Dec 28, 15:32 | 3 min | 1 min | 9 | 16 | 13,398 |
+
+</details>
+
+<details>
+<summary><b>Round 23: corrections from round 22</b>: 4 agents, 0:22 h</summary>
+
+| Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
+|---|---|---|--:|--:|--:|--:|--:|
+| [Review: Step and image](../prompts/round-23/01-review-step-and-image.md) | `xhigh` | Dec 28, 15:41 | 7 min | 4 min | 11 | 26 | 40,662 |
+| [Review: Tests and goal](../prompts/round-23/02-review-tests-and-goal.md) | `xhigh` | Dec 28, 15:41 | 7 min | 3 min | 18 | 29 | 36,769 |
+| [Second opinion: Step and image](../prompts/round-23/03-second-opinion-step-and-image.md) | `xhigh` | Dec 28, 15:48 | 3 min | 1 min | 7 | 15 | 16,348 |
+| [Second opinion: Tests and goal](../prompts/round-23/04-second-opinion-tests-and-goal.md) | `xhigh` | Dec 28, 15:48 | 6 min | 2 min | 13 | 29 | 28,339 |
+
+</details>
+
+<details>
 <summary><b>Logo: four drafts and a verdict</b>: 5 agents, 0:18 h</summary>
 
 | Agent | Level | Start | Runtime | Thinking time | Answers | Tools | Output tokens |
@@ -433,7 +459,7 @@ A click on the name opens the complete prompt.
 4. **Version 0.2, searches** (1:52 h thinking time of the main session, including the work since the upload). Search commands, limits, waiting times, emergency stop. 11 more review rounds and the long-term simulation.
 5. **On GitHub.** First upload and [first run of the checks](ci.md#the-first-run), then the logo, the translation of the whole repository into English and [two more uploads](ci.md#the-second-upload).
 6. **Version 0.3, containers** (0:07 h thinking time of the main session). First 167 statements about Docker, Bun images and Unraid, then a design with 33 objections to it, then the program, the image and 2 review rounds. The image itself could not be built during the development, because there was no Docker on the computer.
-7. **Version 0.4, a new overview** (0:17 h thinking time of the main session). The human found that the page had too much text. First a mockup to click through, then the page itself: a countdown, limits as boxes, a calendar in place of long sentences, and a choice between light and dark. 3 review rounds.
+7. **Version 0.4, a new overview** (0:23 h thinking time of the main session). The human found that the page had too much text. First a mockup to click through, then the page itself: a countdown, limits as boxes, a calendar in place of long sentences, and a choice between light and dark. 5 review rounds.
 
 ## What the human decided
 
