@@ -1,6 +1,6 @@
 /** The image cannot demand its protections itself. So every way to start it is compared with one list. */
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readTemplate, setupCommand } from '../dev/templates.ts';
 import { GROUP, NAMES, PLACES, PORT, USERS } from '../src/container.ts';
@@ -59,7 +59,8 @@ describe('the image', () => {
     expect(JSON.parse(read('package.json')).version).toBe(VERSION);
     for (const role of ROLES) expect(compose.services[role].image).toBe(`${IMAGE}:${VERSION}`);
     // Whoever copies a command from there must not get an old one.
-    const named = [...read('README.md').matchAll(/retrievarr:(\d[\w.]*)/g)].map((found) => found[1]);
+    const pages = readdirSync(join(import.meta.dir, '..')).filter((name) => name.endsWith('.md'));
+    const named = pages.flatMap((page) => [...read(page).matchAll(/retrievarr:(\d[\w.]*)/g)].map((found) => found[1]));
     expect(new Set(named)).toEqual(new Set([VERSION]));
   });
 });

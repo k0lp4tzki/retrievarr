@@ -68,6 +68,10 @@ With that correction, [the image passed its whole check](https://github.com/k0lp
 
 After that, everything passed: [run of December 27, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52095651844). [The first release](https://github.com/k0lp4tzki/retrievarr/actions/runs/52097702730) ran without an error as well.
 
+## The first run of version 0.4
+
+The image, the mutation tests, the long-term simulation and all but one of the tests passed: [run of December 28, 2026](https://github.com/k0lp4tzki/retrievarr/actions/runs/52308307096). A new test compares the version in the guide with the one of the program. It looked for it on the wrong page, because the tests at home had run in the folder of the development, where the guide has another name, and not in the finished repository. Now they run there, too, before every upload. The static analysis also reported a line in a test, which only looks for an address in the source code. It is written in another way now.
+
 The "Actions" tab shows what has run since then.
 
 ## What is checked

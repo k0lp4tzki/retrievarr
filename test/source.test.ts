@@ -131,8 +131,9 @@ describe('connections to the outside', () => {
     const addresses = code.flatMap(({ text }) => [...text.matchAll(/https?:\/\/([a-z0-9][a-z0-9.-]*)/gi)].map((match) => match[1]));
     // The last one is the name of a kind of picture. No browser ever asks it.
     expect([...new Set(addresses)].sort()).toEqual(['127.0.0.1', 'IP-ADDRESS-OF-THE-SERVER', 'retrievarr.example.org', 'worker', 'www.w3.org']);
-    const named = code.flatMap(({ text }) => text.split('\n').filter((line) => line.includes('www.w3.org')));
-    expect(named.map((line) => line.trim())).toEqual(["const node = document.createElementNS('http://www.w3.org/2000/svg', tag);"]);
+    expect(addresses.filter((name) => name === 'www.w3.org')).toHaveLength(1);
+    const drawn = code.flatMap(({ text }) => text.split('\n').filter((line) => line.includes('createElementNS')));
+    expect(drawn.map((line) => line.trim())).toEqual(["const node = document.createElementNS('http://www.w3.org/2000/svg', tag);"]);
   });
 });
 

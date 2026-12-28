@@ -894,6 +894,7 @@ When it was repeated, seed 310 first stopped after 60 seconds. That was the time
 | **Fast computer.** Do the tests notice every built-in mistake there, too? | Not at first. In the first run on GitHub, one of 399 mistakes went unnoticed: a test measured slow sorting against a fixed limit, and the computer there was fast enough to stay below it. The test now measures on the spot how much the slow way has to compute, and compares with that. It counts the computing time of its own process, because a first version with the clock failed by chance on a busy computer |
 | **Slow disk.** Do the tests also pass if every write takes long? | Not at first. After the second upload, the demo needed more than the ten seconds that a test on Windows allowed. Before it writes its first line, it saves 130 times, and at home that alone is almost half of its preparation. That the disk was the reason on GitHub is a conclusion, it could not be measured there. The test now waits up to 40 seconds and says if the program has ended |
 | **Busy computer, version 0.3.** Do the tests notice every built-in mistake under full load? | Not at first. One of 463 went unnoticed, because a test looked at the page after a fixed tenth of a second, before the wrong answer had arrived. It now waits until the page has every answer. In the repetition, half of the check stopped because Windows kept a temporary folder locked. The check now waits for that, and the half was repeated from the start |
+| **Finished repository, version 0.4.** Do the tests also pass there, and not only in the folder of the development? | Not at first. A new test looked for the version on a page that has another name there, and failed only on GitHub. It now looks at every page, and the whole check runs in the finished repository before an upload |
 | **Real API keys.** Are they anywhere in the project files? | No hit |
 
 ## The way there
@@ -903,7 +904,7 @@ When it was repeated, seed 310 first stopped after 60 seconds. That was the time
   <img alt="From 127 to 534 tests." src="../docs/images/test-growth-light.svg" width="100%">
 </picture>
 
-The tests ran all the time during the development. Recorded are 308 runs with 31,455 tests carried out in total, 90 of the runs with at least one failure. Seven of the runs took place on GitHub, their results come from the logs there. The time is the moment in which a result was recorded. The runs of the agents come on top of that.
+The tests ran all the time during the development. Recorded are 309 runs with 31,479 tests carried out in total, 90 of the runs with at least one failure. Seven of the runs took place on GitHub, their results come from the logs there. The time is the moment in which a result was recorded. The runs of the agents come on top of that.
 
 The run at 15:05 is red as well. Five tests failed, four of which stood still for over a minute at the same moment. The AI had started two searches through tens of thousands of files on the side and slowed the computer down with them. The run was repeated without this load and passed completely. The red runs at 17:43 and 17:57 come from the trial on small, busy computers, see "Checks by hand".
 

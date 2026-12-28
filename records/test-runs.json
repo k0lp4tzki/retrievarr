@@ -3386,5 +3386,16 @@
   "skipped": 0,
   "checks": 12,
   "seconds": 107.54
+ },
+ {
+  "time": "2026-12-28T13:53:34.505Z",
+  "where": "at home",
+  "tests": 24,
+  "files": 2,
+  "passed": 24,
+  "failed": 0,
+  "skipped": 0,
+  "checks": 104,
+  "seconds": 0.132
  }
 ]
