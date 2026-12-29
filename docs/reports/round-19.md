@@ -539,7 +539,7 @@ It is purely cosmetic and at the lower end of low: the ring is only a sign (aria
 ## What was checked, even without a finding
 
 <details>
-<summary>undefined</summary>
+<summary>Page</summary>
 
 Read in full: app.js, charts.js, theme.js, words.js, shared.js, searcher.ts, handlers.ts, scanner.ts, plan.ts, condition.ts, store.ts, the protocol and the diff.
 
@@ -556,7 +556,7 @@ Side note on the browser pane: a tab named "seed" on 127.0.0.1:7387, which is no
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Figures from the worker</summary>
 
 I read the server-side diff and the current protocol.ts, schema.ts, plan.ts, store.ts, searcher.ts, handlers.ts, scanner.ts, hints.ts, both server.ts files and worker-client.ts. I also read the parts of app.js, charts.js and theme.js that use the new data. All experiments ran in copies in &lt;workspace&gt;/pruefer-2. I did not run the existing test suite again.
 
@@ -577,7 +577,7 @@ I read the server-side diff and the current protocol.ts, schema.ts, plan.ts, sto
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Look and wording</summary>
 
 I read style.css, words.js, app.js, charts.js, shared.js and theme.js, and the differences to r2-vor-0.4 in style.css and words.js.
 
@@ -598,7 +598,7 @@ Not tested: a real screen reader, a real phone or iOS Safari, 1920 px, a black W
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Tests</summary>
 
 I read all changes to the named test files, test/browser.ts, dev/prove-tests.ts and the new page (app.js, charts.js, theme.js, shared.js, words.js), plus the worker parts behind it (handlers, plan, store, searcher). All experiments ran in copies in my own folder, one test file at a time.
 

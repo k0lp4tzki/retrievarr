@@ -2,8 +2,9 @@
 import { afterAll, describe, expect, setSystemTime, spyOn, test } from 'bun:test';
 import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { COMMANDS, OUTCOMES, PAUSES, REASONS, REFUSALS, SCAN_ERRORS, VERSION, type OutputOf, type PauseCode, type SearchView } from '../src/shared/protocol.ts';
+import { COMMANDS, LIMITS, OUTCOMES, PAUSES, REASONS, REFUSALS, SCAN_ERRORS, VERSION, type OutputOf, type PauseCode, type SearchView } from '../src/shared/protocol.ts';
 import { EVENTS } from '../src/web/store.ts';
+import { nextSlot } from '../src/worker/plan.ts';
 import { tempDir, type Browser } from './app.ts';
 import { openPage } from './browser.ts';
 
@@ -538,6 +539,14 @@ test('a page that is still open after an update loads itself again, unless someo
   await page.until('Filme');
   expect(reloads()).toEqual(['reload']);
   await says(overview({}));
+});
+
+test('the settings name the pace that the worker really keeps', () => {
+  const { min, max } = LIMITS.perHour;
+  for (let perHour = min; perHour <= max; perHour++) {
+    const minutes = nextSlot([0], { perHour, perDay: LIMITS.perDay.max }, 0) / 60_000;
+    expect(german.t('pace', perHour)).toBe(`${Number.isInteger(minutes) ? '' : 'höchstens '}eine alle ${Math.floor(minutes)} Minuten`);
+  }
 });
 
 test('the page names the oldest check, and none as long as an app was never checked', async () => {
@@ -1173,6 +1182,7 @@ test('every code has its own text in both languages', async () => {
   const english = await open('en-US');
   try {
     texts.english = everyText(english);
+    expect([4, 7].map((perHour) => english.t('pace', perHour))).toEqual(['one every 15 minutes', 'at most one every 8 minutes']);
     expect((await english.says(overview({ state: 'paused', pause: pause('no_space', 12, 50) }))).lines).toEqual(['Not enough space', '12 GB free', expect.stringMatching(/^Waits because only 12 GB stay free/)]);
     expect((await english.says(withPlan({}, { dueAgain: Date.now() + 2.5 * DAY }))).lines[1]).toMatch(/^2\sdays\s1[12]\sh$/);
     expect((await english.says(withPlan({}, { dueAgain: Date.now() + DAY + 60_000 }))).lines[1]).toMatch(/^1\sday$/);

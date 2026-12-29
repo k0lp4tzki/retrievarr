@@ -264,7 +264,7 @@ It applies only if the search loaded nothing, because #wasAsked is asked only th
 ## What was checked, even without a finding
 
 <details>
-<summary>undefined</summary>
+<summary>The loosened check</summary>
 
 The author's conclusion holds only in part. Seed 208048517732 itself is the documented known limit: the old check fails it, the new check passes it, and so does my stricter check. But "met" in the program can be stale, and the loosened test copies that staleness. This hides a real error that the old version could still report. The same error also breaks the daily limit after a restart.
 
@@ -289,7 +289,7 @@ Not run: the page and websites tests against the built-in errors. One early run 
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>A changed clock</summary>
 
 All work was done in &lt;workspace&gt;/runde15/clock.
 

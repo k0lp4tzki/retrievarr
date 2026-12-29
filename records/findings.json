@@ -3922,5 +3922,50 @@
   "severity": "low",
   "severityAfterSecondOpinion": "low",
   "justified": false
+ },
+ {
+  "round": "24",
+  "area": "settings-page",
+  "no": 1,
+  "title": "Every keystroke in any settings field makes all five live texts report a change, although nothing changed",
+  "severity": "medium",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "24",
+  "area": "settings-page",
+  "no": 2,
+  "title": "The pace jumps to the right edge as soon as it wraps",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "24",
+  "area": "settings-page",
+  "no": 3,
+  "title": "No test notices a wrong English pace",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "24",
+  "area": "claims-and-clock",
+  "no": 1,
+  "title": "The rounded pace can promise a longer distance than the worker keeps, so someone with a site limit can pick a number that is too high",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
+ },
+ {
+  "round": "24",
+  "area": "claims-and-clock",
+  "no": 2,
+  "title": "The guide names only Radarr and Sonarr as counted separately, but every connected app is, also a second Radarr",
+  "severity": "low",
+  "severityAfterSecondOpinion": "low",
+  "justified": true
  }
 ]

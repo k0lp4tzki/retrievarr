@@ -54,7 +54,8 @@ test('nothing is searched until someone switches it on, with the password', asyn
   expect(orders()).toBe(1);
   const shown = await search();
   expect(shown).toMatchObject({ active: true, state: 'waiting', used: { hour: 1, day: 1 } });
-  expect(shown.next - Date.now()).toBeWithin(11 * 60_000, 12 * 60_000 + 1);
+  // On Linux, the clock that nobody can change counts whole seconds. So the date may be up to one second late.
+  expect(shown.next - Date.now()).toBeWithin(11 * 60_000, 12 * 60_000 + 1000);
   const { rows, total } = (await browser.post('/api/history', { connection: id, page: 1 })).json;
   expect([total, rows[0]]).toMatchObject([1, { scope: 'movie', reason: 'missing', outcome: 'done', grabbed: 0 }]);
   expect((await browser.post('/api/history', { connection: id, grabbed: true, page: 1 })).json).toMatchObject({ total: 0, rows: [] });

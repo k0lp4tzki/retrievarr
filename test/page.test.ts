@@ -188,6 +188,28 @@ describe('the program', async () => {
     expect(settings).toEqual(defaults);
   });
 
+  test('the settings follow at once what someone enters', async () => {
+    await go('Einstellungen');
+    const besides = (name: string) => page.input(name).parentElement?.querySelector('output')?.textContent;
+    expect(besides('perHour')).toBe('eine alle 12 Minuten');
+    // What cannot be saved gets no answer that looks as if it could.
+    for (const [perHour, pace] of [['4', 'eine alle 15 Minuten'], ['7', 'höchstens eine alle 8 Minuten'], ['', ''], ['0', ''], ['21', ''], ['2.5', ''], ['20', 'eine alle 3 Minuten']]) {
+      page.input('perHour').enter(perHour as string);
+      expect(besides('perHour')).toBe(pace as string);
+    }
+    // What stays the same is not written again. Otherwise a screen reader could read it out with every key.
+    const texts = () => ['perHour', 'violates', 'missing', 'quality', 'score'].map((name) => page.input(name).parentElement?.querySelector('output')?.childNodes[0]);
+    const before = texts();
+    page.input('perDay').enter('60');
+    expect(texts().every((text, index) => text !== undefined && text === before[index])).toBe(true);
+    // The four shares are 4, 3, 2 and 1.
+    expect(besides('violates')).toBe(new Intl.NumberFormat('de', { style: 'percent' }).format(0.4));
+    page.input('violates').enter('0');
+    expect([besides('violates'), besides('missing')]).toEqual([0, 0.5].map((part) => new Intl.NumberFormat('de', { style: 'percent' }).format(part)));
+    page.find('Voreinstellung einsetzen').click();
+    expect([besides('perHour'), besides('missing')]).toEqual(['eine alle 12 Minuten', new Intl.NumberFormat('de', { style: 'percent' }).format(0.3)]);
+  });
+
   test('an old settings page does not undo what was changed elsewhere', async () => {
     await go('Einstellungen');
     const { settings } = await direct('settings.get');

@@ -279,7 +279,7 @@ Not proven: that this check really rebases pull request 5, or that a change of a
 ## What was checked, even without a finding
 
 <details>
-<summary>undefined</summary>
+<summary>Supply chain</summary>
 
 All experiments ran only in &lt;workspace&gt;/pruefer-10 (r2 untouched, my changed files put back). There is no docker here, and nothing ran on GitHub. I did not repeat echt.ts (byte comparison of image and signed release), so I rely on your result there.
 
@@ -302,7 +302,7 @@ COMPARED WITH BEFORE: On Windows the exact file is no longer fixed in the reposi
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Linux and Windows</summary>
 
 I found two things. A Bun pull request from Dependabot still cannot pass, and pull request 5 will not update itself after the merge. I found nothing that stops the new step itself from working on GitHub. I judged that from sources and local trials; the step has still not run there.
 
@@ -338,7 +338,7 @@ I found two things. A Bun pull request from Dependabot still cannot pass, and pu
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Tests and texts</summary>
 
 Everything below ran in my own copy, which is byte for byte back at r2 for the five changed files I touched.
 

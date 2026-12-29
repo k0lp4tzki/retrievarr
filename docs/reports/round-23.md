@@ -261,7 +261,7 @@ The stage 'bun' is only a FROM, so nothing from it runs. The official image has 
 ## What was checked, even without a finding
 
 <details>
-<summary>undefined</summary>
+<summary>Step and image</summary>
 
 Nothing ran on GitHub and there is no Docker here. Docker behaviour comes from its source, not from a trial.
 
@@ -290,7 +290,7 @@ Nothing ran on GitHub and there is no Docker here. Docker behaviour comes from i
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Tests and goal</summary>
 
 Goal reached, as far as this can be seen without GitHub and Docker. In my own folder I changed only the first FROM (1.5.0 with the given digest), then only the second, then both. Each time image.test.ts, source.test.ts, container.test.ts (53 of 53) and dev/check-docs.ts passed. The 28 built-in mistakes for the image were noticed with the original Dockerfile and with both lines changed (28 of 28 each). In r2 only test/image.test.ts and the new step read the Dockerfile, and no other version or digest gets in the way. Pull request 5 merges with the new Dockerfile text without a conflict (git merge-file). All of this ran with Bun 1.4.5. Whether the whole test suite passes under Bun 1.5.0 is not tried out.
 

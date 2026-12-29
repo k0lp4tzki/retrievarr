@@ -247,14 +247,16 @@ export function problemText(error, wrong) {
  * @param {string} label
  * @param {{ name: string } & Record<string, unknown>} attributes
  * @param {string} [hint]
+ * @param {Child} [beside] Something that belongs right next to the input
  */
-export function field(label, attributes, hint) {
+export function field(label, attributes, hint, beside) {
   const id = `field-${attributes.name}`;
+  const input = el('input', { id, required: true, 'aria-describedby': hint && `${id}-hint`, ...attributes });
   return el(
     'div',
     { class: 'field' },
     el('label', { for: id }, label),
-    el('input', { id, required: true, 'aria-describedby': hint && `${id}-hint`, ...attributes }),
+    beside ? el('div', { class: 'beside' }, input, beside) : input,
     hint && el('p', { id: `${id}-hint`, class: 'hint' }, hint),
   );
 }
