@@ -89,6 +89,13 @@ const items = (kind, n) => (kind === 'radarr' ? count(n, 'Film', 'Filme') : coun
 /** @param {'radarr' | 'sonarr'} kind @param {number} n */
 const itemsEnglish = (kind, n) => (kind === 'radarr' ? count(n, 'movie', 'movies') : count(n, 'episode', 'episodes'));
 
+/**
+ * So far apart are the searches of one app, as in nextSlot of the worker. Rounded down, because someone who has to keep
+ * to the limit of a site must not be promised more.
+ * @param {number} perHour
+ */
+const apart = (perHour) => ({ minutes: number(Math.floor(60 / perHour)), exact: 60 % perHour === 0 });
+
 export const APP = { radarr: 'Radarr', sonarr: 'Sonarr' };
 
 /** The number is missing if not even the app knows it. @param {string} app @param {number | null} free @param {number} limit */
@@ -560,6 +567,10 @@ export const t = translator({
   ],
   limits: ['Grenzen', 'Limits'],
   perHour: ['Suchen pro Stunde', 'Searches per hour'],
+  pace: [
+    (perHour) => `${apart(perHour).exact ? '' : 'höchstens '}eine alle ${apart(perHour).minutes} Minuten`,
+    (perHour) => `${apart(perHour).exact ? '' : 'at most '}one every ${apart(perHour).minutes} minutes`,
+  ],
   perDay: ['Suchen in 24 Stunden', 'Searches in 24 hours'],
   perApp: [(max) => `Je App. Höchstens ${max}, damit die Indexer nicht überlastet werden.`, (max) => `Per app. At most ${max}, so that the indexers are not overloaded.`],
   maxQueue: ['Pause ab so vielen Downloads', 'Pause from this many downloads'],

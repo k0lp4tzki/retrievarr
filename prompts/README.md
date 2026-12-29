@@ -2,7 +2,7 @@
 
 [← Start page](../README.md)
 
-This folder holds the complete prompt of each of the 164 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
+This folder holds the complete prompt of each of the 168 agents that worked on Retrievarr beside the main session. Most of them reviewed the program, some did research, translated documents or drew logos. The program itself was written by the main session, in a conversation with the owner. That conversation is not included, because it contains private details. Working papers that some prompts mention are missing too: the design of version 0.2, lists of facts and lists of changes. One helper that only looked something up in the public help pages of GitHub is left out of all lists and figures.
 
 - **The original words.** Only lines are wrapped. Replaced are paths, keys, the versions of the owner's apps, details about the real library and a few details about the computer, always visibly, for example as `<workspace>` or `<number>`.
 - **Language:** as the agents got them, mostly English. The documents were in German until December 26, 2026, so many prompts quote German text and [old file names](../docs/development.md#old-file-names).
@@ -356,6 +356,17 @@ Two reviewers, two second opinions: the step that was built anew with its compar
 | [Review: Tests and goal](round-23/02-review-tests-and-goal.md) | `xhigh` | 7 min | 3 min | 29 |
 | [Second opinion: Step and image](round-23/03-second-opinion-step-and-image.md) | `xhigh` | 3 min | 1 min | 15 |
 | [Second opinion: Tests and goal](round-23/04-second-opinion-tests-and-goal.md) | `xhigh` | 6 min | 2 min | 29 |
+
+## Round 24: the distance between searches in the settings
+
+Two reviewers, two second opinions: the settings page with its tests, and whether everything that is claimed about the distance is true.
+
+| Agent | Level | Runtime | Thinking time | Tool calls |
+|---|---|--:|--:|--:|
+| [Review: Settings page](round-24/01-review-settings-page.md) | `xhigh` | 8 min | 2 min | 41 |
+| [Review: Claims and clock](round-24/02-review-claims-and-clock.md) | `xhigh` | 26 min | 3 min | 33 |
+| [Second opinion: Settings page](round-24/03-second-opinion-settings-page.md) | `xhigh` | 6 min | 1 min | 23 |
+| [Second opinion: Claims and clock](round-24/04-second-opinion-claims-and-cloc.md) | `xhigh` | 3 min | 1 min | 12 |
 
 ## Logo: four drafts and a verdict
 

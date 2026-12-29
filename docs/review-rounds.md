@@ -2,11 +2,11 @@
 
 [← Start page](../README.md)
 
-23 rounds, 128 agents, **436 findings**. 419 of them were justified: 7 high, 80 medium, 332 low. The second opinion rejected 17. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
+24 rounds, 132 agents, **441 findings**. 424 of them were justified: 7 high, 80 medium, 337 low. The second opinion rejected 17. Two medium findings from round 6 and the 12 from round 1 were not checked by a second agent. They were accepted as justified.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/images/findings-dark.svg">
-  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings, Round 15: 12 findings, Round 16: 6 findings, Round 17: 17 findings, Round 18: 7 findings, Round 19: 26 findings, Round 20: 13 findings, Round 21: 4 findings, Round 22: 10 findings, Round 23: 12 findings" src="../docs/images/findings-light.svg" width="100%">
+  <img alt="Round 1: 12 findings, Round 2: 73 findings, Round 3: 33 findings, Round 4: 32 findings, Round 5: 13 findings, Round 6: 26 findings, Round 7: 18 findings, Round 8: 10 findings, Round 9: 6 findings, Round 10: 38 findings, Round 11: 17 findings, Round 12: 17 findings, Round 13: 15 findings, Round 14: 19 findings, Round 15: 12 findings, Round 16: 6 findings, Round 17: 17 findings, Round 18: 7 findings, Round 19: 26 findings, Round 20: 13 findings, Round 21: 4 findings, Round 22: 10 findings, Round 23: 12 findings, Round 24: 5 findings" src="../docs/images/findings-light.svg" width="100%">
 </picture>
 
 ## How a round went
@@ -15,7 +15,7 @@
 2. **Proving instead of claiming.** It has to back up every suspicion, if possible with the running program, otherwise with the source code, and note what else it tried without a result.
 3. **Doubting.** From round 2 on, a second agent tries to refute almost every finding.
 4. **Fixing.** The main session fixes what is justified. For errors in the program, a test and an entry in the [mutation tests](mutation-tests.md) are usually added.
-5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 23, which only the tests and the main session have checked.
+5. **From the start.** The next round checks the corrections, because they contain errors too. Two exceptions: the [login](security-review.md#what-was-not-checked), and the corrections from round 24, which only the tests and the main session have checked.
 
 Every justified finding was fixed or, where that is not possible, documented as a [known limit](../SECURITY-CONCEPT.md#11-state-of-version-04).
 
@@ -51,6 +51,7 @@ Every justified finding was fixed or, where that is not possible, documented as 
 | **21** Corrections from round 20 | 0.4 | 4 | 4 | 4 | 2:03 h | [read](reports/round-21.md) |
 | **22** One place for Bun | 0.4 | 6 | 10 | 9 | 11 min | [read](reports/round-22.md) |
 | **23** Corrections from round 22 | 0.4 | 4 | 12 | 10 | 13 min | [read](reports/round-23.md) |
+| **24** Distance in the settings | 0.4 | 4 | 5 | 5 | 29 min | [read](reports/round-24.md) |
 | *Logo* | 0.2 | 5 | – | – | 6 min | [prompts](../prompts/README.md) |
 | *Translation into English* | 0.2 | 6 | – | – | 5 min | [prompts](../prompts/README.md) |
 
@@ -58,7 +59,7 @@ Research, design, logo and translation are not review rounds in the strict sense
 
 ## What was found
 
-All 87 findings of high and medium severity in short. The 332 low ones are in the reports.
+All 87 findings of high and medium severity in short. The 337 low ones are in the reports.
 
 ### Round 1
 

@@ -146,7 +146,7 @@ A regression test can use a clock that moves on by 1 ms with every reading, with
 ## What was checked, even without a finding
 
 <details>
-<summary>undefined</summary>
+<summary>Page</summary>
 
 I read app.js, words.js, charts.js and shared.js completely, plus test/states.test.ts, test/browser.ts and the new entries in dev/prove-tests.ts, and compared them with src-vor-e24.
 
@@ -172,7 +172,7 @@ I also looked at pictures of 7502 and 7504 in Edge and saw nothing wrong there. 
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Worker</summary>
 
 RESULT: nothing here speaks against the release. One tiny, real inaccuracy is listed below.
 

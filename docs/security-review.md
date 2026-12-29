@@ -18,9 +18,9 @@ The security holes in Huntarr were the reason for this project. That is why the 
 ## Five levels of review
 
 1. **Rules in the source code.** Tests search the program itself: no runtime dependencies, no foreign server, only three search commands, no code for decrypting in the web process.
-2. **Attacks as tests.** Many of the [537 tests](tests.md) play an attacker. On GitHub, they run with every change.
-3. **The test of the tests.** The [mutation tests](mutation-tests.md) build in 562 mistakes, among them many security holes, and expect every one to be noticed.
-4. **Review by other agents.** In [23 rounds](review-rounds.md), agents that had not written the program looked for errors and attacked it while it was running. From round 2 on, others tried to refute almost every finding.
+2. **Attacks as tests.** Many of the [539 tests](tests.md) play an attacker. On GitHub, they run with every change.
+3. **The test of the tests.** The [mutation tests](mutation-tests.md) build in 568 mistakes, among them many security holes, and expect every one to be noticed.
+4. **Review by other agents.** In [24 rounds](review-rounds.md), agents that had not written the program looked for errors and attacked it while it was running. From round 2 on, others tried to refute almost every finding.
 5. **CI/CD.** The [checks on GitHub](ci.md) search for credentials, analyze the program with CodeQL and check the workflows themselves.
 
 ## What CodeQL found
@@ -95,6 +95,6 @@ The details are at the end of every [report](review-rounds.md#the-rounds).
 - **Everyday use on Linux and in containers.** All tests passed on Linux in the [first run on GitHub](ci.md#the-first-run), but nobody has used the program or the containers there for longer yet.
 - **A real attack from outside**, for example by a human with experience in penetration tests.
 - **The results of real searches.** The first ones in a real Sonarr started downloads. Whether all of them were imported correctly has not been evaluated yet.
-- **The login since round 3.** In round 4, a safety filter of the AI provider ended the agent that was to attack it. This is [openly documented](reports/round-04.md#ended-early). Rounds 5 to 23 left it out as well, apart from parts of the sessions. There, the corrections from round 3 are covered only by the project's own tests.
+- **The login since round 3.** In round 4, a safety filter of the AI provider ended the agent that was to attack it. This is [openly documented](reports/round-04.md#ended-early). Rounds 5 to 24 left it out as well, apart from parts of the sessions. There, the corrections from round 3 are covered only by the project's own tests.
 
 Which weaknesses are known and remain is in the [security concept](../SECURITY-CONCEPT.md#11-state-of-version-04) under "Known limits".

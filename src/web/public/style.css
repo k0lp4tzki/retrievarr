@@ -250,6 +250,13 @@ legend {
   align-content: start;
 }
 
+.beside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
 .hint {
   color: var(--soft);
   font-size: 0.875rem;
@@ -1168,10 +1175,13 @@ summary {
   width: 100%;
 }
 
+.shares output {
+  text-align: right;
+}
+
 output {
   color: var(--soft);
   font-variant-numeric: tabular-nums;
-  text-align: right;
 }
 
 dialog {

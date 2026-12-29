@@ -329,7 +329,7 @@ Better: run this part at a fixed noon. Before the loop, setSystemTime(noon) with
 ## What was checked, even without a finding
 
 <details>
-<summary>undefined</summary>
+<summary>Page</summary>
 
 Read in full: the 0.4b diff, app.js, charts.js, words.js, shared.js, searcher.ts, plan.ts, summary() and overview in handlers.ts, and the overview part of style.css. I compared this with r2-vor-0.4 and src-vor-e12.
 
@@ -347,7 +347,7 @@ Not tried: a real browser going through a real update (the reload was observed o
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Worker</summary>
 
 I read all worker changes (searcher.ts, plan.ts, handlers.ts, store.ts, protocol.ts) and tried them out in &lt;workspace&gt;/pruefer-6, comparing with src-vor-e12 and in part with r2-vor-0.4.
 
@@ -375,7 +375,7 @@ I read all worker changes (searcher.ts, plan.ts, handlers.ts, store.ts, protocol
 </details>
 
 <details>
-<summary>undefined</summary>
+<summary>Tests</summary>
 
 I read the correction diff, states/plan/searcher/theme/controls tests, browser.ts and all new entries of dev/prove-tests.ts. All five files pass in my copy.
 

@@ -1108,15 +1108,21 @@ async function settings() {
   /** What these fields were filled with, to notice if something else is stored by now. */
   let known = JSON.stringify(now);
   const stored = async () => JSON.stringify((await run('settings.get')).settings);
-  /** @param {string} name @param {string} label @param {number} value @param {{ min: number, max: number }} range @param {string} [hint] */
-  const numberField = (name, label, value, { min, max }, hint) => field(label, { name, type: 'number', inputmode: 'numeric', value, min, max, step: 1 }, hint);
+  /** @param {string} name @param {string} label @param {number} value @param {{ min: number, max: number }} range @param {string} [hint] @param {Node} [beside] */
+  const numberField = (name, label, value, { min, max }, hint, beside) => field(label, { name, type: 'number', inputmode: 'numeric', value, min, max, step: 1 }, hint, beside);
 
-  const shares = REASONS.map((reason) => ({ reason, input: el('input', { id: `weight-${reason}`, name: reason, type: 'number', inputmode: 'numeric', required: true, value: now.weights[reason], ...limits.weight, step: 1, oninput: () => update() }), output: el('output', { for: `weight-${reason}` }) }));
+  const shares = REASONS.map((reason) => ({ reason, input: el('input', { id: `weight-${reason}`, name: reason, type: 'number', inputmode: 'numeric', required: true, value: now.weights[reason], ...limits.weight, step: 1 }), output: el('output', { for: `weight-${reason}` }) }));
+  const pace = el('output', { for: 'field-perHour' });
+  /** A screen reader may read out everything that is written, even if it is the same as before. @param {Element} node @param {string} text */
+  const say = (node, text) => void (node.textContent !== text && (node.textContent = text));
+  /** What follows from the numbers in the fields, before they are saved. */
   const update = () => {
     const sum = shares.reduce((total, { input }) => total + Number(input.value), 0);
-    for (const { input, output } of shares) output.textContent = percent(Number(input.value), sum);
+    for (const { input, output } of shares) say(output, percent(Number(input.value), sum));
+    const perHour = Number(/** @type {HTMLInputElement} */ (node.elements.namedItem('perHour')).value);
+    const isAllowed = Number.isInteger(perHour) && perHour >= limits.perHour.min && perHour <= limits.perHour.max;
+    say(pace, isAllowed ? t('pace', perHour) : '');
   };
-  update();
 
   const node = form({
     fields: [
@@ -1127,7 +1133,7 @@ async function settings() {
         el(
           'div',
           { class: 'pairs' },
-          numberField('perHour', t('perHour'), now.perHour, limits.perHour, t('perApp', limits.perHour.max)),
+          numberField('perHour', t('perHour'), now.perHour, limits.perHour, t('perApp', limits.perHour.max), pace),
           numberField('perDay', t('perDay'), now.perDay, limits.perDay, t('perApp', limits.perDay.max)),
           numberField('maxQueue', t('maxQueue'), now.maxQueue, limits.maxQueue, t('maxQueueHint')),
           numberField('minFree', t('minFree'), now.minFree, limits.minFree, t('minFreeHint')),
@@ -1154,7 +1160,6 @@ async function settings() {
             for (const [name, value] of Object.entries({ ...rest, ...weights })) {
               /** @type {HTMLInputElement} */ (node.elements.namedItem(name)).value = String(value);
             }
-            update();
             node.dispatchEvent(new Event('input'));
           },
         },
@@ -1176,6 +1181,8 @@ async function settings() {
       return t('saved');
     },
   });
+  node.addEventListener('input', update);
+  update();
   return [heading(t('settings')), el('p', { class: 'lead' }, t('settingsWhy')), node];
 }
 
