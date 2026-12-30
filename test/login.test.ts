@@ -86,8 +86,13 @@ describe('passwords', () => {
       const reply = await new Browser(app).login(password, name);
       return { ms: performance.now() - started, status: reply.status, text: reply.text };
     };
-    const wrongPassword = await timed(NAME, 'falsch falsch falsch');
-    const wrongName = await timed('niemand', PASSWORD);
+    // The faster one of two counts: a busy computer can only make an answer slower, never faster.
+    const fastest = async (name: string, password: string) => {
+      const [first, second] = [await timed(name, password), await timed(name, password)];
+      return first.ms < second.ms ? first : second;
+    };
+    const wrongPassword = await fastest(NAME, 'falsch falsch falsch');
+    const wrongName = await fastest('niemand', PASSWORD);
     expect(wrongName.status).toBe(403);
     expect(wrongName.text).toBe(wrongPassword.text);
     // Without the decoy, an unknown name would be answered after about one millisecond.
